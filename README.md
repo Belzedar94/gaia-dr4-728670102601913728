@@ -2,6 +2,7 @@
 
 **An Uncataloged, Mature High-Latitude Solar-Type Star Exhibiting 15 Years of Deep Gray Occultations (up to 95%), a 200-Day Mid-IR Blackout, a Live 2025 NASA SPHEREx Eclipse, and a Co-Spatial 12 μm Thermal Excess**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25015554.svg)](https://doi.org/10.5281/zenodo.25015554)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Data: Public Archives](https://img.shields.io/badge/Data-Gaia%20DR4%20%7C%20SPHEREx%20%7C%20TESS%20%7C%20ZTF%20%7C%20WISE-0f766e.svg)](#data-sources)
 
