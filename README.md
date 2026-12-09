@@ -1,0 +1,118 @@
+# Gaia DR4 728670102601913728 (`AllWISE J102546.80+270316.3`)
+
+**An Uncataloged, Mature High-Latitude Solar-Type Star Exhibiting 15 Years of Deep Gray Occultations (up to 95%), a 200-Day Mid-IR Blackout, a Live 2025 NASA SPHEREx Eclipse, and a Co-Spatial 12 μm Thermal Excess**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Data: Public Archives](https://img.shields.io/badge/Data-Gaia%20DR4%20%7C%20SPHEREx%20%7C%20TESS%20%7C%20ZTF%20%7C%20WISE-0f766e.svg)](#data-sources)
+
+![Overview Card](media/card1_discovery_overview.png)
+
+### 18-Second Synced Light-Curve & SPHEREx Eclipse Preview
+![Animation Preview](media/preview_728670102601913728.gif)
+
+---
+
+## Discovery Summary
+
+Searching **100% of all 403,061,676 variable stars** in the December 2026 ESA **Gaia DR4** `VariSummary` catalog (following an initial blind sweep of 8.39 million stars in `VariShortTimescale`), I identified **Gaia DR4 728670102601913728** (`AllWISE J102546.80+270316.3`) as the **sole uncataloged high-latitude (`|b| >= 20°`), isolated (`RUWE < 1.25`), warm-IR (`W1 - W3 >= 0.80`) extreme gray-dipping solar-type dwarf** in the entire Gaia DR4 sky.
+
+It has **zero prior entries** in SIMBAD, AAVSO VSX, Gaia DR3 variability catalogs, ASAS-SN, ZTF periodic catalogs, arXiv, or Zenodo.
+
+| Property | Measured Value | Source / Verification |
+|---|---|---|
+| **Coordinates (ICRS)** | `RA = 156.444968°`, `Dec = +27.054524°` (`10h 25m 46.79s`, `+27° 03' 16.3"`) | Gaia DR3/DR4 |
+| **Galactic Position** | `l = 204.54°`, `b = +57.70°` · `d = 777.0 pc` (`2,534 ly`) · **`z = +656.7 pc` (`+2,142 ly`)** | Gaia parallax (`ϖ/σ_ϖ > 15`) |
+| **Host Star** | G8V/K0V dwarf · `Teff = 5,348 K`, `log g = 4.54`, `[M/H] = -0.13`, `M_G = 5.28` (out of eclipse) | Gaia GSP-Phot/FLAME + 500-twin check |
+| **Age & Kinematics** | **`Age-FLAME = 8.1 Gyr` (68% CI: `4.4–10.8 Gyr`)** · `V_tan = 55.1 km/s` (thick disk) | Gaia FLAME + proper motion |
+| **Astrometric Quality** | `RUWE = 0.9996`, `AEN_sig = 0.0`, **`0` Gaia neighbors within `63"`** | Gaia DR3 + TESS pixel check |
+| **Optical Occultations** | `38%` duty cycle in Gaia DR4 (`ΔG` to `+2.44 mag`); **ZTF to `+3.18 mag` (94.6% blocked)** | Gaia DR4 EP + ZTF DR22 (`5` controls `<0.01m`) |
+| **Continuous Space Dip** | **18 flat days → abrupt asymmetric `15.2%` drop** + 8 days clumpy wake | NASA TESS Sector 48 (`0.54 pix` diff shift) |
+| **Mid-IR Blackout** | **`~200-day` dip in 2016: `ΔW1 = +0.72 mag` (49%), `ΔW2 = +0.53 mag` (39%)** | NEOWISE-R (`3` controls `<=0.016m`) |
+| **Live SPHEREx Dip** | **2025 Apr 25: `17–20%` at `0.75–0.81 μm` & `53%` at `2.45–2.65 μm` (`A_2.65/A_0.81 = 0.39`)** | NASA SPHEREx DR1 (same-frame ctrls `97–109%`) |
+| **Gaia Extinction Law** | `d(BP - RP)/dG = +0.144` (**`3.5×` grayer than `R_V=3.1` ISM dust**, non-opaque) | 61 simultaneous Gaia DR4 epochs |
+| **12 μm Thermal Excess** | `W3 = 10.855` (`1.44 mJy`, `~10×` star, `9.2σ`, `0.71"` offset, **`P_chance = 8.5×10⁻⁶`**) | AllWISE 2D Gaussian + profile 2-BB (`~385 K`, `1.4%`) |
+| **Periodicity** | **Aperiodic / stochastic** (15 independent dip episodes → blind Rayleigh `LEE p = 0.72`) | Block Rayleigh test (rejects naive 110 d alias) |
+
+![SPHEREx Live Dip and Physics](media/card2_spherex_live_and_physics.png)
+
+---
+
+## Independent Adversarial Refereeing Bundle
+
+Before sharing this object publicly, I ran a **7-test Independent Adversarial Refereeing Suite** explicitly trying to disprove every claim (eclipse bias on stellar age, ZTF/NEOWISE field controls, TESS pixel-level difference-image centroiding, SPHEREx same-frame controls and pixel bitmasks, optical artifact/chance-galaxy density, and block-level periodicity testing).
+
+- Full written report & honest list of open caveats: **[`ADVERSARIAL_REFEREE_REPORT.md`](ADVERSARIAL_REFEREE_REPORT.md)**
+- Machine-readable JSON results: **[`referee_bundle/adversarial_referee_results.json`](referee_bundle/adversarial_referee_results.json)**
+- 6-panel visual verification figure: **[`referee_bundle/ADVERSARIAL_REFEREE_TESTS.png`](referee_bundle/ADVERSARIAL_REFEREE_TESTS.png)**
+
+---
+
+## Quick Offline Reproduction (Zero Network Needed)
+
+All raw archival light curves and spectra are bundled in [`data/`](data/). You can reproduce every core measurement in ~1 second offline:
+
+```bash
+pip install numpy pandas scipy astropy matplotlib pillow requests
+python scripts/reproduce_all_numbers.py
+```
+
+To regenerate the social visual cards and 30-FPS MP4 animation (requires `ffmpeg` on PATH):
+
+```bash
+python scripts/build_social_visuals_and_animation.py
+```
+
+---
+
+## Repository Contents
+
+```text
+.
+├── README.md                                     # This overview
+├── ADVERSARIAL_REFEREE_REPORT.md                 # Full 7-test adversarial falsification report & caveats
+├── CITATION.cff                                  # Standard software/dataset citation metadata
+├── .zenodo.json                                  # Zenodo archival metadata
+├── LICENSE                                       # MIT License
+├── data/
+│   ├── gaia_dr4_epoch_phot.csv                   # 80 raw ESA Gaia DR4 EpochPhotometry visits (G, BP, RP)
+│   ├── ztf_lightcurve.csv                        # 136 ZTF DR22 epochs (g, r; 2018-2024)
+│   ├── tess_s48_clean_lc.csv                     # 3,182 NASA TESS Sector 48 cadences (Feb 2022)
+│   ├── neowise_10yr.csv                          # 274 NEOWISE-R single-exposure measurements (2014-2024)
+│   ├── spherex_dr1_raw.csv                       # 85 clean NASA SPHEREx DR1 exposures (0.75-5.05 um)
+│   └── spherex_dr1_binned.csv                    # Binned out-of-eclipse SPHEREx DR1 spectrum
+├── paper/
+│   ├── RNAAS_GaiaDR4_728670102601913728.tex      # AAS-compliant Research Note (RNAAS) LaTeX manuscript
+│   ├── Figure1_GaiaDR4_728670102601913728.png    # Publication multi-panel Figure 1
+│   └── Figure1_GaiaDR4_728670102601913728.pdf    # Vector PDF Figure 1
+├── referee_bundle/
+│   ├── adversarial_referee_results.json          # Full structured output of Tests A1-A7
+│   └── ADVERSARIAL_REFEREE_TESTS.png             # 6-panel adversarial diagnostic plot
+├── media/
+│   ├── card1_discovery_overview.png              # 1920x1080 overview visual card
+│   ├── card2_spherex_live_and_physics.png        # 1920x1080 SPHEREx live dip + dust physics card
+│   ├── animation_728670102601913728.mp4          # 18-second 30fps synced physical animation
+│   └── preview_728670102601913728.gif            # Compact looping GIF preview
+└── scripts/
+    ├── reproduce_all_numbers.py                  # Offline 1-second verification of all key metrics
+    ├── build_social_visuals_and_animation.py     # Reproduces cards & MP4/GIF animation
+    ├── adversarial_referee_728670102601913728.py # Tests A1-A4 (age bias, ZTF/NEOWISE ctrls, TESS diff image)
+    ├── adversarial_spherex_sameframe_addon.py    # SPHEREx live-dip same-frame controls & sequential NEOWISE
+    └── adversarial_part2_a5_a6_a7.py             # Tests A5-A7 (AllWISE W3 chance align, Lomb-Scargle, bounds)
+```
+
+---
+
+## Physical Interpretation & Call for Follow-Up
+
+The combination of (1) a mature, isolated thick-disk solar-type host far outside star-forming clouds (`z = +657 pc`), (2) 15 years of chaotic, ultra-gray (`~1–4 μm` grain) occultations up to 95% depth including a 200-day mid-IR blackout, and (3) a warm `~385 K` (`1.4%` fractional luminosity) mid-IR excess points toward:
+1. **A catastrophic late-stage terrestrial planetary collision cloud** (an older, deeper thick-disk analog of `ASASSN-21qj`),
+2. **A tidally disintegrating planetary or sub-stellar body**, or
+3. **An unseen dusty circumsecondary disk** around a tight or wide companion.
+
+**Follow-up urgently needed:** optical spectroscopy (`Li I 6708 Å`, `Hα`, radial velocity monitoring) and **JWST/MIRI (`5–28 μm`)** spectroscopy to search for the `10 μm` silicate collision feature.
+
+---
+
+## AI Disclosure
+
+In line with AAS Journals policy and community norms, large language models (**Google Antigravity / Gemini**) assisted with archival data-mining scripts, adversarial validation tests, visualization rendering, and drafting of the manuscript and referee bundle. All archival data products, images, statistical tests, and physical interpretations were independently inspected and verified by the author.

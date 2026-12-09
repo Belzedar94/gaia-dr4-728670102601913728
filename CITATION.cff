@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3): Discovery, Multi-Observatory Light Curves, and Independent Adversarial Refereeing Bundle"
+message: "If you use this dataset, analysis scripts, or manuscript, please cite it as below."
+type: dataset
+authors:
+  - family-names: "Jiménez Alba"
+    given-names: "David"
+    affiliation: "Independent Researcher, Spain"
+date-released: "2026-12-09"
+version: "1.0.0"
+license: "MIT"
+keywords:
+  - "astronomy"
+  - "Gaia DR4"
+  - "SPHEREx"
+  - "debris disks"
+  - "dipper stars"
+  - "circumstellar dust"
+  - "time-domain astronomy"
+  - "archival astronomy"
+abstract: >-
+  Discovery package, reproducible scripts, archival data products (Gaia DR4 EpochPhotometry,
+  ZTF DR22, TESS Sector 48, AllWISE, NEOWISE-R, and NASA SPHEREx DR1), and independent
+  adversarial refereeing bundle for Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3),
+  an uncataloged high-latitude (b=+57.7 deg, z=+657 pc) mature solar-type dwarf exhibiting
+  15 years of deep gray occultations (up to 95% optical dimming), a 200-day mid-IR occultation
+  in 2016, a live simultaneous occultation captured by NASA SPHEREx DR1 on 2025 April 25,
+  and a co-spatial 9.2-sigma 12 um thermal excess (~295 K, L_IR/L_* ~ 1%).

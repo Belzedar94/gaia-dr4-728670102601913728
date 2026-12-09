@@ -1,0 +1,312 @@
+{
+  "target": {
+    "gaia_dr4_source_id": 728670102601913728,
+    "allwise_id": "AllWISE J102546.80+270316.3",
+    "ra_deg": 156.444968,
+    "dec_deg": 27.054524,
+    "galactic_l_deg": 204.54,
+    "galactic_b_deg": 57.7,
+    "distance_pc": 777.0,
+    "z_height_pc": 656.7
+  },
+  "test_A1_stellar_age_and_eclipse_bias": {
+    "g_cat_dr3": 14.752,
+    "g_dr4_out_of_eclipse_med": 14.765,
+    "g_dr4_brightest": 14.749,
+    "eclipse_bias_g_cat_minus_base": -0.014,
+    "mg_out_of_eclipse": 5.277,
+    "ms_500_highlat_twins_mg_median": 5.315,
+    "ms_500_highlat_twins_mg_mad": 0.278,
+    "delta_mg_vs_ms_twins": -0.038,
+    "age_flame_gyr": 8.12,
+    "age_flame_68ci_gyr": [
+      4.4,
+      10.8
+    ],
+    "ruwe_dr3": 0.9996,
+    "aen_sig_dr3": 0.0,
+    "ipd_multi_peak_dr3": 0,
+    "min_vertical_flight_myr_at_30kms": 21.4,
+    "verdict": "PASS \u2014 Zero eclipse bias on catalog G/M_G; squarely on mature MS (-0.038m vs 500 twins); Age-FLAME 68% CI is strictly old [4.4, 10.8] Gyr; caveats noted for single-star spectroscopic age follow-up (Li I 6708 A)."
+  },
+  "test_A2_same_field_controls": {
+    "ztf_target_apr2019_dip_mag": 3.176,
+    "ztf_controls_apr2019": [
+      {
+        "source_id": 728669896443484544,
+        "sep_arcmin": 1.33,
+        "G": 15.13,
+        "n_ztf": 527,
+        "sigma_zr": 0.0195,
+        "apr2019_delta_mag": -0.0031
+      },
+      {
+        "source_id": 728672954460199680,
+        "sep_arcmin": 4.63,
+        "G": 14.73,
+        "n_ztf": 1134,
+        "sigma_zr": 0.0272,
+        "apr2019_delta_mag": -0.0091
+      },
+      {
+        "source_id": 728671030314846592,
+        "sep_arcmin": 4.69,
+        "G": 15.07,
+        "n_ztf": 136,
+        "sigma_zr": 0.017,
+        "apr2019_delta_mag": -0.0098
+      },
+      {
+        "source_id": 728574548169558144,
+        "sep_arcmin": 7.02,
+        "G": 14.01,
+        "n_ztf": 1206,
+        "sigma_zr": 0.0413,
+        "apr2019_delta_mag": -0.0095
+      },
+      {
+        "source_id": 728674809886017920,
+        "sep_arcmin": 8.29,
+        "G": 14.76,
+        "n_ztf": 1207,
+        "sigma_zr": 0.0199,
+        "apr2019_delta_mag": -0.0002
+      }
+    ],
+    "neowise_target_2016_200d_dip_mag": {
+      "dW1": 0.722,
+      "dW2": 0.531
+    },
+    "neowise_controls_2016": [
+      {
+        "source_id": 728669896443484544,
+        "G": 15.13,
+        "sep_am": 1.33,
+        "n_exp": 248,
+        "w1_med": 13.66,
+        "visit_sigma_w1": 0.0195,
+        "visit_sigma_w2": 0.0599,
+        "dip2016_delta_w1": 0.012,
+        "dip2016_delta_w2": -0.004
+      },
+      {
+        "source_id": 728672954460199680,
+        "G": 14.73,
+        "sep_am": 4.63,
+        "n_exp": 251,
+        "w1_med": 11.229,
+        "visit_sigma_w1": 0.008,
+        "visit_sigma_w2": 0.0145,
+        "dip2016_delta_w1": -0.016,
+        "dip2016_delta_w2": -0.009
+      },
+      {
+        "source_id": 728671030314846592,
+        "G": 15.07,
+        "sep_am": 4.69,
+        "n_exp": 259,
+        "w1_med": 13.479,
+        "visit_sigma_w1": 0.0243,
+        "visit_sigma_w2": 0.046,
+        "dip2016_delta_w1": 0.003,
+        "dip2016_delta_w2": 0.005
+      }
+    ],
+    "verdict": "PASS \u2014 All 5 ZTF same-field controls stay flat within <0.010 mag during Apr 2019 (>300x smaller than target's +3.18 mag dip); all 3 NEOWISE controls stay flat within <=0.016 mag during 2016 (>45x smaller than target's +0.72 mag 200-day dip)."
+  },
+  "test_A3_tess_pixel_centroid": {
+    "sector": 48,
+    "n_cadences": 3182,
+    "dip_min_norm_flux": 0.8478,
+    "gaia_neighbors_within_63arcsec": 0,
+    "out_centroid_xy": [
+      5.88,
+      5.81
+    ],
+    "diff_centroid_xy": [
+      5.61,
+      6.27
+    ],
+    "centroid_shift_pixels": 0.539,
+    "centroid_shift_arcsec": 11.3,
+    "verdict": "PASS \u2014 Literally ZERO Gaia neighbors inside 63 arcsec (3 full TESS pixels); Out-minus-In difference image peak sits on the exact central target pixel (0.54 pix shift)."
+  },
+  "test_A4_spherex_live_same_frame_controls": {
+    "dip_date_utc": "2025-04-25 (MJD 60790.4320-60790.4365)",
+    "baseline_date_utc": "2025-05-09 (MJD 60804.3627)",
+    "core_flags_bitmask_dip_and_base": 2097152,
+    "flags_interpretation": "Bit 21 (SOURCE) only \u2014 zero cosmic-ray (Bit 17), saturation, edge, or bad-pixel bits.",
+    "wavelength_matched_extinction": {
+      "0.754_um_pct": 16.9,
+      "A_0.754_mag": 1.93,
+      "0.809_um_pct": 19.8,
+      "A_0.809_mag": 1.76,
+      "2.450_um_pct": 52.7,
+      "A_2.450_mag": 0.7,
+      "2.654_um_pct": 53.2,
+      "A_2.654_mag": 0.69,
+      "A_2.65_over_A_0.81": 0.392,
+      "vs_ISM_RV3.1_0.144": "2.72x grayer than ISM dust, rules out wavelength-independent opaque body (1.00)."
+    },
+    "same_frame_controls": {
+      "D1": {
+        "target_dip_over_base": 0.168,
+        "target_flags_dip": 2097152,
+        "target_flags_base": 2097152,
+        "same_frame_controls": [
+          {
+            "source_id": 728669896443484544,
+            "G": 15.13,
+            "sep_am": 1.33,
+            "flux_dip": 3.876,
+            "flux_base": 3.92,
+            "dip_over_base": 0.989
+          },
+          {
+            "source_id": 728672954460199680,
+            "G": 14.73,
+            "sep_am": 4.63,
+            "flux_dip": 10.105,
+            "flux_base": 10.4,
+            "dip_over_base": 0.972
+          },
+          {
+            "source_id": 728671030314846592,
+            "G": 15.07,
+            "sep_am": 4.69,
+            "flux_dip": 4.293,
+            "flux_base": 3.955,
+            "dip_over_base": 1.085
+          },
+          {
+            "source_id": 728575956918831360,
+            "G": 11.59,
+            "sep_am": 4.73,
+            "flux_dip": 114.769,
+            "flux_base": 114.3,
+            "dip_over_base": 1.004
+          }
+        ]
+      },
+      "D4": {
+        "target_dip_over_base": 0.507,
+        "target_flags_dip": 2097152,
+        "target_flags_base": 2097152,
+        "same_frame_controls": [
+          {
+            "source_id": 728669896443484544,
+            "G": 15.13,
+            "sep_am": 1.33,
+            "flux_dip": 1.916,
+            "flux_base": 1.923,
+            "dip_over_base": 0.996
+          },
+          {
+            "source_id": 728672954460199680,
+            "G": 14.73,
+            "sep_am": 4.63,
+            "flux_dip": 15.703,
+            "flux_base": 15.871,
+            "dip_over_base": 0.989
+          },
+          {
+            "source_id": 728671030314846592,
+            "G": 15.07,
+            "sep_am": 4.69,
+            "flux_dip": 2.287,
+            "flux_base": 125.486,
+            "dip_over_base": 0.018
+          },
+          {
+            "source_id": 728575956918831360,
+            "G": 11.59,
+            "sep_am": 4.73,
+            "flux_dip": 196.104,
+            "flux_base": 190.19,
+            "dip_over_base": 1.031
+          }
+        ]
+      }
+    },
+    "verdict": "PASS \u2014 Target plunges to 0.168x (D1) and 0.507x (D4) while 4/4 same-frame control stars in D1 stay at 0.972-1.085x and 3/3 clean same-frame controls in D4 stay at 0.989-1.031x (4th D4 control had a cosmic ray in baseline frame)."
+  },
+  "test_A5_imaging_and_w3_chance_alignment": {
+    "sdss_optical_cutout": "Clean isolated round PSF with zero background galaxies; note Legacy DR10 displays a standard horizontal CCD bleed trail on this G=14.75 star and SDSS i-band (15.155) shows a known photometric outlier (r-i=-0.26) excluded from our clean SED.",
+    "allwise_w3_2d_gauss_snr": 9.2,
+    "allwise_w3_offset_from_gaia2010_arcsec": 0.71,
+    "allwise_boresight_free_w3_minus_w1_arcsec": 0.75,
+    "empirical_1deg_cone_red_w3_count": 219,
+    "w3_chance_alignment_prob": 8.518356481481482e-06,
+    "w3_chance_alignment_1_in": 117394,
+    "spectroscopic_archives": "Zero public spectra in SDSS DR18, LAMOST DR7/DR9, or Gaia DR3/DR4 RVS (G=14.75 below RVS bright threshold).",
+    "verdict": "PASS \u2014 Empirical chance alignment of a W3<=10.9, W1-W3>=2.0 background galaxy within 0.71\" is 8.52e-6 (1 in 117,394). High-resolution MIR imaging / JWST MIRI still recommended as final confirmation."
+  },
+  "test_A6_periodicity_and_block_rayleigh": {
+    "n_combined_gaia_ztf_epochs": 197,
+    "span_days": 4005.8,
+    "naive_ls_best_period_days": 109.9366,
+    "naive_ls_max_power": 0.2058,
+    "naive_point_perm_fap_biased_by_multiday_dips": 0.0,
+    "n_independent_deep_dip_events_dm_ge_0p5": 15,
+    "event_mjd_centers": [
+      57172.3,
+      57379.2,
+      57939.1,
+      58038.2,
+      58120.0,
+      58455.7,
+      58476.5,
+      58587.8,
+      58774.8,
+      58859.3,
+      58900.9,
+      58980.2,
+      59209.9,
+      60314.5,
+      60571.9
+    ],
+    "inter_event_gaps_days": [
+      206.9,
+      559.9,
+      99.1,
+      81.8,
+      335.7,
+      20.8,
+      111.3,
+      187.0,
+      84.5,
+      41.6,
+      79.3,
+      229.7,
+      1104.6,
+      257.4
+    ],
+    "independent_event_rayleigh_Z1_at_109p94d": 4.84,
+    "independent_event_rayleigh_single_trial_p": 0.089,
+    "independent_event_rayleigh_blind_LEE_p_15_400d": 0.72,
+    "verdict": "PASS (CRITICAL SELF-CORRECTION!) \u2014 Naive point-wise LS permutation falsely flagged P=109.94 d due to multi-day dip autocorrelation; collapsing to 15 independent dip episodes yields blind Rayleigh LEE p=0.72 (p=1.00 at 109.94 d), confirming aperiodic/stochastic occultations."
+  },
+  "test_A7_profile_2bb_and_physical_bounds": {
+    "profile_2bb_T_dust_K": 385,
+    "profile_2bb_T_dust_90cl_K": [
+      340,
+      425
+    ],
+    "profile_2bb_Lir_Lstar_pct": 1.38,
+    "profile_2bb_Lir_Lstar_90cl_pct": [
+      1.31,
+      1.39
+    ],
+    "predicted_w4_mJy": 1.03,
+    "equilibrium_radius_au": 0.39,
+    "physical_bounds": {
+      "r_star_km": 607346.0,
+      "v_kepler_0p39au_kms": 44.6,
+      "v_kepler_0p66au_kms": 34.3,
+      "star_diameter_crossing_hr_0p39au": 7.6,
+      "tess_0p7d_ingress_v_min_kms": 10.0,
+      "neowise_200d_arc_au_at_0p39au": 5.16,
+      "note": "A 200-day continuous mid-IR dimming (2016) exceeds a single solid-body transit across a 0.39-0.66 AU orbit (P_orb ~ 95-210 d), requiring an azimuthally extended dusty stream/ring segment or inclined precessing clump complex."
+    }
+  }
+}

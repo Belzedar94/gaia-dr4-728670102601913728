@@ -1,0 +1,28 @@
+{
+  "title": "Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3): Discovery, 15-Year Multi-Observatory Archive, and Independent Adversarial Refereeing Bundle",
+  "upload_type": "dataset",
+  "description": "Timestamped discovery dataset, reproducible Python analysis pipeline, RNAAS manuscript, and independent 7-test adversarial refereeing bundle for Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3). Identified as the sole uncataloged high-latitude (|b|>=20 deg), isolated (RUWE<1.25), warm-IR (W1-W3>=0.80) extreme gray-dipping solar-type dwarf across 100% of all 403,061,676 variable stars in ESA Gaia DR4 VariSummary. Includes raw Gaia DR4 EpochPhotometry, ZTF DR22, TESS Sector 48 pixel-level light curve and difference-image centroid test, AllWISE 2D Gaussian astrometry, NEOWISE-R 10-year light curve with same-field controls, and NASA SPHEREx DR1 spectrophotometry including the live 2025 April 25 simultaneous occultation verified against same-frame control stars.",
+  "creators": [
+    {
+      "name": "Jiménez Alba, David",
+      "affiliation": "Independent Researcher, Spain"
+    }
+  ],
+  "keywords": [
+    "Gaia DR4",
+    "SPHEREx",
+    "Extreme Dipper",
+    "Debris Disk",
+    "Circumstellar Dust",
+    "ZTF",
+    "TESS",
+    "NEOWISE",
+    "AllWISE",
+    "Time-Domain Astronomy",
+    "Adversarial Refereeing"
+  ],
+  "license": "mit-license",
+  "access_right": "open",
+  "language": "eng",
+  "notes": "AI Disclosure: Large language models (Google Antigravity / Gemini) assisted with archival data-query scripting, statistical cross-checking, visualization, and manuscript/report drafting. All raw archival images, spectra, light curves, adversarial refereeing checks, and scientific conclusions were independently verified."
+}
