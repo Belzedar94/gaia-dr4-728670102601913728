@@ -693,8 +693,57 @@
     "kepler_semi_major_axis_au": 0.428,
     "verdict": "QUASI-PERIODIC \u2014 Test A6's 'aperiodic' verdict does not survive denser data. 45 robust ATLAS+ASAS-SN episodes cluster on P = 109.2 d. At the pre-specified 109.94 d the 34 episodes that Test A6 never saw give single-trial p = < 0.0005 (all robust episodes: < 0.0005). A blind scan gives window-null p = 0.0105 over 20-300 d, but only 0.2105 over 20-1500 d, where the null is dominated by the 1-yr observing-season peak (gap-permutation p = 0.0645). The signal appears in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 episodes fall outside the window, and the window drifts (early in 2020-2022, late since 2025), consistent with a period lengthening by ~{pdot_yr:.1f} d/yr but also with a wandering clump. Controls: 0 dip nights in 4 ASAS-SN control stars; ATLAS control dips are confined to shared bad-frame nights."
   },
-  "test_A10_catalina_2005_2016_DRAFT": {
-    "status": "DRAFT \u2014 same-field control stars not yet run (CSS cone-search service unavailable)",
+  "test_A10_catalina_2005_2016": {
+    "controls": {
+      "n_control_nights": 656,
+      "n_control_dip_nights": 0,
+      "stars": [
+        {
+          "gaia_dr3_source_id": "728669896443484544",
+          "css_master_id": 1126051033510,
+          "median_mag": 15.16,
+          "n_nights": 164,
+          "n_dip_nights": 0,
+          "max_dmag": 0.032,
+          "robust_scatter_mag": 0.01,
+          "max_dmag_on_target_dip_nights": 0.032,
+          "max_dmag_on_target_dip_nights_before_2012": 0.032
+        },
+        {
+          "gaia_dr3_source_id": "728671030314846592",
+          "css_master_id": 1126051034219,
+          "median_mag": 15.1,
+          "n_nights": 164,
+          "n_dip_nights": 0,
+          "max_dmag": 0.037,
+          "robust_scatter_mag": 0.011,
+          "max_dmag_on_target_dip_nights": 0.032,
+          "max_dmag_on_target_dip_nights_before_2012": 0.027
+        },
+        {
+          "gaia_dr3_source_id": "728674809886017920",
+          "css_master_id": 1126051035740,
+          "median_mag": 14.78,
+          "n_nights": 164,
+          "n_dip_nights": 0,
+          "max_dmag": 0.042,
+          "robust_scatter_mag": 0.014,
+          "max_dmag_on_target_dip_nights": 0.038,
+          "max_dmag_on_target_dip_nights_before_2012": 0.03
+        },
+        {
+          "gaia_dr3_source_id": "728676390433981824",
+          "css_master_id": 1126051036300,
+          "median_mag": 14.59,
+          "n_nights": 164,
+          "n_dip_nights": 0,
+          "max_dmag": 0.032,
+          "robust_scatter_mag": 0.011,
+          "max_dmag_on_target_dip_nights": 0.032,
+          "max_dmag_on_target_dip_nights_before_2012": 0.028
+        }
+      ]
+    },
     "source": "Catalina Surveys DR2, CSS_J102546.8+270316 (MasterID 1126051033543), unfiltered V",
     "n_exposures": 646,
     "n_nights": 164,
@@ -968,6 +1017,6 @@
         }
       }
     },
-    "verdict": "DRAFT (control stars pending) \u2014 Catalina shows dips back to MJD 53490 (Apr 2005). The fixed Test A9 ephemeris, extrapolated 15-20 years before the data it was fitted on, still finds the dips: 24/43 nights dimmed inside the window vs 14/50 outside in 2005-2011 (mean offset +9 d, p = < 0.00025). The Test A9 lengthening model (dP/dt = +0.37 d/yr) does not (p = 0.4268), so that rate is too fast. Over the joint 2005-2026 list (73 episodes) one period of 108.79 d fits, with a slower drift of +0.11 d/yr. A second instrument confirms one pre-2012 dip: WISE (4 control stars) shows the star 0.56 mag fainter at 3.4 um on 2010 Nov 19-20, with Catalina +1.1 mag four nights earlier. Caveats: no same-field control stars in Catalina itself yet; apart from that one dip only the 2012-2016 part is cross-checked (ASAS-SN); ~15 nights per year; depths beyond ~3 mag are near the survey limit."
+    "verdict": "PASS \u2014 Catalina shows dips back to MJD 53490 (Apr 2005). The fixed Test A9 ephemeris, extrapolated 15-20 years before the data it was fitted on, still finds the dips: 24/43 nights dimmed inside the window vs 14/50 outside in 2005-2011 (mean offset +9 d, p = < 0.00025). The Test A9 lengthening model (dP/dt = +0.37 d/yr) does not (p = 0.4268), so that rate is too fast. Over the joint 2005-2026 list (73 episodes) one period of 108.79 d fits, with a slower drift of +0.11 d/yr. A second instrument confirms one pre-2012 dip: WISE (4 control stars) shows the star 0.56 mag fainter at 3.4 um on 2010 Nov 19-20, with Catalina +1.1 mag four nights earlier. Four same-field control stars on the same nights show 0 dip nights in 656 control-nights (largest dimming +0.04 mag). Caveats: ~15 nights per year, so many episodes are single nights; depths beyond ~3 mag are near the survey limit; the random-walk alternative to a secular drift is not re-tested here."
   }
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Test A10 (community add-on, DRAFT — control stars pending): Catalina Sky Survey 2005-2016
+Test A10 (community add-on): Catalina Sky Survey 2005-2016
   Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3)
 
 The Catalina Sky Survey (CSS DR2, unfiltered V) observed the star on 164 nights from April 2005
@@ -17,8 +17,8 @@ This script runs 100% offline from the bundled CSVs and:
      and measures the window's width and occupancy era by era (plus a sparse PTF check),
   6. merges the result into referee_bundle/adversarial_referee_results.json as `test_A10_...`.
 
-NOT YET DONE (why this is a draft): same-field control stars in Catalina. The CSS cone-search
-service stopped returning results before control positions could be downloaded.
+Same-field controls: 4 control stars (the ones used for ATLAS and ASAS-SN in Test A9) observed on
+the same 164 nights, in data/catalina_css_controls.csv.
 
 Data provenance: Catalina Surveys Data Release 2 (Drake et al. 2009), object
 CSS_J102546.8+270316 (MasterID 1126051033543), via the CSS DR2 positional cone search at
@@ -76,7 +76,7 @@ def fmt_p(p):
 
 def main():
     print("=" * 88)
-    print("[TEST A10 — DRAFT] Catalina Sky Survey 2005-2016: out-of-sample test of the 109 d dip window")
+    print("[TEST A10] Catalina Sky Survey 2005-2016: out-of-sample test of the 109 d dip window")
     print("=" * 88)
     d = pd.read_csv(DATA / "catalina_css_lc.csv")
     d["night"] = np.floor(d["MJD"] + 0.3)
@@ -91,6 +91,28 @@ def main():
           f"median within-night scatter {dn['sd'].median():.3f} mag; all Blend flags = {int(d['Blend'].max())}")
     print(f"  Earliest dip night: MJD {dn['night'].min():.0f} (+{float(dn.iloc[0]['dmag']):.2f} mag). "
           f"Deepest nights reach V ~ {n['mag'].max():.1f}, close to the survey limit, so depths beyond ~3 mag are soft.")
+
+    # ---------- same-field control stars, same nights ----------
+    cc = pd.read_csv(DATA / "catalina_css_controls.csv", dtype={"gaia_dr3_source_id": str})
+    cc["night"] = np.floor(cc["MJD"] + 0.3)
+    tdip, early = set(dn["night"]), set(dn[dn["night"] < SPLIT_MJD]["night"])
+    ctl_rows, n_ctl_nights, n_ctl_dips = [], 0, 0
+    for sid, gc in cc.groupby("gaia_dr3_source_id"):
+        cn = gc.groupby("night")["Mag"].median().reset_index()
+        cn["dmag"] = cn["Mag"] - np.percentile(cn["Mag"], 20)
+        on = cn[cn["night"].isin(tdip)]
+        n_ctl_nights += len(cn)
+        n_ctl_dips += int((cn["dmag"] >= DIP_MAG).sum())
+        ctl_rows.append({"gaia_dr3_source_id": sid, "css_master_id": int(gc["MasterID"].iloc[0]), "median_mag": round(float(cn["Mag"].median()), 2), "n_nights": int(len(cn)),
+                         "n_dip_nights": int((cn["dmag"] >= DIP_MAG).sum()), "max_dmag": round(float(cn["dmag"].max()), 3),
+                         "robust_scatter_mag": round(float(1.4826 * np.median(np.abs(cn["dmag"] - cn["dmag"].median()))), 3),
+                         "max_dmag_on_target_dip_nights": round(float(on["dmag"].max()), 3),
+                         "max_dmag_on_target_dip_nights_before_2012": round(float(cn[cn["night"].isin(early)]["dmag"].max()), 3)})
+        r_ = ctl_rows[-1]
+        print(f"  Control {sid} (V = {r_['median_mag']}): {r_['n_nights']} nights, dip nights {r_['n_dip_nights']}, largest dimming +{r_['max_dmag']:.2f} mag, "
+              f"scatter {r_['robust_scatter_mag']:.3f} mag; on the target's {len(on)} dip nights: largest +{r_['max_dmag_on_target_dip_nights']:.2f} mag")
+    print(f"  Controls total: {n_ctl_dips} dip nights in {n_ctl_nights} control-nights, vs {len(dn)}/{len(n)} for the target; "
+          f"on the {len(early)} target dip nights before 2012 no control dims by more than +{max(r_['max_dmag_on_target_dip_nights_before_2012'] for r_ in ctl_rows):.2f} mag")
 
     # ---------- cross-check against ASAS-SN on overlapping nights ----------
     sn = pd.read_csv(DATA / "asassn_skypatrol_v3.csv")
@@ -261,18 +283,20 @@ def main():
     first_date = (datetime.date(1858, 11, 17) + datetime.timedelta(days=int(dn["night"].min()))).strftime("%b %Y")
     fx, ln = era_res["2005_2011_out_of_sample"]["fixed_A9_ephemeris"], era_res["2005_2011_out_of_sample"]["lengthening_from_A9"]
     verdict = (
-        f"DRAFT (control stars pending) — Catalina shows dips back to MJD {dn['night'].min():.0f} ({first_date}). The fixed Test A9 ephemeris, extrapolated "
+        f"PASS — Catalina shows dips back to MJD {dn['night'].min():.0f} ({first_date}). The fixed Test A9 ephemeris, extrapolated "
         f"15-20 years before the data it was fitted on, still finds the dips: {fx['dimmed_inside_window'][0]}/{fx['dimmed_inside_window'][1]} nights dimmed inside the "
         f"window vs {fx['dimmed_outside_window'][0]}/{fx['dimmed_outside_window'][1]} outside in 2005-2011 (mean offset {fx['mean_offset_d']:+.0f} d, p = {fmt_p(fx['p_window_null'])}). "
         f"The Test A9 lengthening model (dP/dt = {pdot_a9:+.2f} d/yr) does not (p = {fmt_p(ln['p_window_null'])}), so that rate is too fast. "
         f"Over the joint 2005-2026 list ({len(t)} episodes) one period of {p_joint:.2f} d fits, with a slower drift of {pdot:+.2f} d/yr. "
         f"A second instrument confirms one pre-2012 dip: WISE (4 control stars) shows the star {dw1:.2f} mag fainter at 3.4 um on 2010 Nov 19-20, with Catalina +1.1 mag four nights earlier. "
-        "Caveats: no same-field control stars in Catalina itself yet; apart from that one dip only the 2012-2016 part is cross-checked (ASAS-SN); ~15 nights per year; depths beyond ~3 mag are near the survey limit."
+        f"Four same-field control stars on the same nights show {n_ctl_dips} dip nights in {n_ctl_nights} control-nights (largest dimming +{max(r_['max_dmag'] for r_ in ctl_rows):.2f} mag). "
+        "Caveats: ~15 nights per year, so many episodes are single nights; depths beyond ~3 mag are near the survey limit; the random-walk alternative to a secular drift is not re-tested here."
     )
     print(f"  Verdict: {verdict}")
     print("=" * 88)
-    res["test_A10_catalina_2005_2016_DRAFT"] = {
-        "status": "DRAFT — same-field control stars not yet run (CSS cone-search service unavailable)",
+    res.pop("test_A10_catalina_2005_2016_DRAFT", None)
+    res["test_A10_catalina_2005_2016"] = {
+        "controls": {"n_control_nights": n_ctl_nights, "n_control_dip_nights": n_ctl_dips, "stars": ctl_rows},
         "source": "Catalina Surveys DR2, CSS_J102546.8+270316 (MasterID 1126051033543), unfiltered V",
         "n_exposures": int(len(d)), "n_nights": int(len(n)), "mjd_range": [float(n["night"].min()), float(n["night"].max())],
         "baseline_mag": round(base, 3), "dip_threshold_mag": DIP_MAG, "n_dip_nights": int(len(dn)),
@@ -294,7 +318,7 @@ def main():
         "verdict": verdict,
     }
     (BUNDLE / "adversarial_referee_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
-    print("  Merged test_A10_catalina_2005_2016_DRAFT into referee_bundle/adversarial_referee_results.json")
+    print("  Merged test_A10_catalina_2005_2016 into referee_bundle/adversarial_referee_results.json")
 
 
 if __name__ == "__main__":
