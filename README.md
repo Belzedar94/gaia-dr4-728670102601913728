@@ -33,8 +33,8 @@ It has **zero prior entries** in SIMBAD, AAVSO VSX, Gaia DR3 variability catalog
 | **Live SPHEREx Dip** | **2025 Apr 25: `17–20%` at `0.75–0.81 μm` & `53%` at `2.45–2.65 μm` (`A_2.65/A_0.81 = 0.39`)** | NASA SPHEREx DR1 (same-frame ctrls `97–109%`) |
 | **Gaia Extinction Law** | `d(BP - RP)/dG = +0.144` (**`3.5×` grayer than `R_V=3.1` ISM dust**, non-opaque) | 61 simultaneous Gaia DR4 epochs |
 | **12 μm Thermal Excess** | `W3 = 10.855` (`1.44 mJy`, `~10×` star, `9.2σ`, `0.71"` offset, **`P_chance = 8.5×10⁻⁶`**) | AllWISE 2D Gaussian + profile 2-BB (`~385 K`, `1.4%`) |
-| **Dense Ground Monitoring** | **`1,496` nights (2012–2026): dimmed by `>25%` on `27.7%` of nights**, `>50%` on `~17%`, `>80%` on `~6%` · `58` dip episodes (`46` robust) · most recent `2026 Nov 4–16` (down to `~8%`) | ATLAS forced phot. + ASAS-SN Sky Patrol V3 (`4` controls each: `0` ASAS-SN dip nights; ATLAS `<=1` after bad-frame cut) |
-| **Periodicity** | **Quasi-periodic: dips recur in a `~44 d`-wide window every `109.2 d`** (`58%` of nights dimmed at window centre vs `1%` at the opposite phase; `36/49` cycles populated). Pre-specified `109.94 d` test on `35` episodes absent from Test A6: `p < 0.0005`. The window drifts: local period `107.8 → 111.1 d` over 2013–2026 (`dP/dt ≈ +0.4 d/yr`, suggestive only). *Supersedes the 15-episode "aperiodic" result (Test A6).* | Test A9: window-preserving + gap-permutation Rayleigh nulls; independent Gaia DR4 fold agrees |
+| **Dense Ground Monitoring** | **`1,497` nights (2012–2026): dimmed by `>25%` on `27.3%` of nights**, `>50%` on `~16%`, `>80%` on `~6%` · `58` dip episodes (`45` robust) · most recent `2026 Nov 4–16` (down to `~15%`) | ATLAS forced phot. + ASAS-SN Sky Patrol V3 (`4` controls each: `0` ASAS-SN dip nights; ATLAS `<=1` after bad-frame cut; ATLAS flux scale measured on reduced images) |
+| **Periodicity** | **Quasi-periodic: dips recur in a `~44 d`-wide window every `109.2 d`** (`56%` of nights dimmed at window centre vs `2%` at the opposite phase; `36/49` cycles populated). Pre-specified `109.94 d` test on `34` episodes absent from Test A6: `p < 0.0005`. The window drifts: local period `107.8 → 111.7 d` over 2013–2026 (`dP/dt ≈ +0.4 d/yr`, suggestive only). *Supersedes the 15-episode "aperiodic" result (Test A6).* | Test A9: window-preserving + gap-permutation Rayleigh nulls; independent Gaia DR4 fold agrees |
 
 ![SPHEREx Live Dip and Physics](media/card2_spherex_live_and_physics.png)
 
@@ -87,6 +87,7 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── panstarrs_dr2_controls.csv                # 610 PS1 DR2 detections of 12 same-field control stars (1.3'-8.8')
 │   ├── atlas_forced_phot.csv                     # 4,043 ATLAS forced-photometry epochs (o, c difference fluxes; 2015-2026)
 │   ├── atlas_forced_phot_controls.csv            # ATLAS forced photometry of 4 same-field control stars
+│   ├── atlas_forced_phot_reduced.csv             # ATLAS forced photometry on reduced (undifferenced) images: sets the flux scale
 │   ├── asassn_skypatrol_v3.csv                   # 4,328 ASAS-SN Sky Patrol V3 epochs (V, g; 2012-2026)
 │   ├── asassn_skypatrol_v3_controls.csv          # ASAS-SN Sky Patrol V3 light curves of the same 4 control stars
 │   ├── catalina_css_lc.csv                       # 646 Catalina Sky Survey DR2 exposures (unfiltered V; 2005-2016) [draft, no controls yet]

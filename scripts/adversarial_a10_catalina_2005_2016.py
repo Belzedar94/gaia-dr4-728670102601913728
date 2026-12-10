@@ -5,7 +5,7 @@ Test A10 (community add-on, DRAFT — control stars pending): Catalina Sky Surve
 
 The Catalina Sky Survey (CSS DR2, unfiltered V) observed the star on 164 nights from April 2005
 to April 2016. The 2005-2011 part pre-dates every data set used to derive the Test A9 dip-window
-ephemeris (P = 109.15 d, centre MJD 60000.0 + N*P, +/- 22 d), so it is a true out-of-sample test.
+ephemeris (P = 109.21 d, centre MJD 60001.0 + N*P, +/- 22 d), so it is a true out-of-sample test.
 
 This script runs 100% offline from the bundled CSVs and:
   1. builds nightly medians and flags dip nights (>= 0.30 mag below the 20th-percentile baseline),
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 BUNDLE = ROOT / "referee_bundle"
 
-P_A9, T0_A9, HALF_WINDOW_D = 109.15, 60000.0, 22.0   # fixed ephemeris from Test A9
+P_A9, T0_A9, HALF_WINDOW_D = 109.21, 60001.0, 22.0   # fixed ephemeris from Test A9
 DIP_MAG = 0.30
 EPISODE_GAP_D = 15.0
 SPLIT_MJD = 55900.0        # 2005-2011 (no ATLAS/ASAS-SN yet) | 2012-2016
@@ -202,7 +202,7 @@ def main():
     t_a9 = np.array(res["test_A9_atlas_asassn_controls_and_109d_cycle"]["episodes"]["robust_min_mjd"])
     c2_a9 = np.polyfit(np.round((t_a9 - T0_A9) / P_A9), t_a9, 2)      # Test A9 lengthening-period (quadratic O-C) model
     pdot_a9 = 2 * c2_a9[0] / c2_a9[1] * 365.25
-    models = {"fixed_109p15d": offset_fixed, "lengthening_from_A9": make_offset_poly(c2_a9)}
+    models = {"fixed_A9_ephemeris": offset_fixed, "lengthening_from_A9": make_offset_poly(c2_a9)}
     eras = {"2005_2011_out_of_sample": n[n["night"] < SPLIT_MJD], "2012_2016": n[n["night"] >= SPLIT_MJD]}
     era_res = {}
     print(f"  Predictions tested: fixed P = {P_A9} d; lengthening model from Test A9 (dP/dt = {pdot_a9:+.2f} d/yr)")
@@ -259,7 +259,7 @@ def main():
 
     import datetime
     first_date = (datetime.date(1858, 11, 17) + datetime.timedelta(days=int(dn["night"].min()))).strftime("%b %Y")
-    fx, ln = era_res["2005_2011_out_of_sample"]["fixed_109p15d"], era_res["2005_2011_out_of_sample"]["lengthening_from_A9"]
+    fx, ln = era_res["2005_2011_out_of_sample"]["fixed_A9_ephemeris"], era_res["2005_2011_out_of_sample"]["lengthening_from_A9"]
     verdict = (
         f"DRAFT (control stars pending) — Catalina shows dips back to MJD {dn['night'].min():.0f} ({first_date}). The fixed Test A9 ephemeris, extrapolated "
         f"15-20 years before the data it was fitted on, still finds the dips: {fx['dimmed_inside_window'][0]}/{fx['dimmed_inside_window'][1]} nights dimmed inside the "
