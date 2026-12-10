@@ -110,13 +110,13 @@ def main():
     print("    visits with the star optically dimmed (>= 0.25 mag) at the same time:")
     for _, x in paired.iterrows():
         print(f"      {x['date']}: A_opt {x['Aopt']:.2f} (range {x['Aopt_lo']:.2f}..{x['Aopt_hi']:.2f}; {x['src']})  A_W1 {x['A1']:+.2f}  A_W2 {x['A2']:+.2f}  -> A_W1/A_opt = {x['r1']:.2f}")
-    deep = paired[paired["Aopt"] >= 0.5]
+    deep = paired[paired["A1"] >= 0.15]      # visits where the infrared dimming itself is well measured
     r34 = float(deep["r1"].median())
     r34_err = max(float((deep["r1"].max() - deep["r1"].min()) / 2), 0.07)
     ir_dim = r[r["A1"] >= 0.15]
     r46 = ir_dim["A2"] / ir_dim["A1"]
     r46_med, r46_err = float(r46.median()), max(float(1.4826 * np.median(np.abs(r46 - r46.median()))), 0.10)
-    print(f"    A(3.4 um)/A_opt from the {len(deep)} visits with A_opt >= 0.5: {r34:.2f} +/- {r34_err:.2f}; shallower visits give {paired[paired['Aopt'] < 0.5]['r1'].min():.2f}..{paired[paired['Aopt'] < 0.5]['r1'].max():.2f}")
+    print(f"    A(3.4 um)/A_opt from the {len(deep)} paired visits with A_W1 >= 0.15: {r34:.2f} +/- {r34_err:.2f}; visits with weaker infrared dimming give {paired[paired['A1'] < 0.15]['r1'].min():.2f}..{paired[paired['A1'] < 0.15]['r1'].max():.2f}")
     print(f"    A(4.6 um)/A(3.4 um) from {len(ir_dim)} visits with A_W1 >= 0.15: {r46_med:.2f} +/- {r46_err:.2f} (" + ", ".join(f"{d}: {v:.2f}" for d, v in zip(ir_dim['date'], r46)) + ")")
 
     # ---------- 2. was 2016 one 200-day event? ----------
