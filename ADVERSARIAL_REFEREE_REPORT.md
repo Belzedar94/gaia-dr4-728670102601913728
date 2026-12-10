@@ -81,6 +81,20 @@ Every single instrumental, crowding, zero-point, and sampling-artifact explanati
 
 ---
 
+### Test A11 (Community Add-On) — How Grey Is the Dimming? Gaia DR4 Epoch BP/RP Spectra of 28 Dip Transits
+- **Attack hypothesis:** The "gray dust" claim rests on two broadband Gaia colours (`d(BP-RP)/dG = +0.144`) and one SPHEREx epoch. Broadband colours cannot separate truly wavelength-independent blocking (an opaque screen or partial covering) from large-grain dust, and a single slope could hide dip-to-dip differences.
+- **Measured test:**
+  - **Data:** Gaia DR4 released per-transit BP/RP low-resolution spectra for this star (XpEpochSpectrum "Golden Sample", `G < 16`): **`80` transits, `28` during dips** (`0.40–2.37 mag`). Each spectrum is divided by the median of the star's own `34` out-of-dip spectra on a `20 nm` grid from `410` to `900 nm`.
+  - **Result:** blue light is dimmed more than red in **`28/28`** dip transits. With `A ∝ λ^-β`, regressing the colour slope on dip depth over all `80` transits gives **`β = 0.44 ± 0.04`** (leave-one-episode-out: `0.40–0.48`), against **`β = 1.36`** for interstellar dust (CCM89, `R_V = 3.1`) and `0` for a perfectly grey occulter. Equivalent `R_V = A(550)/(A(440) − A(550)) ≈ 11`.
+  - **Stacked curve (`19` transits deeper than `0.6 mag`), `A(λ)/A(650 nm)`:** `1.17` at `410 nm`, `1.10` at `530 nm`, `0.92` at `780 nm`, `0.87` at `900 nm` (interstellar: `1.73`, `1.26`, `0.76`, `0.58`).
+  - **Same colour at every depth:** per-episode `β` for `10` of `11` episodes averages `0.36` (sd `0.09`) across depths of `0.4–2.4 mag`. **One episode, `MJD 57172` (June 2015), is distinctly less grey: `β = 1.0`.**
+  - **Control stars:** the same procedure on `24` non-variable stars of similar colour from the same bulk file (`12` as bright, `12` about `1 mag` fainter; `1,752` transits) gives a per-transit colour-slope noise of `0.05–0.06 mag`, with `49%` of transits negative and `3.4%` as negative as the target's median dip. In the controls the slope correlates with small instrumental flux losses, but along a much steeper relation than the target's dips follow.
+  - **Cross-check with the bundled photometry:** on `23` dip transits, `A_BP/A_RP = 1.167` from the spectra and `1.156` from `gaia_dr4_epoch_phot.csv` (interstellar: `~1.6–1.7`).
+  - **Grain-size models (Mie, optional, needs `miepython`):** fitting the optical curve together with the Test A4 SPHEREx ratio `A(2.65)/A(0.81) = 0.39`, an interstellar-like size distribution (`0.005–0.25 μm`) is rejected (`χ² > 1,400` for 25 points). A collisional power law `n(a) ∝ a^-3.5` from `a_min ≈ 0.1 μm` to `10 μm` fits the optical curve (`χ² = 26` for silicate-like grains) and gives `A(2.65)/A(0.81) = 0.52`. Only this one power-law index was tried, so `a_min` is indicative, not a measurement.
+- **Verdict:** **PASS, with a refinement.** The dimming is nearly but not perfectly grey: it has a small, consistent colour that an opaque screen cannot produce, even in a dip that removes `89%` of the light. The occulter is semi-transparent dust dominated by grains much larger than interstellar ones. *Open caveats:* (1) single shallow dips are not individually significant against the `0.05–0.06 mag` control noise — the claim is the ensemble and its scaling with depth; (2) the reference is the star's own out-of-dip spectrum, so any permanent circumstellar extinction is not measured; (3) the epoch spectra end in early 2020; (4) the grain-size fit is model-dependent.
+
+---
+
 ## Priority Follow-Up Observations Requested from the Community
 
 1. **Medium/High-Resolution Optical Spectroscopy** (e.g., NOT/FIES, TNG/HARPS-N, Keck/HIRES, VLT/UVES, MMT/Hectochelle): measure radial velocity (test for unseen companion), `Li I 6708 Å` (definitive age), `Hα` / `Ca II H&K` activity, `v sin i`, and `[Fe/H]`.

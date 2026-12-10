@@ -31,6 +31,7 @@ It has **zero prior entries** in SIMBAD, AAVSO VSX, Gaia DR3 variability catalog
 | **Mid-IR Blackout** | **`~200-day` dip in 2016: `ΔW1 = +0.72 mag` (49%), `ΔW2 = +0.53 mag` (39%)** | NEOWISE-R (`3` controls `<=0.016m`) |
 | **Live SPHEREx Dip** | **2025 Apr 25: `17–20%` at `0.75–0.81 μm` & `53%` at `2.45–2.65 μm` (`A_2.65/A_0.81 = 0.39`)** | NASA SPHEREx DR1 (same-frame ctrls `97–109%`) |
 | **Gaia Extinction Law** | `d(BP - RP)/dG = +0.144` (**`3.5×` grayer than `R_V=3.1` ISM dust**, non-opaque) | 61 simultaneous Gaia DR4 epochs |
+| **Spectral Extinction Curve** | **`A ∝ λ^-0.44 ± 0.04` over `410–900 nm`** (interstellar: `λ^-1.36`; equivalent `R_V ≈ 11`); blue dimmed more than red in `28/28` dip transits, same colour from `0.4` to `2.4 mag` depth → semi-transparent large-grain dust, not an opaque screen | Gaia DR4 epoch BP/RP spectra, 80 transits (Test A11: `24` control stars; matches epoch photometry `A_BP/A_RP = 1.16`) |
 | **12 μm Thermal Excess** | `W3 = 10.855` (`1.44 mJy`, `~10×` star, `9.2σ`, `0.71"` offset, **`P_chance = 8.5×10⁻⁶`**) | AllWISE 2D Gaussian + profile 2-BB (`~385 K`, `1.4%`) |
 | **Periodicity** | **Aperiodic / stochastic** (15 independent dip episodes → blind Rayleigh `LEE p = 0.72`) | Block Rayleigh test (rejects naive 110 d alias) |
 
@@ -45,6 +46,7 @@ Before sharing this object publicly, I ran a **7-test Independent Adversarial Re
 - Full written report & honest list of open caveats: **[`ADVERSARIAL_REFEREE_REPORT.md`](ADVERSARIAL_REFEREE_REPORT.md)**
 - Machine-readable JSON results: **[`referee_bundle/adversarial_referee_results.json`](referee_bundle/adversarial_referee_results.json)**
 - 6-panel visual verification figure: **[`referee_bundle/ADVERSARIAL_REFEREE_TESTS.png`](referee_bundle/ADVERSARIAL_REFEREE_TESTS.png)**
+- Community add-on **Test A11** (Gaia DR4 epoch BP/RP spectra of 28 dip transits: the dimming is nearly but not perfectly grey, `A ∝ λ^-0.44`): `python scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py` (offline; `pip install miepython` for the optional grain-size models)
 
 ---
 
@@ -79,6 +81,9 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── ztf_lightcurve.csv                        # 136 ZTF DR22 epochs (g, r; 2018-2024)
 │   ├── tess_s48_clean_lc.csv                     # 3,182 NASA TESS Sector 48 cadences (Feb 2022)
 │   ├── neowise_10yr.csv                          # 274 NEOWISE-R single-exposure measurements (2014-2024)
+│   ├── gaia_dr4_xp_epoch_spectra.csv             # 80 Gaia DR4 epoch BP/RP spectra, raw samples (pseudo-wavelength, flux, error)
+│   ├── gaia_dr4_xp_epoch_resampled.csv           # The same 80 spectra interpolated onto 410-900 nm (20 nm grid)
+│   ├── gaia_dr4_xp_epoch_controls_resampled.csv  # Epoch spectra of 24 non-variable control stars on the same grid
 │   ├── spherex_dr1_raw.csv                       # 85 clean NASA SPHEREx DR1 exposures (0.75-5.05 um)
 │   └── spherex_dr1_binned.csv                    # Binned out-of-eclipse SPHEREx DR1 spectrum
 ├── paper/
@@ -98,7 +103,8 @@ python scripts/build_social_visuals_and_animation.py
     ├── build_social_visuals_and_animation.py     # Reproduces cards & MP4/GIF animation
     ├── adversarial_referee_728670102601913728.py # Tests A1-A4 (age bias, ZTF/NEOWISE ctrls, TESS diff image)
     ├── adversarial_spherex_sameframe_addon.py    # SPHEREx live-dip same-frame controls & sequential NEOWISE
-    └── adversarial_part2_a5_a6_a7.py             # Tests A5-A7 (AllWISE W3 chance align, Lomb-Scargle, bounds)
+    ├── adversarial_part2_a5_a6_a7.py             # Tests A5-A7 (AllWISE W3 chance align, Lomb-Scargle, bounds)
+    └── adversarial_a11_gaia_xp_epoch_dust_colour.py # Test A11 add-on (Gaia DR4 epoch BP/RP spectra: dimming vs wavelength)
 ```
 
 ---
