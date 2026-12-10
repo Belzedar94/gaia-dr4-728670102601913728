@@ -89,6 +89,7 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── atlas_forced_phot_controls.csv            # ATLAS forced photometry of 4 same-field control stars
 │   ├── asassn_skypatrol_v3.csv                   # 4,328 ASAS-SN Sky Patrol V3 epochs (V, g; 2012-2026)
 │   ├── asassn_skypatrol_v3_controls.csv          # ASAS-SN Sky Patrol V3 light curves of the same 4 control stars
+│   ├── catalina_css_lc.csv                       # 646 Catalina Sky Survey DR2 exposures (unfiltered V; 2005-2016) [draft, no controls yet]
 │   ├── spherex_dr1_raw.csv                       # 85 clean NASA SPHEREx DR1 exposures (0.75-5.05 um)
 │   └── spherex_dr1_binned.csv                    # Binned out-of-eclipse SPHEREx DR1 spectrum
 ├── paper/
@@ -110,7 +111,8 @@ python scripts/build_social_visuals_and_animation.py
     ├── adversarial_spherex_sameframe_addon.py    # SPHEREx live-dip same-frame controls & sequential NEOWISE
     ├── adversarial_part2_a5_a6_a7.py             # Tests A5-A7 (AllWISE W3 chance align, Lomb-Scargle, bounds)
     ├── adversarial_a8_panstarrs_dr2_epochs.py    # Test A8 add-on (Pan-STARRS1 DR2 epoch dips + same-exposure controls)
-    └── adversarial_a9_atlas_asassn_109d_cycle.py # Test A9 add-on (ATLAS + ASAS-SN controls, 58 episodes, 109.2 d cycle)
+    ├── adversarial_a9_atlas_asassn_109d_cycle.py # Test A9 add-on (ATLAS + ASAS-SN controls, 58 episodes, 109.2 d cycle)
+    └── adversarial_a10_catalina_2005_2016.py     # Test A10 add-on, DRAFT (Catalina 2005-2016: out-of-sample test of the 109 d window)
 ```
 
 ---

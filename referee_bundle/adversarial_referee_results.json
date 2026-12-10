@@ -693,5 +693,150 @@
     ],
     "kepler_semi_major_axis_au": 0.428,
     "verdict": "QUASI-PERIODIC \u2014 Test A6's 'aperiodic' verdict does not survive denser data. 46 robust ATLAS+ASAS-SN episodes cluster on P = 109.2 d. At the pre-specified 109.94 d the 35 episodes that Test A6 never saw give single-trial p = < 0.0005 (all robust episodes: < 0.0005). A blind scan gives window-null p = 0.0050 over 20-300 d, but only 0.1745 over 20-1500 d, where the null is dominated by the 1-yr observing-season peak (gap-permutation p = 0.0350). The signal appears in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 episodes fall outside the window, and the window drifts (early in 2020-2022, late since 2025), consistent with a period lengthening by ~{pdot_yr:.1f} d/yr but also with a wandering clump. Controls: 0 dip nights in 4 ASAS-SN control stars; ATLAS control dips are confined to shared bad-frame nights."
+  },
+  "test_A10_catalina_2005_2016_DRAFT": {
+    "status": "DRAFT \u2014 same-field control stars not yet run (CSS cone-search service unavailable)",
+    "source": "Catalina Surveys DR2, CSS_J102546.8+270316 (MasterID 1126051033543), unfiltered V",
+    "n_exposures": 646,
+    "n_nights": 164,
+    "mjd_range": [
+      53470.0,
+      57478.0
+    ],
+    "baseline_mag": 14.765,
+    "dip_threshold_mag": 0.3,
+    "n_dip_nights": 58,
+    "n_dip_nights_all_exposures_faint": 56,
+    "earliest_dip_mjd": 53490.0,
+    "asassn_crosscheck": {
+      "n_paired_nights": 24,
+      "flux_correlation": 0.961,
+      "catalina_dips_confirmed": [
+        10,
+        10
+      ],
+      "catalina_normal_but_asassn_dimmed": [
+        0,
+        14
+      ]
+    },
+    "fixed_ephemeris_tested": {
+      "period_d": 109.15,
+      "window_centre_mjd": 60000.0,
+      "half_window_d": 22.0
+    },
+    "lengthening_model_tested_dPdt_d_per_yr": 0.361,
+    "eras": {
+      "2005_2011_out_of_sample": {
+        "n_nights": 93,
+        "n_dip_nights": 38,
+        "fixed_109p15d": {
+          "dimmed_inside_window": [
+            25,
+            46
+          ],
+          "dimmed_outside_window": [
+            13,
+            47
+          ],
+          "mean_offset_d": 7.3,
+          "alignment_mean_cos": 0.377,
+          "p_window_null": 0.0
+        },
+        "lengthening_from_A9": {
+          "dimmed_inside_window": [
+            14,
+            35
+          ],
+          "dimmed_outside_window": [
+            24,
+            58
+          ],
+          "mean_offset_d": 29.6,
+          "alignment_mean_cos": -0.047,
+          "p_window_null": 0.65425
+        }
+      },
+      "2012_2016": {
+        "n_nights": 71,
+        "n_dip_nights": 20,
+        "fixed_109p15d": {
+          "dimmed_inside_window": [
+            11,
+            30
+          ],
+          "dimmed_outside_window": [
+            9,
+            41
+          ],
+          "mean_offset_d": 17.3,
+          "alignment_mean_cos": 0.226,
+          "p_window_null": 0.03375
+        },
+        "lengthening_from_A9": {
+          "dimmed_inside_window": [
+            13,
+            28
+          ],
+          "dimmed_outside_window": [
+            7,
+            43
+          ],
+          "mean_offset_d": 0.5,
+          "alignment_mean_cos": 0.38,
+          "p_window_null": 0.0015
+        }
+      }
+    },
+    "joint_2005_2026": {
+      "n_episodes": 74,
+      "n_catalina_only_episodes": 28,
+      "best_period_d": 108.79,
+      "period_bootstrap_16_84": [
+        108.61,
+        109.01
+      ],
+      "dPdt_d_per_yr": 0.108,
+      "dPdt_bootstrap_95": [
+        0.02,
+        0.188
+      ],
+      "f_statistic": 7.0,
+      "local_period_by_era": {
+        "2005-2011": {
+          "n_episodes": 19,
+          "best_period_d": 106.2,
+          "dz_lt_2_range_d": [
+            104.9,
+            107.4
+          ]
+        },
+        "2011-2017": {
+          "n_episodes": 18,
+          "best_period_d": 108.7,
+          "dz_lt_2_range_d": [
+            107.5,
+            110.0
+          ]
+        },
+        "2017-2022": {
+          "n_episodes": 17,
+          "best_period_d": 109.1,
+          "dz_lt_2_range_d": [
+            107.8,
+            110.4
+          ]
+        },
+        "2022-2027": {
+          "n_episodes": 20,
+          "best_period_d": 111.1,
+          "dz_lt_2_range_d": [
+            108.6,
+            113.5
+          ]
+        }
+      }
+    },
+    "verdict": "DRAFT (control stars pending) \u2014 Catalina shows dips back to MJD 53490 (Apr 2005). The fixed Test A9 ephemeris, extrapolated 15-20 years before the data it was fitted on, still finds the dips: 25/46 nights dimmed inside the window vs 13/47 outside in 2005-2011 (mean offset +7 d, p = < 0.00025). The Test A9 lengthening model (dP/dt = +0.36 d/yr) does not (p = 0.6542), so that rate is too fast. Over the joint 2005-2026 list (74 episodes) one period of 108.79 d fits, with a slower drift of +0.11 d/yr. Caveats: no same-field control stars yet; only the 2012-2016 part is cross-checked against ASAS-SN; ~15 nights per year; depths beyond ~3 mag are near the survey limit."
   }
 }

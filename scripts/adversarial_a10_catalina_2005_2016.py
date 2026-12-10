@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""
+Test A10 (community add-on, DRAFT — control stars pending): Catalina Sky Survey 2005-2016
+  Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3)
+
+The Catalina Sky Survey (CSS DR2, unfiltered V) observed the star on 164 nights from April 2005
+to April 2016. The 2005-2011 part pre-dates every data set used to derive the Test A9 dip-window
+ephemeris (P = 109.15 d, centre MJD 60000.0 + N*P, +/- 22 d), so it is a true out-of-sample test.
+
+This script runs 100% offline from the bundled CSVs and:
+  1. builds nightly medians and flags dip nights (>= 0.30 mag below the 20th-percentile baseline),
+  2. cross-checks Catalina against ASAS-SN on overlapping nights (2012-2016),
+  3. tests the FIXED Test A9 ephemeris on 2005-2011 and 2012-2016 (window-preserving null),
+  4. tests the lengthening-period (quadratic O-C) model of Test A9 on the same data,
+  5. refits one period and a period derivative over the joint 2005-2026 episode list,
+  6. merges the result into referee_bundle/adversarial_referee_results.json as `test_A10_...`.
+
+NOT YET DONE (why this is a draft): same-field control stars in Catalina. The CSS cone-search
+service stopped returning results before control positions could be downloaded.
+
+Data provenance: Catalina Surveys Data Release 2 (Drake et al. 2009), object
+CSS_J102546.8+270316 (MasterID 1126051033543), via the CSS DR2 positional cone search at
+http://nunuku.caltech.edu/cgi-bin/getcssconedb_release_imgN.cgi (photcat, 0.1 arcmin radius).
+
+Usage:
+  python scripts/adversarial_a10_catalina_2005_2016.py
+"""
+import json
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+warnings.filterwarnings("ignore")
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+BUNDLE = ROOT / "referee_bundle"
+
+P_A9, T0_A9, HALF_WINDOW_D = 109.15, 60000.0, 22.0   # fixed ephemeris from Test A9
+DIP_MAG = 0.30
+EPISODE_GAP_D = 15.0
+SPLIT_MJD = 55900.0        # 2005-2011 (no ATLAS/ASAS-SN yet) | 2012-2016
+N_MC = 4000
+RNG = np.random.default_rng(20261210)
+
+
+def offset_fixed(x):
+    return ((np.asarray(x, float) - T0_A9 + P_A9 / 2) % P_A9) - P_A9 / 2
+
+
+def make_offset_poly(coef):
+    k = np.arange(-90, 40)
+    cen = np.polyval(coef, k)
+    return lambda x: np.atleast_1d(np.asarray(x, float)) - cen[np.abs(cen[None, :] - np.atleast_1d(np.asarray(x, float))[:, None]).argmin(1)]
+
+
+def alignment(dip_nights, obs_nights, offset_fn):
+    """Mean cos of the dip offsets from the predicted window centre, with a window-preserving p-value."""
+    c = float(np.cos(2 * np.pi * offset_fn(dip_nights) / P_A9).mean())
+    null = np.array([np.cos(2 * np.pi * offset_fn(RNG.choice(obs_nights, len(dip_nights), replace=False)) / P_A9).mean() for _ in range(N_MC)])
+    return c, float(np.mean(null >= c))
+
+
+def best_period(t, grid):
+    z = 2.0 / len(t) * (np.cos(2 * np.pi * t[None, :] / grid[:, None]).sum(1) ** 2 + np.sin(2 * np.pi * t[None, :] / grid[:, None]).sum(1) ** 2)
+    ok = grid[z > z.max() - 2.0]
+    return float(grid[z.argmax()]), float(z.max()), float(ok.min()), float(ok.max())
+
+
+def fmt_p(p):
+    return f"< {1.0 / N_MC:.5f}" if p == 0 else f"{p:.4f}"
+
+
+def main():
+    print("=" * 88)
+    print("[TEST A10 — DRAFT] Catalina Sky Survey 2005-2016: out-of-sample test of the 109 d dip window")
+    print("=" * 88)
+    d = pd.read_csv(DATA / "catalina_css_lc.csv")
+    d["night"] = np.floor(d["MJD"] + 0.3)
+    n = d.groupby("night").agg(mag=("Mag", "median"), mag_min=("Mag", "min"), k=("Mag", "size"), sd=("Mag", "std")).reset_index()
+    base = float(np.percentile(n["mag"], 20))
+    n["dmag"] = n["mag"] - base
+    n["dip"] = n["dmag"] >= DIP_MAG
+    dn = n[n["dip"]]
+    all_faint = int((dn["mag_min"] - base >= DIP_MAG).sum())
+    print(f"  {len(d)} exposures on {len(n)} nights, MJD {n['night'].min():.0f}..{n['night'].max():.0f}; baseline V_CSS = {base:.3f}")
+    print(f"  Dip nights (>= {DIP_MAG} mag): {len(dn)}/{len(n)} ({100*len(dn)/len(n):.0f}%); every exposure of the night faint on {all_faint}/{len(dn)}; "
+          f"median within-night scatter {dn['sd'].median():.3f} mag; all Blend flags = {int(d['Blend'].max())}")
+    print(f"  Earliest dip night: MJD {dn['night'].min():.0f} (+{float(dn.iloc[0]['dmag']):.2f} mag). "
+          f"Deepest nights reach V ~ {n['mag'].max():.1f}, close to the survey limit, so depths beyond ~3 mag are soft.")
+
+    # ---------- cross-check against ASAS-SN on overlapping nights ----------
+    sn = pd.read_csv(DATA / "asassn_skypatrol_v3.csv")
+    sn = sn[sn["quality"] == 0].copy()
+    ref = sn.groupby(["band", "camera"])["flux"].transform(lambda x: np.nanpercentile(x, 70))
+    sn["n"], sn["w"] = sn["flux"] / ref, (ref / sn["flux_err"]) ** 2
+    sn["night"] = np.floor(sn["bjd"] - 2400000.5 + 0.3)
+    sn["wn"] = sn["w"] * sn["n"]
+    a = sn.groupby("night").agg(w=("w", "sum"), wn=("wn", "sum")).reset_index()
+    a["f"], a["e"] = a["wn"] / a["w"], 1.0 / np.sqrt(a["w"])
+    a = a[a["e"] < 0.12]
+    pairs = []
+    for night, dm in zip(n["night"], n["dmag"]):
+        q = a[np.abs(a["night"] - night) <= 1]
+        if len(q):
+            pairs.append((10 ** (-0.4 * dm), float(q["f"].iloc[np.abs(q["night"] - night).values.argmin()])))
+    pairs = np.array(pairs)
+    cdip, adip = pairs[:, 0] < 10 ** (-0.4 * DIP_MAG), pairs[:, 1] < 0.75
+    corr = float(np.corrcoef(pairs[:, 0], pairs[:, 1])[0, 1])
+    print(f"  ASAS-SN cross-check: {len(pairs)} Catalina nights with an ASAS-SN night within 1 d, flux correlation r = {corr:.3f}; "
+          f"Catalina dip nights also dimmed in ASAS-SN: {int((cdip & adip).sum())}/{int(cdip.sum())}; Catalina normal nights dimmed in ASAS-SN: {int((~cdip & adip).sum())}/{int((~cdip).sum())}")
+
+    # ---------- models ----------
+    res = json.loads((BUNDLE / "adversarial_referee_results.json").read_text(encoding="utf-8"))
+    t_a9 = np.array(res["test_A9_atlas_asassn_controls_and_109d_cycle"]["episodes"]["robust_min_mjd"])
+    c2_a9 = np.polyfit(np.round((t_a9 - T0_A9) / P_A9), t_a9, 2)      # Test A9 lengthening-period (quadratic O-C) model
+    pdot_a9 = 2 * c2_a9[0] / c2_a9[1] * 365.25
+    models = {"fixed_109p15d": offset_fixed, "lengthening_from_A9": make_offset_poly(c2_a9)}
+    eras = {"2005_2011_out_of_sample": n[n["night"] < SPLIT_MJD], "2012_2016": n[n["night"] >= SPLIT_MJD]}
+    era_res = {}
+    print(f"  Predictions tested: fixed P = {P_A9} d; lengthening model from Test A9 (dP/dt = {pdot_a9:+.2f} d/yr)")
+    for era, s in eras.items():
+        obs, dips = s["night"].values.astype(float), s[s["dip"]]["night"].values.astype(float)
+        era_res[era] = {"n_nights": int(len(s)), "n_dip_nights": int(len(dips))}
+        print(f"  {era}: {len(s)} nights, {len(dips)} dimmed")
+        for name, fn in models.items():
+            ins = np.abs(fn(obs)) <= HALF_WINDOW_D
+            dv = s["dip"].values
+            c, p = alignment(dips, obs, fn)
+            off = fn(dips)
+            mean_off = float(np.angle(np.exp(2j * np.pi * off / P_A9).mean()) / (2 * np.pi) * P_A9)
+            era_res[era][name] = {"dimmed_inside_window": [int(dv[ins].sum()), int(ins.sum())], "dimmed_outside_window": [int(dv[~ins].sum()), int((~ins).sum())],
+                                  "mean_offset_d": round(mean_off, 1), "alignment_mean_cos": round(c, 3), "p_window_null": p}
+            print(f"    {name:22s} inside window {int(dv[ins].sum())}/{int(ins.sum())} ({100*dv[ins].mean():.0f}%) vs outside {int(dv[~ins].sum())}/{int((~ins).sum())} ({100*dv[~ins].mean():.0f}%) "
+                  f"| mean offset {mean_off:+.0f} d | alignment <cos> = {c:+.2f}, p = {fmt_p(p)}")
+
+    # ---------- joint 2005-2026 episode list ----------
+    eps, cur = [], []
+    for night, dm in zip(dn["night"], dn["dmag"]):
+        if cur and night - cur[-1][0] > EPISODE_GAP_D:
+            eps.append(cur)
+            cur = []
+        cur.append((night, dm))
+    eps.append(cur)
+    t_css = np.array([max(e, key=lambda q: q[1])[0] for e in eps], float)
+    t_new = np.array([x for x in t_css if np.min(np.abs(t_a9 - x)) > 20.0])
+    t = np.sort(np.concatenate([t_a9, t_new]))
+    grid = np.linspace(104.0, 114.0, 2001)
+    p_joint, z_joint, _, _ = best_period(t, grid)
+    boot = [best_period(RNG.choice(t, len(t)), grid)[0] for _ in range(500)]
+    k = np.round((t - T0_A9) / p_joint)
+    c1 = np.polyfit(k, t, 1)
+    k = np.round((t - c1[1]) / c1[0])
+    (c1, r1), (c2, r2) = [(lambda o: (o[0], float(o[1][0])))(np.polyfit(k, t, deg, full=True)) for deg in (1, 2)]
+    f_stat = (r1 - r2) / (r2 / (len(t) - 3))
+    pdot = float(2 * c2[0] / c2[1] * 365.25)
+    bpd = []
+    for _ in range(1000):
+        i = RNG.integers(0, len(t), len(t))
+        cb = np.polyfit(k[i], t[i], 2)
+        bpd.append(2 * cb[0] / cb[1] * 365.25)
+    yr = 2000.0 + (t - 51544.5) / 365.25
+    local = {}
+    for lo, hi in ((2005, 2011), (2011, 2017), (2017, 2022), (2022, 2027)):
+        s = t[(yr >= lo) & (yr < hi)]
+        pb, zb, plo, phi = best_period(s, grid)
+        local[f"{lo}-{hi}"] = {"n_episodes": int(len(s)), "best_period_d": round(pb, 1), "dz_lt_2_range_d": [round(plo, 1), round(phi, 1)]}
+    print(f"  Catalina episodes (gap > {EPISODE_GAP_D:.0f} d): {len(eps)} ({sum(len(e) >= 2 for e in eps)} multi-night); {len(t_new)} not already in the Test A9 list -> joint list of {len(t)} episodes, 2005-2026")
+    print(f"  One period for 2005-2026: P = {p_joint:.2f} d (bootstrap 16-84%: {np.percentile(boot,16):.2f}-{np.percentile(boot,84):.2f}), Z = {z_joint:.1f}")
+    print(f"  Period derivative over 21 yr: dP/dt = {pdot:+.3f} d/yr (bootstrap 95%: {np.percentile(bpd,2.5):+.2f}..{np.percentile(bpd,97.5):+.2f}); O-C rms {np.sqrt(r1/len(t)):.1f} -> {np.sqrt(r2/len(t)):.1f} d, F = {f_stat:.1f}")
+    print("  Local best period by era: " + "; ".join(f"{k_}: {v['best_period_d']} d [{v['dz_lt_2_range_d'][0]}-{v['dz_lt_2_range_d'][1]}]" for k_, v in local.items()))
+
+    import datetime
+    first_date = (datetime.date(1858, 11, 17) + datetime.timedelta(days=int(dn["night"].min()))).strftime("%b %Y")
+    fx, ln = era_res["2005_2011_out_of_sample"]["fixed_109p15d"], era_res["2005_2011_out_of_sample"]["lengthening_from_A9"]
+    verdict = (
+        f"DRAFT (control stars pending) — Catalina shows dips back to MJD {dn['night'].min():.0f} ({first_date}). The fixed Test A9 ephemeris, extrapolated "
+        f"15-20 years before the data it was fitted on, still finds the dips: {fx['dimmed_inside_window'][0]}/{fx['dimmed_inside_window'][1]} nights dimmed inside the "
+        f"window vs {fx['dimmed_outside_window'][0]}/{fx['dimmed_outside_window'][1]} outside in 2005-2011 (mean offset {fx['mean_offset_d']:+.0f} d, p = {fmt_p(fx['p_window_null'])}). "
+        f"The Test A9 lengthening model (dP/dt = {pdot_a9:+.2f} d/yr) does not (p = {fmt_p(ln['p_window_null'])}), so that rate is too fast. "
+        f"Over the joint 2005-2026 list ({len(t)} episodes) one period of {p_joint:.2f} d fits, with a slower drift of {pdot:+.2f} d/yr. "
+        "Caveats: no same-field control stars yet; only the 2012-2016 part is cross-checked against ASAS-SN; ~15 nights per year; depths beyond ~3 mag are near the survey limit."
+    )
+    print(f"  Verdict: {verdict}")
+    print("=" * 88)
+    res["test_A10_catalina_2005_2016_DRAFT"] = {
+        "status": "DRAFT — same-field control stars not yet run (CSS cone-search service unavailable)",
+        "source": "Catalina Surveys DR2, CSS_J102546.8+270316 (MasterID 1126051033543), unfiltered V",
+        "n_exposures": int(len(d)), "n_nights": int(len(n)), "mjd_range": [float(n["night"].min()), float(n["night"].max())],
+        "baseline_mag": round(base, 3), "dip_threshold_mag": DIP_MAG, "n_dip_nights": int(len(dn)),
+        "n_dip_nights_all_exposures_faint": all_faint, "earliest_dip_mjd": float(dn["night"].min()),
+        "asassn_crosscheck": {"n_paired_nights": int(len(pairs)), "flux_correlation": round(corr, 3),
+                              "catalina_dips_confirmed": [int((cdip & adip).sum()), int(cdip.sum())],
+                              "catalina_normal_but_asassn_dimmed": [int((~cdip & adip).sum()), int((~cdip).sum())]},
+        "fixed_ephemeris_tested": {"period_d": P_A9, "window_centre_mjd": T0_A9, "half_window_d": HALF_WINDOW_D},
+        "lengthening_model_tested_dPdt_d_per_yr": round(float(pdot_a9), 3),
+        "eras": era_res,
+        "joint_2005_2026": {"n_episodes": int(len(t)), "n_catalina_only_episodes": int(len(t_new)), "best_period_d": round(p_joint, 2),
+                            "period_bootstrap_16_84": [round(float(np.percentile(boot, 16)), 2), round(float(np.percentile(boot, 84)), 2)],
+                            "dPdt_d_per_yr": round(pdot, 3), "dPdt_bootstrap_95": [round(float(np.percentile(bpd, 2.5)), 3), round(float(np.percentile(bpd, 97.5)), 3)],
+                            "f_statistic": round(float(f_stat), 1), "local_period_by_era": local},
+        "verdict": verdict,
+    }
+    (BUNDLE / "adversarial_referee_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    print("  Merged test_A10_catalina_2005_2016_DRAFT into referee_bundle/adversarial_referee_results.json")
+
+
+if __name__ == "__main__":
+    main()

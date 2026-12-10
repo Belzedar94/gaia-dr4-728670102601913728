@@ -115,6 +115,18 @@ Every single instrumental, crowding, zero-point, and sampling-artifact explanati
 
 ---
 
+### Test A10 (Community Add-On, DRAFT — Control Stars Pending) — Does the 109 d Window Predict Dips It Was Never Fitted On?
+- **Attack hypothesis:** The Test A9 dip window was derived from 2012–2026 data. If it is real it should also describe earlier, independent photometry; if it is an artifact of that data set, or if the period is changing quickly, it should fail there.
+- **Measured test:**
+  - **Data:** Catalina Sky Survey DR2 (`CSS_J102546.8+270316`, unfiltered `V`): `646` exposures on `164` nights, 2005 Apr – 2016 Apr. **`58/164` nights are dimmed by `>= 0.30 mag`**, the earliest in May 2005 (`MJD 53490`). On `56/58` dip nights every exposure of the night is faint (median within-night scatter `0.017 mag`); all `Blend` flags are `0`.
+  - **Cross-check against ASAS-SN (2012–2016 overlap):** `24` Catalina nights have an ASAS-SN night within 1 d; fluxes correlate at `r = 0.961`; `10/10` Catalina dip nights are also dimmed in ASAS-SN and `0/14` normal nights are.
+  - **Fixed Test A9 ephemeris on 2005–2011 (fully out of sample):** `25/46` nights dimmed inside the `±22 d` window vs `13/47` outside; mean dip offset `+7 d`; alignment `p < 0.00025` (window-preserving null). On 2012–2016: `11/30` vs `9/41`, offset `+17 d`, `p = 0.034`.
+  - **Test A9 lengthening model (`dP/dt = +0.36 d/yr`) on 2005–2011:** `14/35` inside vs `24/58` outside, `p = 0.65` — it loses the dips, so that rate is too fast.
+  - **Joint 2005–2026 list (`74` episodes; `28` from Catalina alone):** one period **`P = 108.79 d`** (bootstrap 16–84%: `108.61–109.01`); **`dP/dt = +0.11 d/yr`** (bootstrap 95%: `+0.02…+0.19`, `F = 7.0`). Local best period by era: `106.2 d` (2005–2011), `108.7 d` (2011–2017), `109.1 d` (2017–2022), `111.1 d` (2022–2027).
+- **Verdict:** **DRAFT.** The dipping goes back at least to 2005, and the ~109 d window holds over 21 years with a slow drift, slower than Test A9 suggested. *Open caveats:* (1) **no same-field control stars yet** — the CSS cone-search service stopped returning results before control positions could be downloaded, so the 2005–2011 dips rest on a single survey; (2) sampling is only ~15 nights per year and `21` of `34` Catalina episodes are single nights; (3) the deepest nights reach `V ≈ 19–20`, near the survey limit, so depths beyond ~3 mag are unreliable; (4) the random-walk alternative to a secular drift (Test A9) is not re-tested here.
+
+---
+
 ## Priority Follow-Up Observations Requested from the Community
 
 1. **Medium/High-Resolution Optical Spectroscopy** (e.g., NOT/FIES, TNG/HARPS-N, Keck/HIRES, VLT/UVES, MMT/Hectochelle): measure radial velocity (test for unseen companion), `Li I 6708 Å` (definitive age), `Hα` / `Ca II H&K` activity, `v sin i`, and `[Fe/H]`.
