@@ -72,6 +72,7 @@ Every single instrumental, crowding, zero-point, and sampling-artifact explanati
   - Combined `197` optical epochs (`Gaia DR4 + ZTF DR22`, `4,005.8 d` baseline). A naive Lomb–Scargle scan peaks at `P = 109.937 d` (`power = 0.206`), and naive point-wise shuffling gives `perm FAP = 0.000`—a classic **trap** caused by multi-day dip autocorrelation (e.g., 5 clustered points during April 2019 falling in the same phase bin).
   - **Adversarial fix:** Collapsed all deep epochs (`Δm >= 0.50 mag`) separated by `<= 15 days` into **`15` independent occultation episodes** (`MJD 57172.3 .. 60571.9`, inter-event gaps ranging irregularly from `20.8 d` to `1,104.6 d`). A blind Rayleigh `Z_1^2` scan over `P = 15–400 d` (calibrated with 300 Monte Carlo uniform trials) gives `Z_1^2 = 4.84` at `109.94 d` (`single-trial p = 0.089`, **`blind LEE p = 1.000`**) and a global maximum `Z_1^2 = 10.34` at `26.15 d` (**`blind LEE p = 0.720`**).
 - **Verdict:** **PASS (APERIODIC).** No statistically significant strict periodicity exists across 11 years.
+- **Update (Test A9):** with `46` robust ATLAS + ASAS-SN episodes instead of `15`, this verdict no longer holds — the dips recur in a window every `109.2 d`. See Test A9 below.
 
 ### Test A7 — Profile-Likelihood Dust Bounds & Unseen Companion Limits
 - **Profile-likelihood 2-blackbody fit** (incorporating the AllWISE `W4` `3σ` upper limit `< 3.5 mJy` and NEOWISE baseline `W1=13.00, W2=12.81`):
@@ -93,6 +94,23 @@ Every single instrumental, crowding, zero-point, and sampling-artifact explanati
   - **Whole-survey control rate:** `0/513` clean control detections reach `Δm >= +0.30 mag` (maximum `+0.248`, robust `σ = 0.018 mag`), versus **`8/42`** for the target.
   - **Photometry cross-check:** PSF and aperture magnitudes agree to `<= 0.04 mag` at every dip exposure, with `psfQfPerfect >= 0.996`.
 - **Verdict:** **PASS.** The occultations are present in an independent ground-based survey before the first dip episode in the Test A6 list (`MJD 57172.3`), extending the directly sampled optical dip record back to January 2012. *Open caveat:* each PS1 dip is a single night in one band (two bands in 2012), so dip durations and in-dip colours are not constrained, and these nights are **not** yet folded into the Test A6 episode list.
+
+---
+
+### Test A9 (Community Add-On) — With 4× More Episodes, Are the Dips Still Aperiodic? (Overturns Test A6)
+- **Attack hypothesis:** Test A6 rejected the naive `109.94 d` Lomb–Scargle peak using only `15` Gaia DR4 + ZTF episodes. With so few events a real quasi-period could not be distinguished from chance. Conversely, any period found in ground-based data could be an observing-window artifact, and the dips themselves could be survey systematics.
+- **Measured test:**
+  - **Data:** ATLAS forced photometry (`883` clean nights, 2015 Oct – 2026 Dec, difference fluxes) and ASAS-SN Sky Patrol V3 (`905` nights, 2012 Feb – 2026 Dec, `V` + `g`); `1,496` distinct nights combined. The two surveys agree on `292` common nights (flux correlation `r = 0.969`).
+  - **Same-field controls (4 stars, `G = 14.56–15.13`, `1.3'–9.5'`):** ASAS-SN: **`0` dip nights** in any control (`888–915` nights each) vs **`243`** for the target. ATLAS: `4–6` control dip nights each, all but `<=1` on **`7` shared nights where `>= 2` controls dim together** (bad frames, removed from the target too: `246 → 241` dip nights). On the target's dip nights the controls sit at `97–99%` of normal in both surveys.
+  - **Dip statistics:** dimmed by `>25%` on **`27.7%`** of nights; **`58` episodes** (gap `> 15 d`), **`46` robust** (`>= 2` dip nights, or the same night dimmed in both surveys); median span `17 d`, longest `58 d`.
+  - **Pre-specified period (no look-elsewhere penalty):** at `P = 109.94 d` the `46` robust episode minima give Rayleigh `Z_1^2 = 18.0` (**window-preserving `p < 0.0005`**). Because ATLAS/ASAS-SN partly re-observe the events behind Test A6, the cleaner test uses only the **`35` robust episodes with no Test A6 event within `±20 d`**: `Z_1^2 = 13.9`, **`p < 0.0005`**.
+  - **Blind scans:** best period `109.2 d` in every case. Window-preserving `p = 0.005` over `20–300 d`; only `p = 0.17` over `20–1500 d`, where `~3/4` of null maxima are the `~1 yr` observing-season peak. Gap-permutation null: `p = 0.035–0.045`.
+  - **Sub-samples (scan `95–125 d`):** ATLAS only `109.60 d` (`p = 0.001`), ASAS-SN only `109.26 d` (`p < 0.001`), first half of baseline `108.16 d` (`p = 0.008`), second half `110.51 d` (`p = 0.006`). The dip-window centre is at the same phase in both halves (`+0.02` vs `−0.01` cycle).
+  - **Folded dimmed fraction (tenths of a cycle):** `1%, 6%, 24%, 50%, 58%, 55%, 37%, 25%, 13%, 9%`.
+  - **Independent check (Gaia DR4 epoch photometry, not used in the fit):** transits with `ΔG >= 0.30` by fifth of the cycle: `1/7`, `7/20`, **`11/14`**, `10/27`, `2/12` — the same fold.
+  - **Ephemeris:** `P = 109.15 d` (bootstrap 16–84%: `108.77–109.59`), dip-window centre `T0 = MJD 60000.0 + N·P`; episode minima scatter by `20.6 d` rms; `36/49` cycles contain a robust episode.
+  - **Physical cross-check:** `P = 109.2 d` around `0.876 M_sun` is `a = 0.428 AU`, against the independent Test A7 dust blackbody radius `r_eq ≈ 0.39 AU`.
+- **Verdict:** **QUASI-PERIODIC — Test A6 is overturned.** The occulting material returns to the line of sight every `109.2 d` within a window about `±22 d` wide, stable in phase over 14 years, and at an orbital radius that matches the warm dust. *Open caveats:* (1) it is a window, not a clock — about 1 in 6 episodes fall outside it (including the TESS 2022 drop, the SPHEREx 2025 event, and November 2026) and a quarter of cycles show no robust episode; (2) the eight 2025–2026 episodes arrive a median `+11 d` late, which could indicate a slightly longer period, drifting material, or a second clump; (3) ATLAS depths assume quiescent fluxes of `4.8 mJy` (`o`) and `3.6 mJy` (`c`); (4) only episode minima are fitted, with no model of dip shape or window evolution.
 
 ---
 

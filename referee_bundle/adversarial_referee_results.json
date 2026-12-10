@@ -408,5 +408,249 @@
       }
     ],
     "verdict": "PASS \u2014 3 pre-Gaia dip nights (MJD 55945, 56618, 57042) are confined to the target: 0/513 clean control detections reach dmag >= +0.30 (max +0.25, robust sigma 0.018 mag) and PSF and aperture photometry agree at every dip. Caveat: each dip is one night in one band (two bands on MJD 55945), so durations and in-dip colours are unconstrained."
+  },
+  "test_A9_atlas_asassn_controls_and_109d_cycle": {
+    "sources": [
+      "ATLAS forced photometry (difference fluxes, MJD >= 57300)",
+      "ASAS-SN Sky Patrol V3 (release 85548276addd484b)"
+    ],
+    "dip_definition": "nightly flux < 0.75 and > 4.0 sigma below 0.90",
+    "atlas": {
+      "n_nights": 883,
+      "n_dip_nights": 241,
+      "dimmed_fraction": 0.273,
+      "n_bad_frame_nights_removed": 7,
+      "assumed_quiescent_flux_uJy": {
+        "o": 4800.0,
+        "c": 3600.0
+      },
+      "controls": [
+        {
+          "gaia_dr3_source_id": "728669896443484544",
+          "n_nights": 971,
+          "n_dip_nights": 1,
+          "median_flux_on_target_dip_nights": 0.987
+        },
+        {
+          "gaia_dr3_source_id": "728671030314846592",
+          "n_nights": 960,
+          "n_dip_nights": 1,
+          "median_flux_on_target_dip_nights": 0.981
+        },
+        {
+          "gaia_dr3_source_id": "728674809886017920",
+          "n_nights": 901,
+          "n_dip_nights": 1,
+          "median_flux_on_target_dip_nights": 0.976
+        },
+        {
+          "gaia_dr3_source_id": "728676390433981824",
+          "n_nights": 881,
+          "n_dip_nights": 0,
+          "median_flux_on_target_dip_nights": 0.982
+        }
+      ]
+    },
+    "asassn": {
+      "n_nights": 905,
+      "n_dip_nights": 243,
+      "dimmed_fraction": 0.269,
+      "controls": [
+        {
+          "gaia_dr3_source_id": "728669896443484544",
+          "n_nights": 888,
+          "n_dip_nights": 0,
+          "median_flux_on_target_dip_nights": 0.972
+        },
+        {
+          "gaia_dr3_source_id": "728671030314846592",
+          "n_nights": 888,
+          "n_dip_nights": 0,
+          "median_flux_on_target_dip_nights": 0.969
+        },
+        {
+          "gaia_dr3_source_id": "728674809886017920",
+          "n_nights": 908,
+          "n_dip_nights": 0,
+          "median_flux_on_target_dip_nights": 0.979
+        },
+        {
+          "gaia_dr3_source_id": "728676390433981824",
+          "n_nights": 915,
+          "n_dip_nights": 0,
+          "median_flux_on_target_dip_nights": 0.978
+        }
+      ]
+    },
+    "cross_survey": {
+      "n_common_nights": 292,
+      "flux_correlation": 0.969
+    },
+    "episodes": {
+      "gap_days": 15.0,
+      "n_all": 58,
+      "n_robust": 46,
+      "robust_min_mjd": [
+        56618.0,
+        56983.0,
+        57042.0,
+        57095.0,
+        57171.0,
+        57395.0,
+        57477.0,
+        57506.0,
+        57705.0,
+        57807.0,
+        57917.0,
+        58043.0,
+        58119.0,
+        58165.0,
+        58239.0,
+        58271.0,
+        58474.0,
+        58587.0,
+        58667.0,
+        58782.0,
+        58901.0,
+        58974.0,
+        59019.0,
+        59223.0,
+        59345.0,
+        59569.0,
+        59647.0,
+        59694.0,
+        59770.0,
+        59884.0,
+        59998.0,
+        60049.0,
+        60113.0,
+        60229.0,
+        60311.0,
+        60431.0,
+        60461.0,
+        60659.0,
+        60782.0,
+        60853.0,
+        61019.0,
+        61087.0,
+        61126.0,
+        61177.0,
+        61204.0,
+        61358.0
+      ],
+      "span_days_median": 17.0,
+      "span_days_max": 58.0
+    },
+    "blind_scan_20_1500d": {
+      "best_period_d": 109.17,
+      "z1sq": 22.8,
+      "p_window_null": 0.1745,
+      "p_gap_permutation_null": 0.035,
+      "n_mc": 2000
+    },
+    "blind_scan_20_300d": {
+      "best_period_d": 109.17,
+      "z1sq": 22.8,
+      "p_window_null": 0.005,
+      "p_gap_permutation_null": 0.045,
+      "n_mc": 2000
+    },
+    "prespecified_109p94d": {
+      "z1sq": 18.0,
+      "p_single_trial_window_null": 0.0,
+      "n_mc": 2000,
+      "out_of_sample_n_episodes": 35,
+      "out_of_sample_z1sq": 13.9,
+      "out_of_sample_p_single_trial": 0.0,
+      "a6_match_window_d": 20.0
+    },
+    "scan_95_125d": {
+      "atlas_plus_asassn_robust": {
+        "n_episodes": 46,
+        "best_period_d": 109.15,
+        "z1sq": 22.8,
+        "p_window_null": 0.0,
+        "p_gap_permutation_null": 0.0
+      },
+      "atlas_plus_asassn_all_episodes": {
+        "n_episodes": 58,
+        "best_period_d": 108.65,
+        "z1sq": 19.1,
+        "p_window_null": 0.0,
+        "p_gap_permutation_null": 0.0
+      },
+      "atlas_only": {
+        "n_episodes": 35,
+        "best_period_d": 109.6,
+        "z1sq": 18.6,
+        "p_window_null": 0.001,
+        "p_gap_permutation_null": 0.001
+      },
+      "asassn_only": {
+        "n_episodes": 40,
+        "best_period_d": 109.26,
+        "z1sq": 20.4,
+        "p_window_null": 0.0,
+        "p_gap_permutation_null": 0.0
+      },
+      "first_half": {
+        "n_episodes": 19,
+        "best_period_d": 108.16,
+        "z1sq": 13.4,
+        "p_window_null": 0.008,
+        "p_gap_permutation_null": 0.0
+      },
+      "second_half": {
+        "n_episodes": 27,
+        "best_period_d": 110.51,
+        "z1sq": 14.0,
+        "p_window_null": 0.006,
+        "p_gap_permutation_null": 0.0
+      },
+      "not_in_test_A6": {
+        "n_episodes": 35,
+        "best_period_d": 109.34,
+        "z1sq": 16.0,
+        "p_window_null": 0.003,
+        "p_gap_permutation_null": 0.0
+      }
+    },
+    "ephemeris": {
+      "period_d": 109.15,
+      "period_bootstrap_16_84": [
+        108.77,
+        109.59
+      ],
+      "window_centre_mjd": 60000.0,
+      "episode_min_rms_d": 20.6,
+      "cycles_with_robust_episode": [
+        36,
+        49
+      ],
+      "centre_offset_cycle_first_half": 0.016,
+      "centre_offset_cycle_second_half": -0.014,
+      "median_offset_2025_2026_d": 10.7
+    },
+    "folded_dimmed_fraction_by_tenth_of_cycle": [
+      0.008,
+      0.06,
+      0.243,
+      0.504,
+      0.584,
+      0.553,
+      0.373,
+      0.25,
+      0.133,
+      0.089
+    ],
+    "gaia_dr4_independent_dimmed_by_fifth_of_cycle": [
+      "1/7",
+      "7/20",
+      "11/14",
+      "10/27",
+      "2/12"
+    ],
+    "kepler_semi_major_axis_au": 0.428,
+    "verdict": "QUASI-PERIODIC \u2014 Test A6's 'aperiodic' verdict does not survive denser data. 46 robust ATLAS+ASAS-SN episodes cluster on P = 109.2 d. At the pre-specified 109.94 d the 35 episodes that Test A6 never saw give single-trial p = < 0.0005 (all robust episodes: < 0.0005). A blind scan gives window-null p = 0.0050 over 20-300 d, but only 0.1745 over 20-1500 d, where the null is dominated by the 1-yr observing-season peak (gap-permutation p = 0.0350). The signal appears in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 episodes fall outside the window, and the 2025-2026 episodes arrive late. Controls: 0 dip nights in 4 ASAS-SN control stars; ATLAS control dips are confined to shared bad-frame nights."
   }
 }

@@ -3,7 +3,7 @@
 100% Offline Reproducibility Verification Script for:
   Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3)
 
-Reproduces all core photometric, reddening-law, mid-IR, TESS, SPHEREx DR1, and Pan-STARRS1 DR2
+Reproduces all core photometric, reddening-law, mid-IR, TESS, SPHEREx DR1, Pan-STARRS1 DR2, and ASAS-SN
 measurements directly from the bundled archival CSV files in ../data/ with zero
 network dependencies.
 """
@@ -137,6 +137,31 @@ def main():
     for (night, band), g in ps[ps["dmag"] >= 0.30].groupby([np.floor(ps["mjd"]).astype(int), "band"]):
         dm = float(g["dmag"].mean())
         print(f"    PRE-GAIA DIP MJD={g['mjd'].mean():.3f} ({band}): d{band}=+{dm:.3f} mag ({100*(1-10**(-0.4*dm)):.1f}% blocked, {len(g)} exposures)")
+
+    # 7. ASAS-SN Sky Patrol V3 (2012-2026) nightly light curve + pre-specified 109.94 d Rayleigh statistic
+    #    (ATLAS, controls, nulls and the full cycle analysis: scripts/adversarial_a9_atlas_asassn_109d_cycle.py)
+    sn = pd.read_csv(DATA / "asassn_skypatrol_v3.csv")
+    sn = sn[sn["quality"] == 0].copy()
+    ref = sn.groupby(["band", "camera"])["flux"].transform(lambda x: np.nanpercentile(x, 70))
+    sn["n"], sn["w"] = sn["flux"] / ref, (ref / sn["flux_err"]) ** 2
+    sn["night"] = np.floor(sn["bjd"] - 2400000.5 + 0.3)
+    sn["wn"] = sn["w"] * sn["n"]
+    nt = sn.groupby("night").agg(w=("w", "sum"), wn=("wn", "sum")).reset_index()
+    nt["f"], nt["e"] = nt["wn"] / nt["w"], 1.0 / np.sqrt(nt["w"])
+    nt = nt[nt["e"] < 0.12]
+    dipn = nt[(nt["f"] < 0.75) & ((0.90 - nt["f"]) / nt["e"] > 4.0)]
+    eps, cur = [], []
+    for night, f in zip(dipn["night"], dipn["f"]):
+        if cur and night - cur[-1][0] > 15.0:
+            eps.append(cur)
+            cur = []
+        cur.append((night, f))
+    eps.append(cur)
+    tmin = np.array([min(e, key=lambda x: x[1])[0] for e in eps if len(e) >= 2])
+    ph = 2 * np.pi * tmin / 109.94
+    z1 = 2.0 / len(tmin) * (np.cos(ph).sum() ** 2 + np.sin(ph).sum() ** 2)
+    print(f"[7] ASAS-SN Sky Patrol V3: N_nights={len(nt)} ({nt['night'].min():.0f}..{nt['night'].max():.0f} MJD) | dimmed >25%: {len(dipn)} ({100*len(dipn)/len(nt):.1f}%)")
+    print(f"    {len(tmin)} multi-night dip episodes | Rayleigh Z_1^2 at pre-specified P=109.94 d = {z1:.1f} (chance p = exp(-Z/2) ~ {np.exp(-z1/2):.1e})")
     print("=" * 88)
 
 
