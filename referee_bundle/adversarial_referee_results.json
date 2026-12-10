@@ -775,6 +775,89 @@
       ],
       "note": "W3 (12 um) was only measured in the May visit, when the star was at normal brightness; the AllWISE catalogue W1 = 13.23 averages a normal and a dimmed visit."
     },
+    "ptf_2009_2014": {
+      "n_points": 16,
+      "n_nights": 10,
+      "n_dimmed_ge_0p3": 0,
+      "max_dmag": 0.26,
+      "n_points_inside_window": 3
+    },
+    "window_width_by_era": {
+      "catalina_2005_2011": {
+        "n_nights": 94,
+        "dimmed_pct": 40.4,
+        "local_period_d": 107.2,
+        "dip_spread_circ_sd_d": 19.7,
+        "dip_spread_err_d": 2.1,
+        "dimmed_in_window_pct": 67.0,
+        "dimmed_out_window_pct": 18.0,
+        "n_cycles_with_dips": 18
+      },
+      "atlas_asassn_2016_2019": {
+        "n_nights": 329,
+        "dimmed_pct": 31.6,
+        "local_period_d": 107.5,
+        "dip_spread_circ_sd_d": 17.3,
+        "dip_spread_err_d": 2.4,
+        "dimmed_in_window_pct": 55.0,
+        "dimmed_out_window_pct": 12.0,
+        "n_cycles_with_dips": 12
+      },
+      "atlas_asassn_2019_2022": {
+        "n_nights": 324,
+        "dimmed_pct": 27.8,
+        "local_period_d": 108.4,
+        "dip_spread_circ_sd_d": 14.6,
+        "dip_spread_err_d": 1.6,
+        "dimmed_in_window_pct": 58.0,
+        "dimmed_out_window_pct": 6.0,
+        "n_cycles_with_dips": 9
+      },
+      "atlas_asassn_2022_2024.5": {
+        "n_nights": 408,
+        "dimmed_pct": 25.2,
+        "local_period_d": 111.1,
+        "dip_spread_circ_sd_d": 18.1,
+        "dip_spread_err_d": 2.4,
+        "dimmed_in_window_pct": 54.0,
+        "dimmed_out_window_pct": 8.0,
+        "n_cycles_with_dips": 9
+      },
+      "atlas_asassn_2024.5_2027.1": {
+        "n_nights": 332,
+        "dimmed_pct": 28.9,
+        "local_period_d": 115.8,
+        "dip_spread_circ_sd_d": 19.8,
+        "dip_spread_err_d": 2.4,
+        "dimmed_in_window_pct": 54.0,
+        "dimmed_out_window_pct": 12.0,
+        "n_cycles_with_dips": 7
+      },
+      "atlas_asassn_2016_2021.5": {
+        "n_nights": 624,
+        "dimmed_pct": 28.8,
+        "local_period_d": 107.4,
+        "dip_spread_circ_sd_d": 15.9,
+        "dip_spread_err_d": 1.7,
+        "dimmed_in_window_pct": 56.0,
+        "dimmed_out_window_pct": 8.0,
+        "n_cycles_with_dips": 16
+      },
+      "atlas_asassn_2021.5_2027.1": {
+        "n_nights": 769,
+        "dimmed_pct": 27.7,
+        "local_period_d": 111.8,
+        "dip_spread_circ_sd_d": 19.3,
+        "dip_spread_err_d": 1.7,
+        "dimmed_in_window_pct": 54.0,
+        "dimmed_out_window_pct": 11.0,
+        "n_cycles_with_dips": 18
+      }
+    },
+    "window_widening_atlas_era_halves_d": [
+      3.4,
+      2.4
+    ],
     "eras": {
       "2005_2011_out_of_sample": {
         "n_nights": 93,
@@ -803,7 +886,7 @@
           ],
           "mean_offset_d": 29.6,
           "alignment_mean_cos": -0.047,
-          "p_window_null": 0.65425
+          "p_window_null": 0.6485
         }
       },
       "2012_2016": {
@@ -820,7 +903,7 @@
           ],
           "mean_offset_d": 17.3,
           "alignment_mean_cos": 0.226,
-          "p_window_null": 0.03375
+          "p_window_null": 0.028
         },
         "lengthening_from_A9": {
           "dimmed_inside_window": [
@@ -833,7 +916,7 @@
           ],
           "mean_offset_d": 0.5,
           "alignment_mean_cos": 0.38,
-          "p_window_null": 0.0015
+          "p_window_null": 0.00125
         }
       }
     },
@@ -843,12 +926,12 @@
       "best_period_d": 108.79,
       "period_bootstrap_16_84": [
         108.61,
-        109.01
+        109.04
       ],
       "dPdt_d_per_yr": 0.108,
       "dPdt_bootstrap_95": [
-        0.02,
-        0.188
+        0.027,
+        0.181
       ],
       "f_statistic": 7.0,
       "local_period_by_era": {
@@ -886,6 +969,6 @@
         }
       }
     },
-    "verdict": "DRAFT (control stars pending) \u2014 Catalina shows dips back to MJD 53490 (Apr 2005). The fixed Test A9 ephemeris, extrapolated 15-20 years before the data it was fitted on, still finds the dips: 25/46 nights dimmed inside the window vs 13/47 outside in 2005-2011 (mean offset +7 d, p = < 0.00025). The Test A9 lengthening model (dP/dt = +0.36 d/yr) does not (p = 0.6542), so that rate is too fast. Over the joint 2005-2026 list (74 episodes) one period of 108.79 d fits, with a slower drift of +0.11 d/yr. A second instrument confirms one pre-2012 dip: WISE (4 control stars) shows the star 0.56 mag fainter at 3.4 um on 2010 Nov 19-20, with Catalina +1.1 mag four nights earlier. Caveats: no same-field control stars in Catalina itself yet; apart from that one dip only the 2012-2016 part is cross-checked (ASAS-SN); ~15 nights per year; depths beyond ~3 mag are near the survey limit."
+    "verdict": "DRAFT (control stars pending) \u2014 Catalina shows dips back to MJD 53490 (Apr 2005). The fixed Test A9 ephemeris, extrapolated 15-20 years before the data it was fitted on, still finds the dips: 25/46 nights dimmed inside the window vs 13/47 outside in 2005-2011 (mean offset +7 d, p = < 0.00025). The Test A9 lengthening model (dP/dt = +0.36 d/yr) does not (p = 0.6485), so that rate is too fast. Over the joint 2005-2026 list (74 episodes) one period of 108.79 d fits, with a slower drift of +0.11 d/yr. A second instrument confirms one pre-2012 dip: WISE (4 control stars) shows the star 0.56 mag fainter at 3.4 um on 2010 Nov 19-20, with Catalina +1.1 mag four nights earlier. Caveats: no same-field control stars in Catalina itself yet; apart from that one dip only the 2012-2016 part is cross-checked (ASAS-SN); ~15 nights per year; depths beyond ~3 mag are near the survey limit."
   }
 }

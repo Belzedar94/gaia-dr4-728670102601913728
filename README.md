@@ -92,6 +92,7 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── catalina_css_lc.csv                       # 646 Catalina Sky Survey DR2 exposures (unfiltered V; 2005-2016) [draft, no controls yet]
 │   ├── allwise_mep_2010.csv                      # 26 AllWISE multi-epoch exposures (W1-W4; May and Nov 2010)
 │   ├── allwise_mep_2010_controls.csv             # AllWISE multi-epoch photometry of 4 same-field control stars
+│   ├── ptf_lightcurve.csv                        # 16 PTF points (g, R; 2009-2014), consistency check only
 │   ├── spherex_dr1_raw.csv                       # 85 clean NASA SPHEREx DR1 exposures (0.75-5.05 um)
 │   └── spherex_dr1_binned.csv                    # Binned out-of-eclipse SPHEREx DR1 spectrum
 ├── paper/

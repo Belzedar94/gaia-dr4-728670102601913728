@@ -14,6 +14,7 @@ This script runs 100% offline from the bundled CSVs and:
   3. tests the FIXED Test A9 ephemeris on 2005-2011 and 2012-2016 (window-preserving null),
   4. tests the lengthening-period (quadratic O-C) model of Test A9 on the same data,
   5. refits one period and a period derivative over the joint 2005-2026 episode list,
+     and measures the window's width and occupancy era by era (plus a sparse PTF check),
   6. merges the result into referee_bundle/adversarial_referee_results.json as `test_A10_...`.
 
 NOT YET DONE (why this is a draft): same-field control stars in Catalina. The CSS cone-search
@@ -142,6 +143,60 @@ def main():
                 "catalina_nights_within_25d_of_nov_visit": [[float(a_), round(float(b_), 2)] for a_, b_ in zip(css_near["night"], css_near["dmag"])],
                 "note": "W3 (12 um) was only measured in the May visit, when the star was at normal brightness; the AllWISE catalogue W1 = 13.23 averages a normal and a dimmed visit."}
 
+    # ---------- PTF 2009-2014: sparse consistency check ----------
+    ptf = pd.read_csv(DATA / "ptf_lightcurve.csv")
+    ptf["dmag"] = ptf["mag_autocorr"] - ptf.groupby("fid")["mag_autocorr"].transform(lambda x: np.percentile(x, 20))
+    ptf_in = np.abs(offset_fixed(ptf["obsmjd"])) <= HALF_WINDOW_D
+    ptf_res = {"n_points": int(len(ptf)), "n_nights": int(np.floor(ptf["obsmjd"]).nunique()), "n_dimmed_ge_0p3": int((ptf["dmag"] >= DIP_MAG).sum()),
+               "max_dmag": round(float(ptf["dmag"].max()), 2), "n_points_inside_window": int(ptf_in.sum())}
+    print(f"  PTF (g, R; 2009-2014): {ptf_res['n_points']} points on {ptf_res['n_nights']} nights, {ptf_res['n_dimmed_ge_0p3']} dimmed by >= {DIP_MAG} mag (max +{ptf_res['max_dmag']:.2f}); "
+          f"{ptf_res['n_points_inside_window']} of them fall inside the predicted window -> consistent, but too sparse to add weight")
+
+    # ---------- has the window changed width, occupancy or depth over 21 years? ----------
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import adversarial_a9_atlas_asassn_109d_cycle as a9
+    at = a9.atlas_nightly(pd.read_csv(DATA / "atlas_forced_phot.csv"))
+    ac = pd.read_csv(DATA / "atlas_forced_phot_controls.csv", dtype={"gaia_dr3_source_id": str})
+    cdips = pd.concat([(lambda c: c[c["dip"]])(a9.atlas_nightly(g, 10 ** (-0.4 * (float(g["gaia_g_mag"].iloc[0]) - a9.TARGET_G)))) for _, g in ac.groupby("gaia_dr3_source_id")])["night"].value_counts()
+    at = at[~at["night"].isin(set(cdips[cdips >= 2].index))]
+    aa = pd.concat([at, a9.asassn_nightly(pd.read_csv(DATA / "asassn_skypatrol_v3.csv"))]).groupby("night").agg(f=("f", "min"), dip=("dip", "any")).reset_index()
+    grid_w = np.linspace(102.0, 118.0, 1601)
+
+    def width_stats(nights, dip_flags):
+        nights, dip_flags = np.asarray(nights, float), np.asarray(dip_flags, bool)
+        dnights = nights[dip_flags]
+
+        def spread(dd):
+            amp = np.array([np.abs(np.exp(2j * np.pi * dd / p_).sum()) for p_ in grid_w])
+            p_ = grid_w[amp.argmax()]
+            cen = np.angle(np.exp(2j * np.pi * dd / p_).sum()) / (2 * np.pi) * p_
+            r_ = np.abs(np.exp(2j * np.pi * (dd - cen) / p_).mean())
+            return p_, cen, np.sqrt(-2 * np.log(r_)) * p_ / (2 * np.pi)      # circular SD in days
+
+        p_loc, cen, sd = spread(dnights)
+        cyc = np.floor(dnights / p_loc)
+        ucyc = np.unique(cyc)
+        bs = [spread(np.concatenate([dnights[cyc == k_] for k_ in RNG.choice(ucyc, len(ucyc))]))[2] for _ in range(200)]
+        ins = np.abs(((nights - cen + p_loc / 2) % p_loc) - p_loc / 2) <= HALF_WINDOW_D
+        return {"n_nights": int(len(nights)), "dimmed_pct": round(100 * dip_flags.mean(), 1), "local_period_d": round(float(p_loc), 1),
+                "dip_spread_circ_sd_d": round(float(sd), 1), "dip_spread_err_d": round(float(np.std(bs)), 1),
+                "dimmed_in_window_pct": round(100 * dip_flags[ins].mean(), 0), "dimmed_out_window_pct": round(100 * dip_flags[~ins].mean(), 0), "n_cycles_with_dips": int(len(ucyc))}
+
+    yr_a, yr_c = 2000.0 + (aa["night"] - 51544.5) / 365.25, 2000.0 + (n["night"] - 51544.5) / 365.25
+    width = {"catalina_2005_2011": width_stats(n["night"][yr_c < 2012], n["dip"][yr_c < 2012])}
+    for lo, hi in ((2016, 2019), (2019, 2022), (2022, 2024.5), (2024.5, 2027.1), (2016, 2021.5), (2021.5, 2027.1)):
+        sel = (yr_a >= lo) & (yr_a < hi)
+        width[f"atlas_asassn_{lo}_{hi}"] = width_stats(aa["night"][sel], aa["dip"][sel])
+    print("  Window width and occupancy by era (each era folded on its own best local period):")
+    for k_, v in width.items():
+        print(f"    {k_:28s} nights {v['n_nights']:4d}  dimmed {v['dimmed_pct']:4.0f}%  local P {v['local_period_d']:5.1f} d  spread of dip nights +/-{v['dip_spread_circ_sd_d']:4.1f} (+/-{v['dip_spread_err_d']:.1f}) d  "
+              f"in/out of window {v['dimmed_in_window_pct']:.0f}% / {v['dimmed_out_window_pct']:.0f}%")
+    h1, h2 = width["atlas_asassn_2016_2021.5"], width["atlas_asassn_2021.5_2027.1"]
+    dw = h2["dip_spread_circ_sd_d"] - h1["dip_spread_circ_sd_d"]
+    dw_err = float(np.hypot(h1["dip_spread_err_d"], h2["dip_spread_err_d"]))
+    print(f"    widening between the two halves of the ATLAS era: {dw:+.1f} +/- {dw_err:.1f} d ({abs(dw)/dw_err:.1f} sigma) -> the window drifts but does not measurably widen")
+
     # ---------- models ----------
     res = json.loads((BUNDLE / "adversarial_referee_results.json").read_text(encoding="utf-8"))
     t_a9 = np.array(res["test_A9_atlas_asassn_controls_and_109d_cycle"]["episodes"]["robust_min_mjd"])
@@ -228,6 +283,9 @@ def main():
         "fixed_ephemeris_tested": {"period_d": P_A9, "window_centre_mjd": T0_A9, "half_window_d": HALF_WINDOW_D},
         "lengthening_model_tested_dPdt_d_per_yr": round(float(pdot_a9), 3),
         "wise_2010_second_instrument_check": wise_res,
+        "ptf_2009_2014": ptf_res,
+        "window_width_by_era": width,
+        "window_widening_atlas_era_halves_d": [round(float(dw), 1), round(dw_err, 1)],
         "eras": era_res,
         "joint_2005_2026": {"n_episodes": int(len(t)), "n_catalina_only_episodes": int(len(t_new)), "best_period_d": round(p_joint, 2),
                             "period_bootstrap_16_84": [round(float(np.percentile(boot, 16)), 2), round(float(np.percentile(boot, 84)), 2)],
