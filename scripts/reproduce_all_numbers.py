@@ -3,7 +3,7 @@
 100% Offline Reproducibility Verification Script for:
   Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3)
 
-Reproduces all core photometric, reddening-law, mid-IR, TESS, and SPHEREx DR1
+Reproduces all core photometric, reddening-law, mid-IR, TESS, SPHEREx DR1, and Pan-STARRS1 DR2
 measurements directly from the bundled archival CSV files in ../data/ with zero
 network dependencies.
 """
@@ -125,6 +125,18 @@ def main():
     r_eq_au = (5348.0 / t_best) ** 2 * (0.873 * 0.00465047) / 2.0
     print(f"[5] Profile-Likelihood 2-BB Fit (with W4<3.5 mJy UL): T_dust = {t_best:.0f} K (90% CL: {t_lo:.0f}-{t_hi:.0f} K)")
     print(f"    L_IR/L_* = {fir_best*100:.2f}% (90% CL: {f_lo*100:.2f}-{f_hi*100:.2f}%) | Pred W4 = {w4_best:.2f} mJy | r_eq ~ {r_eq_au:.2f} AU")
+
+    # 6. Pan-STARRS1 DR2 single-epoch detections (2009-2015, pre-Gaia) + same-field controls
+    ps = pd.read_csv(DATA / "panstarrs_dr2_detections.csv")
+    pc = pd.read_csv(DATA / "panstarrs_dr2_controls.csv")
+    ps, pc = ps[ps["psfQfPerfect"] > 0.95].copy(), pc[pc["psfQfPerfect"] > 0.95].copy()
+    for df in (ps, pc):
+        df["dmag"] = df["psf_mag"] - df.groupby(["objID", "band"])["psf_mag"].transform(lambda m: np.percentile(m, 20))
+    print(f"[6] Pan-STARRS1 DR2 detections: N_clean={len(ps)} ({ps['mjd'].min():.1f}..{ps['mjd'].max():.1f} MJD) | "
+          f"dips (dmag>=0.30): target {int((ps['dmag'] >= 0.30).sum())}/{len(ps)} vs {pc['objID'].nunique()} controls {int((pc['dmag'] >= 0.30).sum())}/{len(pc)}")
+    for (night, band), g in ps[ps["dmag"] >= 0.30].groupby([np.floor(ps["mjd"]).astype(int), "band"]):
+        dm = float(g["dmag"].mean())
+        print(f"    PRE-GAIA DIP MJD={g['mjd'].mean():.3f} ({band}): d{band}=+{dm:.3f} mag ({100*(1-10**(-0.4*dm)):.1f}% blocked, {len(g)} exposures)")
     print("=" * 88)
 
 

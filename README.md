@@ -29,6 +29,7 @@ It has **zero prior entries** in SIMBAD, AAVSO VSX, Gaia DR3 variability catalog
 | **Optical Occultations** | `38%` duty cycle in Gaia DR4 (`ΔG` to `+2.44 mag`); **ZTF to `+3.18 mag` (94.6% blocked)** | Gaia DR4 EP + ZTF DR22 (`5` controls `<0.01m`) |
 | **Continuous Space Dip** | **18 flat days → abrupt asymmetric `15.2%` drop** + 8 days clumpy wake | NASA TESS Sector 48 (`0.54 pix` diff shift) |
 | **Mid-IR Blackout** | **`~200-day` dip in 2016: `ΔW1 = +0.72 mag` (49%), `ΔW2 = +0.53 mag` (39%)** | NEOWISE-R (`3` controls `<=0.016m`) |
+| **Pre-Gaia Optical Dips** | **3 dip nights in 2012–2015: `Δg = +0.43` / `Δr = +0.46 mag` (2012 Jan 19), `Δz = +2.21 mag` (87%, 2013 Nov 22), `Δy = +1.66 mag` (78%, 2015 Jan 20)** | Pan-STARRS1 DR2 detections (`12` controls: `0/513` dets `>=0.30m`) |
 | **Live SPHEREx Dip** | **2025 Apr 25: `17–20%` at `0.75–0.81 μm` & `53%` at `2.45–2.65 μm` (`A_2.65/A_0.81 = 0.39`)** | NASA SPHEREx DR1 (same-frame ctrls `97–109%`) |
 | **Gaia Extinction Law** | `d(BP - RP)/dG = +0.144` (**`3.5×` grayer than `R_V=3.1` ISM dust**, non-opaque) | 61 simultaneous Gaia DR4 epochs |
 | **12 μm Thermal Excess** | `W3 = 10.855` (`1.44 mJy`, `~10×` star, `9.2σ`, `0.71"` offset, **`P_chance = 8.5×10⁻⁶`**) | AllWISE 2D Gaussian + profile 2-BB (`~385 K`, `1.4%`) |
@@ -45,6 +46,7 @@ Before sharing this object publicly, I ran a **7-test Independent Adversarial Re
 - Full written report & honest list of open caveats: **[`ADVERSARIAL_REFEREE_REPORT.md`](ADVERSARIAL_REFEREE_REPORT.md)**
 - Machine-readable JSON results: **[`referee_bundle/adversarial_referee_results.json`](referee_bundle/adversarial_referee_results.json)**
 - 6-panel visual verification figure: **[`referee_bundle/ADVERSARIAL_REFEREE_TESTS.png`](referee_bundle/ADVERSARIAL_REFEREE_TESTS.png)**
+- Community add-on **Test A8** (Pan-STARRS1 DR2 single-epoch dips in 2012–2015 + 12 same-exposure control stars): `python scripts/adversarial_a8_panstarrs_dr2_epochs.py` (offline; add `--refetch` to re-download from MAST)
 
 ---
 
@@ -79,6 +81,8 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── ztf_lightcurve.csv                        # 136 ZTF DR22 epochs (g, r; 2018-2024)
 │   ├── tess_s48_clean_lc.csv                     # 3,182 NASA TESS Sector 48 cadences (Feb 2022)
 │   ├── neowise_10yr.csv                          # 274 NEOWISE-R single-exposure measurements (2014-2024)
+│   ├── panstarrs_dr2_detections.csv              # 56 Pan-STARRS1 DR2 single-epoch detections (g, r, i, z, y; 2009-2015)
+│   ├── panstarrs_dr2_controls.csv                # 610 PS1 DR2 detections of 12 same-field control stars (1.3'-8.8')
 │   ├── spherex_dr1_raw.csv                       # 85 clean NASA SPHEREx DR1 exposures (0.75-5.05 um)
 │   └── spherex_dr1_binned.csv                    # Binned out-of-eclipse SPHEREx DR1 spectrum
 ├── paper/
@@ -98,7 +102,8 @@ python scripts/build_social_visuals_and_animation.py
     ├── build_social_visuals_and_animation.py     # Reproduces cards & MP4/GIF animation
     ├── adversarial_referee_728670102601913728.py # Tests A1-A4 (age bias, ZTF/NEOWISE ctrls, TESS diff image)
     ├── adversarial_spherex_sameframe_addon.py    # SPHEREx live-dip same-frame controls & sequential NEOWISE
-    └── adversarial_part2_a5_a6_a7.py             # Tests A5-A7 (AllWISE W3 chance align, Lomb-Scargle, bounds)
+    ├── adversarial_part2_a5_a6_a7.py             # Tests A5-A7 (AllWISE W3 chance align, Lomb-Scargle, bounds)
+    └── adversarial_a8_panstarrs_dr2_epochs.py    # Test A8 add-on (Pan-STARRS1 DR2 epoch dips + same-exposure controls)
 ```
 
 ---

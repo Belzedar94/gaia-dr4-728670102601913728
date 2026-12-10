@@ -81,6 +81,21 @@ Every single instrumental, crowding, zero-point, and sampling-artifact explanati
 
 ---
 
+### Test A8 (Community Add-On) — Do the Dips Pre-Date Gaia, and Are the Pan-STARRS1 Single-Epoch Dips Real?
+- **Attack hypothesis:** The optical record in this bundle starts with Gaia DR4 (2014). Pan-STARRS1 was used only through its catalog *mean* magnitudes (Test A5). If the individual PS1 exposures (2009–2015) show dips, they could be saturation, bad PSF fits, or frame-wide zero-point errors rather than real occultations.
+- **Measured test:**
+  - Downloaded the **Pan-STARRS1 DR2 `Detection` table** for the target (`objID = 140461564450355992`, **`56` detections**, `42` clean with `psfQfPerfect > 0.95`, `MJD 55194.4–57042.7`) and for **12 same-field point-source control stars** (`i = 14.1–15.5`, `1.33'–8.79'` away, **`513` clean detections**). Dimming is measured per band against the 20th-percentile clean magnitude (same convention as the Gaia/ZTF baselines).
+  - **Three dip nights, each seen in two consecutive exposures:**
+    - **2012 Jan 19 (`MJD 55945.44–55945.59`):** `Δg = +0.435, +0.425 mag` and, 3.4 hours later, `Δr = +0.457, +0.460 mag` (33–34% blocked; nearly gray). `i` was normal 3.8 days earlier.
+    - **2013 Nov 22 (`MJD 56618.58`):** `Δz = +2.225, +2.196 mag` (**86.9% blocked**). `z` was back to normal 25 days later.
+    - **2015 Jan 20 (`MJD 57042.68`):** `Δy = +1.649, +1.666 mag` (**78.3% blocked**). `i` was normal 5.1 days earlier (four exposures).
+  - **Same-exposure controls** (same filter, `|Δt| < 3 min`): `14` control detections in `[-0.018, +0.055] mag` (2012 `g`), `9` in `[-0.020, +0.052]` (2012 `r`), `8` in `[+0.002, +0.115]` (2013 `z`), `18` in `[-0.004, +0.137]` (2015 `y`).
+  - **Whole-survey control rate:** `0/513` clean control detections reach `Δm >= +0.30 mag` (maximum `+0.248`, robust `σ = 0.018 mag`), versus **`8/42`** for the target.
+  - **Photometry cross-check:** PSF and aperture magnitudes agree to `<= 0.04 mag` at every dip exposure, with `psfQfPerfect >= 0.996`.
+- **Verdict:** **PASS.** The occultations are present in an independent ground-based survey before the first dip episode in the Test A6 list (`MJD 57172.3`), extending the directly sampled optical dip record back to January 2012. *Open caveat:* each PS1 dip is a single night in one band (two bands in 2012), so dip durations and in-dip colours are not constrained, and these nights are **not** yet folded into the Test A6 episode list.
+
+---
+
 ## Priority Follow-Up Observations Requested from the Community
 
 1. **Medium/High-Resolution Optical Spectroscopy** (e.g., NOT/FIES, TNG/HARPS-N, Keck/HIRES, VLT/UVES, MMT/Hectochelle): measure radial velocity (test for unseen companion), `Li I 6708 Å` (definitive age), `Hα` / `Ca II H&K` activity, `v sin i`, and `[Fe/H]`.
