@@ -726,6 +726,55 @@
       "half_window_d": 22.0
     },
     "lengthening_model_tested_dPdt_d_per_yr": 0.361,
+    "wise_2010_second_instrument_check": {
+      "may_visit": {
+        "mjd": 55330.7,
+        "w1": 12.989,
+        "w2": 12.834,
+        "w3": 10.79,
+        "offset_from_window_centre_d": 24.1
+      },
+      "nov_visit": {
+        "mjd": 55520.2,
+        "w1": 13.595,
+        "w2": 13.151,
+        "offset_from_window_centre_d": -4.6,
+        "w1_slope_mag_per_day": 0.22
+      },
+      "control_shift_nov_minus_may_w1": [
+        0.046,
+        0.058,
+        0.052,
+        0.024
+      ],
+      "control_shift_nov_minus_may_w2": [
+        0.019,
+        0.056,
+        0.041,
+        0.081
+      ],
+      "control_corrected_dW1_mag": 0.557,
+      "control_corrected_dW2_mag": 0.268,
+      "catalina_nights_within_25d_of_nov_visit": [
+        [
+          55508.0,
+          0.02
+        ],
+        [
+          55516.0,
+          1.12
+        ],
+        [
+          55531.0,
+          0.17
+        ],
+        [
+          55541.0,
+          1.49
+        ]
+      ],
+      "note": "W3 (12 um) was only measured in the May visit, when the star was at normal brightness; the AllWISE catalogue W1 = 13.23 averages a normal and a dimmed visit."
+    },
     "eras": {
       "2005_2011_out_of_sample": {
         "n_nights": 93,
@@ -837,6 +886,6 @@
         }
       }
     },
-    "verdict": "DRAFT (control stars pending) \u2014 Catalina shows dips back to MJD 53490 (Apr 2005). The fixed Test A9 ephemeris, extrapolated 15-20 years before the data it was fitted on, still finds the dips: 25/46 nights dimmed inside the window vs 13/47 outside in 2005-2011 (mean offset +7 d, p = < 0.00025). The Test A9 lengthening model (dP/dt = +0.36 d/yr) does not (p = 0.6542), so that rate is too fast. Over the joint 2005-2026 list (74 episodes) one period of 108.79 d fits, with a slower drift of +0.11 d/yr. Caveats: no same-field control stars yet; only the 2012-2016 part is cross-checked against ASAS-SN; ~15 nights per year; depths beyond ~3 mag are near the survey limit."
+    "verdict": "DRAFT (control stars pending) \u2014 Catalina shows dips back to MJD 53490 (Apr 2005). The fixed Test A9 ephemeris, extrapolated 15-20 years before the data it was fitted on, still finds the dips: 25/46 nights dimmed inside the window vs 13/47 outside in 2005-2011 (mean offset +7 d, p = < 0.00025). The Test A9 lengthening model (dP/dt = +0.36 d/yr) does not (p = 0.6542), so that rate is too fast. Over the joint 2005-2026 list (74 episodes) one period of 108.79 d fits, with a slower drift of +0.11 d/yr. A second instrument confirms one pre-2012 dip: WISE (4 control stars) shows the star 0.56 mag fainter at 3.4 um on 2010 Nov 19-20, with Catalina +1.1 mag four nights earlier. Caveats: no same-field control stars in Catalina itself yet; apart from that one dip only the 2012-2016 part is cross-checked (ASAS-SN); ~15 nights per year; depths beyond ~3 mag are near the survey limit."
   }
 }

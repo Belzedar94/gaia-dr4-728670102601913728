@@ -9,7 +9,8 @@ ephemeris (P = 109.15 d, centre MJD 60000.0 + N*P, +/- 22 d), so it is a true ou
 
 This script runs 100% offline from the bundled CSVs and:
   1. builds nightly medians and flags dip nights (>= 0.30 mag below the 20th-percentile baseline),
-  2. cross-checks Catalina against ASAS-SN on overlapping nights (2012-2016),
+  2. cross-checks Catalina against ASAS-SN on overlapping nights (2012-2016) and against the
+     2010 AllWISE multi-epoch photometry (with 4 control stars),
   3. tests the FIXED Test A9 ephemeris on 2005-2011 and 2012-2016 (window-preserving null),
   4. tests the lengthening-period (quadratic O-C) model of Test A9 on the same data,
   5. refits one period and a period derivative over the joint 2005-2026 episode list,
@@ -111,6 +112,36 @@ def main():
     print(f"  ASAS-SN cross-check: {len(pairs)} Catalina nights with an ASAS-SN night within 1 d, flux correlation r = {corr:.3f}; "
           f"Catalina dip nights also dimmed in ASAS-SN: {int((cdip & adip).sum())}/{int(cdip.sum())}; Catalina normal nights dimmed in ASAS-SN: {int((~cdip & adip).sum())}/{int((~cdip).sum())}")
 
+    # ---------- WISE 2010: a second instrument (with control stars) on a Catalina-era dip ----------
+    wm = pd.read_csv(DATA / "allwise_mep_2010.csv")
+    wc = pd.read_csv(DATA / "allwise_mep_2010_controls.csv", dtype={"gaia_dr3_source_id": str})
+    visit = lambda df: np.where(df["mjd"] < 55400.0, "may", "nov")
+    wm["visit"], wc["visit"] = visit(wm), visit(wc)
+    tv = wm.groupby("visit").agg(w1=("w1mpro_ep", "median"), w2=("w2mpro_ep", "median"), w3=("w3mpro_ep", "median"), mjd=("mjd", "mean"), n=("mjd", "size"))
+    cv = wc.groupby(["gaia_dr3_source_id", "visit"]).agg(w1=("w1mpro_ep", "median"), w2=("w2mpro_ep", "median")).unstack("visit")
+    c_shift_w1 = (cv[("w1", "nov")] - cv[("w1", "may")]).values
+    c_shift_w2 = (cv[("w2", "nov")] - cv[("w2", "may")]).values
+    dw1 = float(tv.loc["nov", "w1"] - tv.loc["may", "w1"] - np.median(c_shift_w1))
+    dw2 = float(tv.loc["nov", "w2"] - tv.loc["may", "w2"] - np.median(c_shift_w2))
+    nov = wm[wm["visit"] == "nov"].sort_values("mjd")
+    slope = float(np.polyfit(nov["mjd"] - nov["mjd"].mean(), nov["w1mpro_ep"], 1)[0])
+    css_near = n[np.abs(n["night"] - float(tv.loc["nov", "mjd"])) <= 25][["night", "dmag"]]
+    off_may, off_nov = float(offset_fixed(tv.loc["may", "mjd"])), float(offset_fixed(tv.loc["nov", "mjd"]))
+    print(f"  WISE 2010 (AllWISE multi-epoch): May visit W1 = {tv.loc['may','w1']:.3f}, W2 = {tv.loc['may','w2']:.3f}, W3 = {tv.loc['may','w3']:.2f} (N = {int(tv.loc['may','n'])}); "
+          f"Nov visit W1 = {tv.loc['nov','w1']:.3f}, W2 = {tv.loc['nov','w2']:.3f} (N = {int(tv.loc['nov','n'])}, no W3)")
+    print(f"    4 control stars, Nov minus May: W1 {np.round(c_shift_w1, 3).tolist()}, W2 {np.round(c_shift_w2, 3).tolist()}")
+    print(f"    control-corrected dimming on 2010 Nov 19-20: dW1 = +{dw1:.2f} mag ({100*(1-10**(-0.4*dw1)):.0f}% blocked), dW2 = +{dw2:.2f} mag ({100*(1-10**(-0.4*dw2)):.0f}%); "
+          f"W1 fading at {slope:+.2f} mag/day during the visit")
+    print("    Catalina nights within 25 d of the Nov visit: " + ", ".join(f"MJD {int(a_)}: +{b_:.2f}" for a_, b_ in zip(css_near["night"], css_near["dmag"])))
+    print(f"    offset from the predicted window centre: May visit (star normal) {off_may:+.0f} d, Nov visit (star dimmed) {off_nov:+.0f} d")
+    wise_res = {"may_visit": {"mjd": round(float(tv.loc["may", "mjd"]), 1), "w1": round(float(tv.loc["may", "w1"]), 3), "w2": round(float(tv.loc["may", "w2"]), 3), "w3": round(float(tv.loc["may", "w3"]), 2), "offset_from_window_centre_d": round(off_may, 1)},
+                "nov_visit": {"mjd": round(float(tv.loc["nov", "mjd"]), 1), "w1": round(float(tv.loc["nov", "w1"]), 3), "w2": round(float(tv.loc["nov", "w2"]), 3), "offset_from_window_centre_d": round(off_nov, 1),
+                              "w1_slope_mag_per_day": round(slope, 3)},
+                "control_shift_nov_minus_may_w1": [round(float(x), 3) for x in c_shift_w1], "control_shift_nov_minus_may_w2": [round(float(x), 3) for x in c_shift_w2],
+                "control_corrected_dW1_mag": round(dw1, 3), "control_corrected_dW2_mag": round(dw2, 3),
+                "catalina_nights_within_25d_of_nov_visit": [[float(a_), round(float(b_), 2)] for a_, b_ in zip(css_near["night"], css_near["dmag"])],
+                "note": "W3 (12 um) was only measured in the May visit, when the star was at normal brightness; the AllWISE catalogue W1 = 13.23 averages a normal and a dimmed visit."}
+
     # ---------- models ----------
     res = json.loads((BUNDLE / "adversarial_referee_results.json").read_text(encoding="utf-8"))
     t_a9 = np.array(res["test_A9_atlas_asassn_controls_and_109d_cycle"]["episodes"]["robust_min_mjd"])
@@ -180,7 +211,8 @@ def main():
         f"window vs {fx['dimmed_outside_window'][0]}/{fx['dimmed_outside_window'][1]} outside in 2005-2011 (mean offset {fx['mean_offset_d']:+.0f} d, p = {fmt_p(fx['p_window_null'])}). "
         f"The Test A9 lengthening model (dP/dt = {pdot_a9:+.2f} d/yr) does not (p = {fmt_p(ln['p_window_null'])}), so that rate is too fast. "
         f"Over the joint 2005-2026 list ({len(t)} episodes) one period of {p_joint:.2f} d fits, with a slower drift of {pdot:+.2f} d/yr. "
-        "Caveats: no same-field control stars yet; only the 2012-2016 part is cross-checked against ASAS-SN; ~15 nights per year; depths beyond ~3 mag are near the survey limit."
+        f"A second instrument confirms one pre-2012 dip: WISE (4 control stars) shows the star {dw1:.2f} mag fainter at 3.4 um on 2010 Nov 19-20, with Catalina +1.1 mag four nights earlier. "
+        "Caveats: no same-field control stars in Catalina itself yet; apart from that one dip only the 2012-2016 part is cross-checked (ASAS-SN); ~15 nights per year; depths beyond ~3 mag are near the survey limit."
     )
     print(f"  Verdict: {verdict}")
     print("=" * 88)
@@ -195,6 +227,7 @@ def main():
                               "catalina_normal_but_asassn_dimmed": [int((~cdip & adip).sum()), int((~cdip).sum())]},
         "fixed_ephemeris_tested": {"period_d": P_A9, "window_centre_mjd": T0_A9, "half_window_d": HALF_WINDOW_D},
         "lengthening_model_tested_dPdt_d_per_yr": round(float(pdot_a9), 3),
+        "wise_2010_second_instrument_check": wise_res,
         "eras": era_res,
         "joint_2005_2026": {"n_episodes": int(len(t)), "n_catalina_only_episodes": int(len(t_new)), "best_period_d": round(p_joint, 2),
                             "period_bootstrap_16_84": [round(float(np.percentile(boot, 16)), 2), round(float(np.percentile(boot, 84)), 2)],

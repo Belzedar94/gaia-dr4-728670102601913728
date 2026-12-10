@@ -90,6 +90,8 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── asassn_skypatrol_v3.csv                   # 4,328 ASAS-SN Sky Patrol V3 epochs (V, g; 2012-2026)
 │   ├── asassn_skypatrol_v3_controls.csv          # ASAS-SN Sky Patrol V3 light curves of the same 4 control stars
 │   ├── catalina_css_lc.csv                       # 646 Catalina Sky Survey DR2 exposures (unfiltered V; 2005-2016) [draft, no controls yet]
+│   ├── allwise_mep_2010.csv                      # 26 AllWISE multi-epoch exposures (W1-W4; May and Nov 2010)
+│   ├── allwise_mep_2010_controls.csv             # AllWISE multi-epoch photometry of 4 same-field control stars
 │   ├── spherex_dr1_raw.csv                       # 85 clean NASA SPHEREx DR1 exposures (0.75-5.05 um)
 │   └── spherex_dr1_binned.csv                    # Binned out-of-eclipse SPHEREx DR1 spectrum
 ├── paper/
