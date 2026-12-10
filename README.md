@@ -31,7 +31,7 @@ It has **zero prior entries** in SIMBAD, AAVSO VSX, Gaia DR3 variability catalog
 | **Mid-IR Blackout** | **`~200-day` dip in 2016: `ΔW1 = +0.72 mag` (49%), `ΔW2 = +0.53 mag` (39%)** | NEOWISE-R (`3` controls `<=0.016m`) |
 | **Live SPHEREx Dip** | **2025 Apr 25: `17–20%` at `0.75–0.81 μm` & `53%` at `2.45–2.65 μm` (`A_2.65/A_0.81 = 0.39`)** | NASA SPHEREx DR1 (same-frame ctrls `97–109%`) |
 | **Gaia Extinction Law** | `d(BP - RP)/dG = +0.144` (**`3.5×` grayer than `R_V=3.1` ISM dust**, non-opaque) | 61 simultaneous Gaia DR4 epochs |
-| **Spectral Extinction Curve** | **`A ∝ λ^-0.44 ± 0.04` over `410–900 nm`** (interstellar: `λ^-1.36`; equivalent `R_V ≈ 11`); blue dimmed more than red in `28/28` dip transits, same colour from `0.4` to `2.4 mag` depth → semi-transparent large-grain dust, not an opaque screen | Gaia DR4 epoch BP/RP spectra, 80 transits (Test A11: `24` control stars; matches epoch photometry `A_BP/A_RP = 1.16`) |
+| **Spectral Extinction Curve** | **`A ∝ λ^-0.40 ± 0.02` over `410–900 nm`** (interstellar: `λ^-1.36`; equivalent `R_V ≈ 11`); blue dimmed more than red in `27/27` clean dip transits, same colour from `0.3` to `2.4 mag` depth → semi-transparent large-grain dust, not an opaque screen | Gaia DR4 epoch BP/RP spectra, 80 transits (Test A11: `24` control stars; `2` transits affected by Gaia mirror ice in spring 2015 excluded; matches epoch photometry `A_BP/A_RP = 1.16`) |
 | **12 μm Thermal Excess** | `W3 = 10.855` (`1.44 mJy`, `~10×` star, `9.2σ`, `0.71"` offset, **`P_chance = 8.5×10⁻⁶`**) | AllWISE 2D Gaussian + profile 2-BB (`~385 K`, `1.4%`) |
 | **Periodicity** | **Aperiodic / stochastic** (15 independent dip episodes → blind Rayleigh `LEE p = 0.72`) | Block Rayleigh test (rejects naive 110 d alias) |
 
@@ -46,7 +46,7 @@ Before sharing this object publicly, I ran a **7-test Independent Adversarial Re
 - Full written report & honest list of open caveats: **[`ADVERSARIAL_REFEREE_REPORT.md`](ADVERSARIAL_REFEREE_REPORT.md)**
 - Machine-readable JSON results: **[`referee_bundle/adversarial_referee_results.json`](referee_bundle/adversarial_referee_results.json)**
 - 6-panel visual verification figure: **[`referee_bundle/ADVERSARIAL_REFEREE_TESTS.png`](referee_bundle/ADVERSARIAL_REFEREE_TESTS.png)**
-- Community add-on **Test A11** (Gaia DR4 epoch BP/RP spectra of 28 dip transits: the dimming is nearly but not perfectly grey, `A ∝ λ^-0.44`): `python scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py` (offline; `pip install miepython` for the optional grain-size models)
+- Community add-on **Test A11** (Gaia DR4 epoch BP/RP spectra of 27 clean dip transits: the dimming is nearly but not perfectly grey, `A ∝ λ^-0.40`): `python scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py` (offline; `pip install miepython` for the optional grain-size models)
 - Community add-on **Test A12** (infrared dimming paired with same-time optical, Mie grain models, and a check showing the 2016 "200-day blackout" is two separate dips): `python scripts/adversarial_a12_dust_infrared_and_grain_model.py` (offline, run after A11; `pip install miepython` for the grain models)
 
 ---
