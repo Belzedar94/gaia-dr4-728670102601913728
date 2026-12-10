@@ -1,0 +1,72 @@
+{
+  "epochs": [
+    {
+      "epoch": "VLASS1.2.T17t14.J102738+273000.quicklook",
+      "date_obs": "2019-04-19T23:16:36.974998",
+      "uri": "nrao:VLASS/VLASS1.2.ql.T17t14.J102738+273000.10.2048.v1.I.iter1.image.pbcor.tt0.subim.fits",
+      "fits_path": "analysis/deep_forensics_2026/data/archives_uv_orbit/radio_cutouts/VLASS1.2.T17t14.J102738_273000.quicklook.fits",
+      "shape": [
+        182,
+        181
+      ],
+      "pixscale_arcsec": 1.0,
+      "bmaj_arcsec": 3.68,
+      "bmin_arcsec": 2.18,
+      "val_mJy_bm": 0.0247,
+      "peak3arcsec_mJy_bm": 0.1694,
+      "annulus_med_mJy_bm": 0.0035,
+      "mad_rms_mJy_bm": 0.1348,
+      "snr_at_target": 0.16,
+      "ul_3sigma_mJy_bm": 0.4044,
+      "ul_5sigma_mJy_bm": 0.674
+    },
+    {
+      "epoch": "VLASS2.2.T17t14.J102738+273000.quicklook",
+      "date_obs": "2021-11-30T08:51:58.050000",
+      "uri": "nrao:VLASS/VLASS2.2.ql.T17t14.J102738+273000.10.2048.v1.I.iter1.image.pbcor.tt0.subim.fits",
+      "fits_path": "analysis/deep_forensics_2026/data/archives_uv_orbit/radio_cutouts/VLASS2.2.T17t14.J102738_273000.quicklook.fits",
+      "shape": [
+        182,
+        181
+      ],
+      "pixscale_arcsec": 1.0,
+      "bmaj_arcsec": 3.33,
+      "bmin_arcsec": 2.27,
+      "val_mJy_bm": 0.0678,
+      "peak3arcsec_mJy_bm": 0.1888,
+      "annulus_med_mJy_bm": -0.0019,
+      "mad_rms_mJy_bm": 0.1146,
+      "snr_at_target": 0.61,
+      "ul_3sigma_mJy_bm": 0.3439,
+      "ul_5sigma_mJy_bm": 0.5731
+    },
+    {
+      "epoch": "VLASS3.2.T17t14.J102738+273000.quicklook",
+      "date_obs": "2024-06-04T20:49:37.650001",
+      "uri": "nrao:VLASS/VLASS3.2.ql.T17t14.J102738+273000.10.2048.v1.I.iter1.image.pbcor.tt0.subim.fits",
+      "fits_path": "analysis/deep_forensics_2026/data/archives_uv_orbit/radio_cutouts/VLASS3.2.T17t14.J102738_273000.quicklook.fits",
+      "shape": [
+        182,
+        181
+      ],
+      "pixscale_arcsec": 1.0,
+      "bmaj_arcsec": 3.35,
+      "bmin_arcsec": 2.22,
+      "val_mJy_bm": 0.184,
+      "peak3arcsec_mJy_bm": 0.4178,
+      "annulus_med_mJy_bm": 0.0005,
+      "mad_rms_mJy_bm": 0.1304,
+      "snr_at_target": 1.41,
+      "ul_3sigma_mJy_bm": 0.3911,
+      "ul_5sigma_mJy_bm": 0.6518
+    }
+  ],
+  "stack": {
+    "n_epochs": 3,
+    "invvar_mean_mJy_bm": 0.0913,
+    "invvar_err_mJy_bm": 0.0726,
+    "invvar_snr": 1.26,
+    "invvar_3sigma_UL_mJy_bm": 0.2177,
+    "invvar_5sigma_UL_mJy_bm": 0.3628
+  }
+}

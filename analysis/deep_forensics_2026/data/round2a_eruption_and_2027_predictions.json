@@ -1,0 +1,256 @@
+{
+  "split_N50_models": [
+    {
+      "model": "M0_ConstP",
+      "k": 3,
+      "ll": -76.17717642423739,
+      "aic": 158.35435284847478,
+      "bic": 164.0904218647592,
+      "params": "P=108.753, k=1.28"
+    },
+    {
+      "model": "M1_SecularPdot",
+      "k": 4,
+      "ll": -72.10425591978942,
+      "aic": 152.20851183957885,
+      "bic": 159.85660386129143,
+      "params": "P=109.110, dPdt=+0.166d/yr"
+    },
+    {
+      "model": "M2_TrojanTadpole(A<=25d)",
+      "k": 6,
+      "ll": -68.46355288661204,
+      "aic": 148.92710577322407,
+      "bic": 160.39924380579293,
+      "params": "P=108.705, A=15.0d, Plib=10.53yr"
+    },
+    {
+      "model": "M4a_2025_Exact180_ShK",
+      "k": 4,
+      "ll": -67.48346399622353,
+      "aic": 142.96692799244707,
+      "bic": 150.61502001415965,
+      "params": "P1=108.630, dphi=180deg(fix), k=1.76"
+    },
+    {
+      "model": "M4a_2025_SameP_FreePhi",
+      "k": 5,
+      "ll": -67.18204343006893,
+      "aic": 144.36408686013786,
+      "bic": 153.9242018872786,
+      "params": "P1=108.675, dphi=157.6deg, k=1.77"
+    },
+    {
+      "model": "M4b_2025_DriftingP2_ShK",
+      "k": 6,
+      "ll": -65.68429175049141,
+      "aic": 143.36858350098282,
+      "bic": 154.8407215335517,
+      "params": "P1=108.668, P2=115.09d, k=1.86"
+    },
+    {
+      "model": "M4c_Tadpole+Exact180",
+      "k": 7,
+      "ll": -59.08631769168608,
+      "aic": 132.17263538337215,
+      "bic": 145.55679642136917,
+      "params": "P1=108.541, A=12.8d, Plib=9.86yr, k=2.27"
+    },
+    {
+      "model": "M4d_Tadpole+DriftingP2",
+      "k": 9,
+      "ll": -57.038904366181114,
+      "aic": 132.07780873236223,
+      "bic": 149.28601578121555,
+      "params": "P1=108.549, A=12.7d, P2=115.09d, k=2.41"
+    },
+    {
+      "model": "M5_GlobalTwoPeriod_ShK",
+      "k": 6,
+      "ll": -69.00872423750042,
+      "aic": 150.01744847500083,
+      "bic": 161.4895865075697,
+      "params": "P1=108.745, P2=112.28d, w1=0.69, k=2.56"
+    },
+    {
+      "model": "M6_RandomPhaseWalk_HMM",
+      "k": 4,
+      "ll": -71.99039331780848,
+      "aic": 151.98078663561697,
+      "bic": 159.62887865732955,
+      "params": "P=109.182, sig_step=6.80d/cyc, k_obs=2.36"
+    }
+  ],
+  "conjunction_2027": {
+    "elong_lt_50_utc": [
+      "2027-07-03",
+      "2027-10-09"
+    ],
+    "elong_lt_45_utc": [
+      "2027-07-08",
+      "2027-10-04"
+    ],
+    "elong_lt_33_utc": [
+      "2027-07-22",
+      "2027-09-20"
+    ],
+    "min_elong_utc": "2027-08-21",
+    "min_elong_deg": 16.01295085457219
+  },
+  "predictions_2027": [
+    {
+      "model": "Original phi=0 Clock (P1=108.64d)",
+      "cycle": "c=34",
+      "center_mjd": 61402.7,
+      "center_utc": "2026-12-28",
+      "sigma_center_d": 5.6,
+      "window_pm18d_utc": "2026-12-10 .. 2027-01-15",
+      "sun_elong_deg": 127.1,
+      "observability": "OBSERVABLE",
+      "expected_role": "Weak remnant (0.4-0.7m) if collapsed, OR deep (>=1.5m) if original core recovers!"
+    },
+    {
+      "model": "Original phi=0 Clock (P1=108.64d)",
+      "cycle": "c=35",
+      "center_mjd": 61511.3,
+      "center_utc": "2027-04-16",
+      "sigma_center_d": 5.7,
+      "window_pm18d_utc": "2027-03-29 .. 2027-05-04",
+      "sun_elong_deg": 120.6,
+      "observability": "OBSERVABLE",
+      "expected_role": "Weak remnant (0.4-0.7m) if collapsed, OR deep (>=1.5m) if original core recovers!"
+    },
+    {
+      "model": "Original phi=0 Clock (P1=108.64d)",
+      "cycle": "c=36",
+      "center_mjd": 61620.0,
+      "center_utc": "2027-08-02",
+      "sigma_center_d": 5.8,
+      "window_pm18d_utc": "2027-07-15 .. 2027-08-20",
+      "sun_elong_deg": 23.7,
+      "observability": "SOLAR CONJUNCTION",
+      "expected_role": "Weak remnant (0.4-0.7m) if collapsed, OR deep (>=1.5m) if original core recovers!"
+    },
+    {
+      "model": "Original phi=0 Clock (P1=108.64d)",
+      "cycle": "c=37",
+      "center_mjd": 61728.6,
+      "center_utc": "2027-11-19",
+      "sigma_center_d": 5.9,
+      "window_pm18d_utc": "2027-11-01 .. 2027-12-07",
+      "sun_elong_deg": 89.0,
+      "observability": "OBSERVABLE",
+      "expected_role": "Weak remnant (0.4-0.7m) if collapsed, OR deep (>=1.5m) if original core recovers!"
+    },
+    {
+      "model": "M4a Same-P Antipodal (P=108.64d, phi=0.5)",
+      "cycle": "c=34.5",
+      "center_mjd": 61457.0,
+      "center_utc": "2027-02-21",
+      "sigma_center_d": 7.7,
+      "window_pm18d_utc": "2027-02-06 .. 2027-03-08",
+      "sun_elong_deg": 163.5,
+      "observability": "OBSERVABLE",
+      "expected_role": "Deep blackout (>=1.5-3m) if antipodal cloud is co-orbital at P1=108.64d!"
+    },
+    {
+      "model": "M4a Same-P Antipodal (P=108.64d, phi=0.5)",
+      "cycle": "c=35.5",
+      "center_mjd": 61565.7,
+      "center_utc": "2027-06-09",
+      "sigma_center_d": 7.8,
+      "window_pm18d_utc": "2027-05-25 .. 2027-06-24",
+      "sun_elong_deg": 70.4,
+      "observability": "OBSERVABLE",
+      "expected_role": "Deep blackout (>=1.5-3m) if antipodal cloud is co-orbital at P1=108.64d!"
+    },
+    {
+      "model": "M4a Same-P Antipodal (P=108.64d, phi=0.5)",
+      "cycle": "c=36.5",
+      "center_mjd": 61674.3,
+      "center_utc": "2027-09-26",
+      "sigma_center_d": 7.9,
+      "window_pm18d_utc": "2027-09-11 .. 2027-10-11",
+      "sun_elong_deg": 37.9,
+      "observability": "TWILIGHT/MARGINAL",
+      "expected_role": "Deep blackout (>=1.5-3m) if antipodal cloud is co-orbital at P1=108.64d!"
+    },
+    {
+      "model": "M4a Same-P Antipodal (P=108.64d, phi=0.5)",
+      "cycle": "c=37.5",
+      "center_mjd": 61783.0,
+      "center_utc": "2028-01-12",
+      "sigma_center_d": 8.0,
+      "window_pm18d_utc": "2027-12-28 .. 2028-01-27",
+      "sun_elong_deg": 141.2,
+      "observability": "OBSERVABLE",
+      "expected_role": "Deep blackout (>=1.5-3m) if antipodal cloud is co-orbital at P1=108.64d!"
+    },
+    {
+      "model": "M4b Drifting Ejecta (P2=115.08d)",
+      "cycle": "n_anti=6",
+      "center_mjd": 61473.8,
+      "center_utc": "2027-03-09",
+      "sigma_center_d": 4.9,
+      "window_pm18d_utc": "2027-02-27 .. 2027-03-19",
+      "sun_elong_deg": 153.9,
+      "observability": "OBSERVABLE",
+      "expected_role": "Deep blackout (>=1.5-3m) drifting +6.4 d/orbit later than P1!"
+    },
+    {
+      "model": "M4b Drifting Ejecta (P2=115.08d)",
+      "cycle": "n_anti=7",
+      "center_mjd": 61588.9,
+      "center_utc": "2027-07-02",
+      "sigma_center_d": 5.5,
+      "window_pm18d_utc": "2027-06-22 .. 2027-07-12",
+      "sun_elong_deg": 49.4,
+      "observability": "TWILIGHT/MARGINAL",
+      "expected_role": "Deep blackout (>=1.5-3m) drifting +6.4 d/orbit later than P1!"
+    },
+    {
+      "model": "M4b Drifting Ejecta (P2=115.08d)",
+      "cycle": "n_anti=8",
+      "center_mjd": 61704.0,
+      "center_utc": "2027-10-25",
+      "sigma_center_d": 6.2,
+      "window_pm18d_utc": "2027-10-15 .. 2027-11-04",
+      "sun_elong_deg": 65.3,
+      "observability": "OBSERVABLE",
+      "expected_role": "Deep blackout (>=1.5-3m) drifting +6.4 d/orbit later than P1!"
+    },
+    {
+      "model": "M1 Secular dP/dt (Round 1 ref)",
+      "cycle": "M1",
+      "center_mjd": 61427.7,
+      "center_utc": "2027-01-22",
+      "sigma_center_d": 15.5,
+      "window_pm18d_utc": "2026-12-31 .. 2027-02-13",
+      "sun_elong_deg": 150.0,
+      "observability": "OBSERVABLE",
+      "expected_role": "Single-clock drift baseline (falsified if bimodal phi=0 + antipodal persists)"
+    },
+    {
+      "model": "M1 Secular dP/dt (Round 1 ref)",
+      "cycle": "M1",
+      "center_mjd": 61537.9,
+      "center_utc": "2027-05-12",
+      "sigma_center_d": 15.5,
+      "window_pm18d_utc": "2027-04-20 .. 2027-06-03",
+      "sun_elong_deg": 96.0,
+      "observability": "OBSERVABLE",
+      "expected_role": "Single-clock drift baseline (falsified if bimodal phi=0 + antipodal persists)"
+    },
+    {
+      "model": "M1 Secular dP/dt (Round 1 ref)",
+      "cycle": "M1",
+      "center_mjd": 61648.2,
+      "center_utc": "2027-08-31",
+      "sigma_center_d": 15.5,
+      "window_pm18d_utc": "2027-08-09 .. 2027-09-22",
+      "sun_elong_deg": 18.5,
+      "observability": "SOLAR CONJUNCTION",
+      "expected_role": "Single-clock drift baseline (falsified if bimodal phi=0 + antipodal persists)"
+    }
+  ]
+}

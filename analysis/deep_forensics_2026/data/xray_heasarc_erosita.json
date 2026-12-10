@@ -1,0 +1,179 @@
+{
+  "erosita_upper_limits": {
+    "DR1_eRASS1": {
+      "021": {
+        "Count": 0,
+        "Bkg_counts": 0.14233112335205078,
+        "Bkg_SourceMap": 0.14233112335205078,
+        "Exposure": 87.7151107788086,
+        "UL_B": 9.844668212143776e-14,
+        "UL_S": 9.844668212143776e-14,
+        "Flag_pos": 0,
+        "de_sky": true,
+        "field": 155063,
+        "healpix": 5429015333,
+        "ra": 156.44496175,
+        "dec": 27.05452722,
+        "band": "021",
+        "dr_survey": "DR1_eRASS1"
+      },
+      "022": {
+        "Count": 0,
+        "Bkg_counts": 0.23638029396533966,
+        "Bkg_SourceMap": 0.23650939762592316,
+        "Exposure": 86.69343566894531,
+        "UL_B": 9.404921231994517e-14,
+        "UL_S": 9.404921231994517e-14,
+        "Flag_pos": 0,
+        "de_sky": true,
+        "field": 155063,
+        "healpix": 5429015333,
+        "ra": 156.44496175,
+        "dec": 27.05452722,
+        "band": "022",
+        "dr_survey": "DR1_eRASS1"
+      },
+      "023": {
+        "Count": 0,
+        "Bkg_counts": 0.2686654329299927,
+        "Bkg_SourceMap": 0.2687382102012634,
+        "Exposure": 64.32266998291016,
+        "UL_B": 1.201413859890088e-12,
+        "UL_S": 1.201413859890088e-12,
+        "Flag_pos": 0,
+        "de_sky": true,
+        "field": 155063,
+        "healpix": 5429015333,
+        "ra": 156.44496175,
+        "dec": 27.05452722,
+        "band": "023",
+        "dr_survey": "DR1_eRASS1"
+      },
+      "024": {
+        "Count": 0,
+        "Bkg_counts": 0.37372538447380066,
+        "Bkg_SourceMap": 0.3739264905452728,
+        "Exposure": 86.2533187866211,
+        "UL_B": 9.55774562684357e-14,
+        "UL_S": 9.55774562684357e-14,
+        "Flag_pos": 0,
+        "de_sky": true,
+        "field": 155063,
+        "healpix": 5429015333,
+        "ra": 156.44496175,
+        "dec": 27.05452722,
+        "band": "024",
+        "dr_survey": "DR1_eRASS1"
+      },
+      "02e": {
+        "Count": 0,
+        "Bkg_counts": 0.6473768353462219,
+        "Bkg_SourceMap": 0.6475787162780762,
+        "Exposure": 79.57706451416016,
+        "UL_B": 1.4036028470141432e-13,
+        "UL_S": 1.4036028470141432e-13,
+        "Flag_pos": 0,
+        "de_sky": true,
+        "field": 155063,
+        "healpix": 5429015333,
+        "ra": 156.44496175,
+        "dec": 27.05452722,
+        "band": "02e",
+        "dr_survey": "DR1_eRASS1"
+      }
+    },
+    "DR2_eRASS3": {
+      "021": {
+        "status": 500,
+        "text": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+      },
+      "022": {
+        "status": 500,
+        "text": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+      },
+      "023": {
+        "status": 500,
+        "text": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+      },
+      "024": {
+        "status": 500,
+        "text": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+      },
+      "02e": {
+        "status": 500,
+        "text": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+      }
+    }
+  },
+  "erosita_scs": {
+    "DR1_Main": {
+      "status": 200,
+      "n_sources_3arcmin": 0,
+      "xml_file": "analysis/deep_forensics_2026/data/archives_uv_orbit/uv_xray_cutouts/erosita_scs_DR1_Main.xml"
+    },
+    "DR1_Hard": {
+      "status": 200,
+      "n_sources_3arcmin": 0,
+      "xml_file": "analysis/deep_forensics_2026/data/archives_uv_orbit/uv_xray_cutouts/erosita_scs_DR1_Hard.xml"
+    }
+  },
+  "heasarc_tap": {
+    "erass1main": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "erass1hard": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "rass2rxs": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "rassbsc": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "rassfsc": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "rosmaster": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "swiftmastr": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "swxrtlog": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "swuvotlog": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "xmmmaster": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "xmmsl2": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "chanmaster": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "nustarmast": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "suzmaster": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "nicermastr": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "sxps2": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "lsxps": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "first": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "nvss": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    }
+  }
+}

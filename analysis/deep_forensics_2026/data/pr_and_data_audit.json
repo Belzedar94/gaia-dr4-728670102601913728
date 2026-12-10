@@ -1,0 +1,291 @@
+{
+  "catalina": {
+    "n_exp": 646,
+    "n_nights": 164,
+    "mjd_range": [
+      53470.241205,
+      57478.174905
+    ],
+    "base_p20": 14.7646,
+    "base_sc": 14.7665,
+    "quiescent_mad": 0.0126,
+    "n_dip_0p30_sc": 58,
+    "n_dip_0p30_p20": 58,
+    "n_dip_0p50_sc": 37,
+    "n_dip_1p00_sc": 25
+  },
+  "ps1": {
+    "n_pr1_det": 56,
+    "n_local_det_same_objid": 56,
+    "n_local_det_other_objid": 1,
+    "n_clean": 42,
+    "n_nights": 22,
+    "band_bases": {
+      "g": {
+        "n": 8,
+        "p20": 15.1901,
+        "sc": 15.1963,
+        "mad": 0.0078
+      },
+      "i": {
+        "n": 7,
+        "p20": 14.554,
+        "sc": 14.5726,
+        "mad": 0.0294
+      },
+      "r": {
+        "n": 4,
+        "p20": 14.7234,
+        "sc": 14.9567,
+        "mad": 0.2306
+      },
+      "y": {
+        "n": 12,
+        "p20": 14.4808,
+        "sc": 14.5585,
+        "mad": 0.0593
+      },
+      "z": {
+        "n": 11,
+        "p20": 14.5038,
+        "sc": 14.5038,
+        "mad": 0.0033
+      }
+    },
+    "dip_nights": [
+      {
+        "night": 55945.0,
+        "mjd": 55945.514868950006,
+        "band": "g+r",
+        "dmag": 0.3227286671887315
+      },
+      {
+        "night": 56618.0,
+        "mjd": 56618.57660905,
+        "band": "z",
+        "dmag": 2.2101617982078814
+      },
+      {
+        "night": 57042.0,
+        "mjd": 57042.674942,
+        "band": "y",
+        "dmag": 1.5796158357912624
+      }
+    ]
+  },
+  "ptf": {
+    "n_pr3": 16,
+    "n_nights": 10,
+    "max_dmag": 0.258
+  },
+  "gaia_dr4": {
+    "n_transits": 80,
+    "n_nights": 38,
+    "base_p20": 14.7603,
+    "base_sc": 14.757,
+    "quiescent_mad": 0.0051,
+    "n_dip_transits_0p30": 31,
+    "n_dip_nights_0p30": 16
+  },
+  "ztf": {
+    "source_file": "irsa_ztf_live.csv",
+    "n_raw": 166,
+    "n_clean": 136,
+    "n_nights": 84,
+    "mjd_range": [
+      58430.5467477,
+      60959.52545523333
+    ],
+    "band_bases": {
+      "zg": {
+        "n": 34,
+        "p20": 15.2275,
+        "sc": 15.2286,
+        "mad": 0.0151
+      },
+      "zr": {
+        "n": 102,
+        "p20": 14.6481,
+        "sc": 14.6629,
+        "mad": 0.0217
+      }
+    },
+    "n_dip_nights_0p30": 21
+  },
+  "atlas": {
+    "f0_p70": {
+      "c": 3812.0,
+      "o": 5127.0
+    },
+    "f0_sc": {
+      "c": 3826.0,
+      "o": 5145.5
+    },
+    "n_nights": 885,
+    "n_bad_nights_dropped": 6,
+    "n_dip_sc_0p75": 218,
+    "n_dip_p70_0p75": 223,
+    "n_dip_sc_0p30mag": 223,
+    "controls_sc": {
+      "728669896443484544": {
+        "n_nights": 983,
+        "med_flux": 0.9985,
+        "raw_dips": 3
+      },
+      "728671030314846592": {
+        "n_nights": 975,
+        "med_flux": 0.9918,
+        "raw_dips": 5
+      },
+      "728674809886017920": {
+        "n_nights": 944,
+        "med_flux": 0.9901,
+        "raw_dips": 3
+      },
+      "728676390433981824": {
+        "n_nights": 925,
+        "med_flux": 0.9936,
+        "raw_dips": 4
+      }
+    }
+  },
+  "asassn": {
+    "n_nights": 903,
+    "mjd_range": [
+      55971.4890010762,
+      61381.54543931736
+    ],
+    "n_dip_sc_0p75": 242,
+    "n_dip_p70_0p75": 242,
+    "n_dip_sc_0p30mag": 259,
+    "controls_sc_vs_p70": {
+      "728669896443484544": {
+        "n_nights": 883,
+        "med_flux_sc": 0.9976,
+        "med_flux_p70": 0.9696,
+        "dips_sc": 0
+      },
+      "728671030314846592": {
+        "n_nights": 884,
+        "med_flux_sc": 0.997,
+        "med_flux_p70": 0.9665,
+        "dips_sc": 0
+      },
+      "728674809886017920": {
+        "n_nights": 908,
+        "med_flux_sc": 0.9988,
+        "med_flux_p70": 0.9763,
+        "dips_sc": 0
+      },
+      "728676390433981824": {
+        "n_nights": 914,
+        "med_flux_sc": 0.9964,
+        "med_flux_p70": 0.9767,
+        "dips_sc": 0
+      }
+    }
+  },
+  "tess": {
+    "n_cadences": 3182,
+    "n_nights": 25,
+    "mjd_range": [
+      59607.44624102165,
+      59635.48825556072
+    ],
+    "min_nightly_flux": 0.9515,
+    "min_cadence_flux": 0.8478,
+    "dip_start_mjd": 59627.65496001825
+  },
+  "spherex_d1": {
+    "n_nights": 13,
+    "max_dmag": 1.84
+  },
+  "pr4_xp_beta_audit": {
+    "n_dip_transits": 28,
+    "lam_eff_ivw_nm": 669.9,
+    "beta_a11_using_ivw_amean": 0.4386,
+    "beta_using_unweighted_amean": 0.4327,
+    "beta_using_A650": 0.4322,
+    "beta_true_powerlaw_wmean": 0.441,
+    "beta_true_powerlaw_median": 0.384,
+    "corr_abs_phase_vs_beta": -0.571,
+    "corr_depth_vs_beta": 0.229,
+    "mjd_57172_rows": [
+      {
+        "mjd": 57172.299917,
+        "A_650": 1.152,
+        "A_ivw": 1.151,
+        "A_unw": 1.231,
+        "beta_pl": 1.087,
+        "beta_pl_err": 0.049,
+        "beta_a11_ratio": 1.225,
+        "phase_108p8": -0.001
+      },
+      {
+        "mjd": 57172.476058,
+        "A_650": 1.237,
+        "A_ivw": 1.232,
+        "A_unw": 1.278,
+        "beta_pl": 0.728,
+        "beta_pl_err": 0.047,
+        "beta_a11_ratio": 0.804,
+        "phase_108p8": 0.0
+      }
+    ],
+    "low_beta_rows": [
+      {
+        "mjd": 57329.066273,
+        "A_650": 0.484,
+        "A_ivw": 0.485,
+        "A_unw": 0.486,
+        "beta_pl": 0.221,
+        "beta_pl_err": 0.099,
+        "beta_a11_ratio": 0.205,
+        "phase_108p8": 0.44
+      },
+      {
+        "mjd": 58120.193563,
+        "A_650": 0.559,
+        "A_ivw": 0.559,
+        "A_unw": 0.559,
+        "beta_pl": 0.058,
+        "beta_pl_err": 0.087,
+        "beta_a11_ratio": 0.048,
+        "phase_108p8": -0.288
+      },
+      {
+        "mjd": 58120.443745,
+        "A_650": 0.403,
+        "A_ivw": 0.404,
+        "A_unw": 0.403,
+        "beta_pl": 0.228,
+        "beta_pl_err": 0.116,
+        "beta_a11_ratio": 0.197,
+        "phase_108p8": -0.286
+      }
+    ]
+  },
+  "combined_optical": {
+    "n_survey_nights_total": 2144,
+    "n_unique_nights": 1760,
+    "mjd_min": 53470.241205,
+    "mjd_max": 61382.57173975,
+    "span_days": 7912.3,
+    "span_years": 21.66,
+    "n_dimmed_wmean_0p30": 481,
+    "n_dimmed_wmean_0p50": 359,
+    "n_dimmed_wmean_1p00": 225,
+    "n_dimmed_any_0p30": 495,
+    "surveys_breakdown": {
+      "ASAS-SN": 903,
+      "ATLAS": 885,
+      "Catalina": 164,
+      "GaiaDR4": 38,
+      "PS1": 22,
+      "PTF": 10,
+      "SPHEREx_D1": 13,
+      "TESS": 25,
+      "ZTF": 84
+    }
+  }
+}
