@@ -13,8 +13,9 @@ from scipy import stats
 from scipy.optimize import minimize
 from scipy.special import i0
 
-OUT_DIR = Path("analysis/deep_forensics_2026/data/periodicity")
-REPO_DATA = Path("./data")
+DATA = Path(__file__).resolve().parents[1] / "data"
+OUT_DIR = DATA / "periodicity"
+REPO_DATA = Path(__file__).resolve().parents[3] / "data"
 RNG = np.random.default_rng(20261210)
 
 MJD_EPOCH = datetime.datetime(1858, 11, 17)
@@ -218,8 +219,8 @@ def fit_two_period_mixture(t, tref):
 
 
 def main():
-    comb = pd.read_csv(OUT_DIR / "unified_optical_nightly_clean.csv")
-    ep_all = pd.read_csv(OUT_DIR / "episodes_primary_0p30_gap15d.csv")
+    comb = pd.read_csv(DATA / "unified_optical_nightly_clean.csv")
+    ep_all = pd.read_csv(DATA / "episodes_primary_0p30_gap15d.csv")
     out = {}
 
     # Also build ep for >=0.50 and >=1.00 mag
@@ -578,7 +579,7 @@ def main():
     print("\n" + "=" * 90)
     print("PART 5E: ADVERSARIAL TEST OF GAIA XP GRAIN-SIZE (BETA) vs 109-DAY ORBITAL PHASE")
     print("=" * 90)
-    xp = pd.read_csv(OUT_DIR / "pr4_xp_beta_audit.csv")
+    xp = pd.read_csv(DATA / "pr4_xp_beta_audit.csv")
     # Compute exact phase on BOTH M0 (const P) and M1 (P-dot)
     ph_xp_m0 = 2.0 * np.pi * m0["f0"] * (xp["mjd"].values - tref) - m0["mu_rad"]
     xp["abs_phase_M0"] = np.abs(((ph_xp_m0 / (2 * np.pi) + 0.5) % 1.0) - 0.5)
@@ -759,6 +760,7 @@ def main():
         print(f"    {z:18s} (N={v['n_nights']:3d}): >=0.30m: {100*v['p_dip_ge_0p30']:4.1f}% | >=0.50m: {100*v['p_dip_ge_0p50']:4.1f}% | >=1.00m: {100*v['p_dip_ge_1p00']:4.1f}%")
 
     out["ephemeris_2027"] = eph_2027
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "drift_shear_ephemeris_results.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("\nSaved full results to drift_shear_ephemeris_results.json")
 

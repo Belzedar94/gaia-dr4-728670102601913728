@@ -57,7 +57,7 @@ def main():
     dw1_max = float(in16["w1"].max() - w1_base)
     dw2_max = float(in16["w2"].max() - w2_base)
     print(f"[3] NEOWISE-R: N_exp={len(nw)}, N_visits={len(vis)} | Baseline W1={w1_base:.3f}, W2={w2_base:.3f} (W1-W2={w1_base-w2_base:+.3f})")
-    print(f"    2016 ~200-day IR dip: dW1=+{dw1_max:.3f} mag ({100*(1-10**(-0.4*dw1_max)):.1f}% blocked), dW2=+{dw2_max:.3f} mag ({100*(1-10**(-0.4*dw2_max)):.1f}% blocked)")
+    print(f"    2016 IR dips sampled 200 days apart, maximum depths: dW1=+{dw1_max:.3f} mag ({100*(1-10**(-0.4*dw1_max)):.1f}% blocked), dW2=+{dw2_max:.3f} mag ({100*(1-10**(-0.4*dw2_max)):.1f}% blocked)")
 
     # 4. NASA SPHEREx DR1 Live April 25, 2025 Occultation
     sraw = pd.read_csv(DATA / "spherex_dr1_raw.csv")
@@ -126,7 +126,7 @@ def main():
     print(f"[5] Profile-Likelihood 2-BB Fit (with W4<3.5 mJy UL): T_dust = {t_best:.0f} K (90% CL: {t_lo:.0f}-{t_hi:.0f} K)")
     print(f"    L_IR/L_* = {fir_best*100:.2f}% (90% CL: {f_lo*100:.2f}-{f_hi*100:.2f}%) | Pred W4 = {w4_best:.2f} mJy | r_eq ~ {r_eq_au:.2f} AU")
 
-    # 6. Pan-STARRS1 DR2 single-epoch detections (2009-2015, pre-Gaia) + same-field controls
+    # 6. Pan-STARRS1 DR2 single-epoch detections (2009-2015) + same-field controls
     ps = pd.read_csv(DATA / "panstarrs_dr2_detections.csv")
     pc = pd.read_csv(DATA / "panstarrs_dr2_controls.csv")
     ps, pc = ps[ps["psfQfPerfect"] > 0.95].copy(), pc[pc["psfQfPerfect"] > 0.95].copy()
@@ -136,7 +136,7 @@ def main():
           f"dips (dmag>=0.30): target {int((ps['dmag'] >= 0.30).sum())}/{len(ps)} vs {pc['objID'].nunique()} controls {int((pc['dmag'] >= 0.30).sum())}/{len(pc)}")
     for (night, band), g in ps[ps["dmag"] >= 0.30].groupby([np.floor(ps["mjd"]).astype(int), "band"]):
         dm = float(g["dmag"].mean())
-        print(f"    PRE-GAIA DIP MJD={g['mjd'].mean():.3f} ({band}): d{band}=+{dm:.3f} mag ({100*(1-10**(-0.4*dm)):.1f}% blocked, {len(g)} exposures)")
+        print(f"    PS1 DIP MJD={g['mjd'].mean():.3f} ({band}): d{band}=+{dm:.3f} mag ({100*(1-10**(-0.4*dm)):.1f}% blocked, {len(g)} exposures)")
 
     # 7. ASAS-SN Sky Patrol V3 (2012-2026) nightly light curve + pre-specified 109.94 d Rayleigh statistic
     #    (ATLAS, controls, nulls and the full cycle analysis: scripts/adversarial_a9_atlas_asassn_109d_cycle.py)

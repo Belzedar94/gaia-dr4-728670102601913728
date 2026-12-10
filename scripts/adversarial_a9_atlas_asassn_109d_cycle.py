@@ -343,8 +343,8 @@ def main():
         f"1-yr observing-season peak (gap-permutation p = {fmt_p(pg)}). The signal appears "
         "in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 "
         "transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 "
-        "episodes fall outside the window, and the window drifts (early in 2020-2022, late since 2025), consistent with a period lengthening by ~{pdot_yr:.1f} d/yr but also with a wandering clump. Controls: 0 dip nights in 4 ASAS-SN control stars; "
-        "ATLAS control dips are confined to shared bad-frame nights."
+        f"episodes fall outside the window, and the window drifts (early in 2020-2022, late since 2025), consistent with a period lengthening by ~{pdot_yr:.1f} d/yr or phase wander. "
+        f"The four ASAS-SN controls have no dip nights. The ATLAS controls retain {sum(r['n_dip_nights'] for r in a_rows)} star-nights below threshold after the bad-frame cut."
     )
     print(f"  Verdict: {verdict}")
     print("=" * 88)

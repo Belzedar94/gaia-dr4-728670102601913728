@@ -19,7 +19,7 @@ import sys
 WORK = Path(__file__).resolve().parent
 sys.path.insert(0, str(WORK))
 import importlib.util
-spec = importlib.util.spec_from_file_location("s2", WORK / "02_april2025_breakout_and_resonances.py")
+spec = importlib.util.spec_from_file_location("s2", WORK / "09_april2025_breakout_and_mmr_nbody.py")
 s2 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(s2)
 

@@ -1,10 +1,10 @@
 # Gaia DR4 728670102601913728 (`AllWISE J102546.80+270316.3`)
 
-**An Uncataloged, Mature High-Latitude Solar-Type Star Exhibiting 15 Years of Deep Gray Occultations (up to 95%), a 200-Day Mid-IR Blackout, a Live 2025 NASA SPHEREx Eclipse, and a Co-Spatial 12 μm Thermal Excess**
+**An Uncataloged, Mature High-Latitude Solar-Type Star with Deep Optical Occultations Recorded Since 2005 (up to 95%), Two Mid-IR Dips Sampled 200 Days Apart, a Live 2025 NASA SPHEREx Eclipse, and a Co-Spatial 12 μm Thermal Excess**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25015554.svg)](https://doi.org/10.5281/zenodo.25015554)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Data: Public Archives](https://img.shields.io/badge/Data-Gaia%20DR4%20%7C%20SPHEREx%20%7C%20TESS%20%7C%20ZTF%20%7C%20WISE-0f766e.svg)](#data-sources)
+[![Data: Public Archives](https://img.shields.io/badge/Data-Gaia%20DR4%20%7C%20SPHEREx%20%7C%20TESS%20%7C%20ZTF%20%7C%20WISE-0f766e.svg)](data/)
 
 ![Overview Card](media/card1_discovery_overview.png)
 
@@ -28,8 +28,8 @@ It has **zero prior entries** in SIMBAD, AAVSO VSX, Gaia DR3 variability catalog
 | **Astrometric Quality** | `RUWE = 0.9996`, `AEN_sig = 0.0`, **`0` Gaia neighbors within `63"`** | Gaia DR3 + TESS pixel check |
 | **Optical Occultations** | `38%` duty cycle in Gaia DR4 (`ΔG` to `+2.44 mag`); **ZTF to `+3.18 mag` (94.6% blocked)** | Gaia DR4 EP + ZTF DR22 (`5` controls `<0.01m`) |
 | **Continuous Space Dip** | **18 flat days → abrupt asymmetric `15.2%` drop** + 8 days clumpy wake | NASA TESS Sector 48 (`0.54 pix` diff shift) |
-| **Mid-IR Blackout** | **`~200-day` dip in 2016: `ΔW1 = +0.72 mag` (49%), `ΔW2 = +0.53 mag` (39%)** | NEOWISE-R (`3` controls `<=0.016m`) |
-| **Pre-Gaia Optical Dips** | **3 dip nights in 2012–2015: `Δg = +0.43` / `Δr = +0.46 mag` (2012 Jan 19), `Δz = +2.21 mag` (87%, 2013 Nov 22), `Δy = +1.66 mag` (78%, 2015 Jan 20)** | Pan-STARRS1 DR2 detections (`12` controls: `0/513` dets `>=0.30m`) |
+| **2016 Mid-IR Dips** | Two NEOWISE visits 200 days apart, with seven intervening optically normal nights (A12). Maximum observed depths were `ΔW1 = +0.72 mag` (49%), `ΔW2 = +0.53 mag` (39%) | NEOWISE-R (`3` controls `<=0.016m`) |
+| **Pan-STARRS1 Optical Dips** | **3 dip nights in 2012–2015: `Δg = +0.43` / `Δr = +0.46 mag` (2012 Jan 19), `Δz = +2.21 mag` (87%, 2013 Nov 22), `Δy = +1.66 mag` (78%, 2015 Jan 20)** | Pan-STARRS1 DR2 detections (`12` controls: `0/513` dets `>=0.30m`) |
 | **Live SPHEREx Dip** | **2025 Apr 25: `17–20%` at `0.75–0.81 μm` & `53%` at `2.45–2.65 μm` (`A_2.65/A_0.81 = 0.39`)** | NASA SPHEREx DR1 (same-frame ctrls `97–109%`) |
 | **Gaia Extinction Law** | `d(BP - RP)/dG = +0.144` (**`3.5×` grayer than `R_V=3.1` ISM dust**, non-opaque) | 61 simultaneous Gaia DR4 epochs |
 | **Spectral Extinction Curve** | **`A ∝ λ^-0.40 ± 0.02` over `410–900 nm`** (interstellar: `λ^-1.36`; equivalent `R_V ≈ 11`); blue dimmed more than red in `27/27` clean dip transits, same colour from `0.3` to `2.4 mag` depth → semi-transparent large-grain dust, not an opaque screen | Gaia DR4 epoch BP/RP spectra, 80 transits (Test A11: `24` control stars; `2` transits affected by Gaia mirror ice in spring 2015 excluded; matches epoch photometry `A_BP/A_RP = 1.16`) |
@@ -48,16 +48,19 @@ Before sharing this object publicly, I ran a **7-test Independent Adversarial Re
 - Full written report & honest list of open caveats: **[`ADVERSARIAL_REFEREE_REPORT.md`](ADVERSARIAL_REFEREE_REPORT.md)**
 - Machine-readable JSON results: **[`referee_bundle/adversarial_referee_results.json`](referee_bundle/adversarial_referee_results.json)**
 - 6-panel visual verification figure: **[`referee_bundle/ADVERSARIAL_REFEREE_TESTS.png`](referee_bundle/ADVERSARIAL_REFEREE_TESTS.png)**
-- Community add-on **Test A8** (Pan-STARRS1 DR2 single-epoch dips in 2012–2015 + 12 same-exposure control stars): `python scripts/adversarial_a8_panstarrs_dr2_epochs.py` (offline; add `--refetch` to re-download from MAST)
-- Community add-on **Test A9** (ATLAS + ASAS-SN nightly monitoring 2012–2026, 4 control stars per survey, and a re-test of the `~110 d` period that **overturns Test A6's "aperiodic" verdict**): `python scripts/adversarial_a9_atlas_asassn_109d_cycle.py` (offline, ~30 s)
-- Community add-on **Test A11** (Gaia DR4 epoch BP/RP spectra of 27 clean dip transits: the dimming is nearly but not perfectly grey, `A ∝ λ^-0.40`): `python scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py` (offline; `pip install miepython` for the optional grain-size models)
-- Community add-on **Test A12** (infrared dimming paired with same-time optical, Mie grain models, and a check showing the 2016 "200-day blackout" is two separate dips): `python scripts/adversarial_a12_dust_infrared_and_grain_model.py` (offline, run after A11; `pip install miepython` for the grain models)
+- Community add-on **[Test A8](scripts/adversarial_a8_panstarrs_dr2_epochs.py)** (Pan-STARRS1 DR2 single-epoch dips in 2012–2015 + 12 same-exposure control stars): `python scripts/adversarial_a8_panstarrs_dr2_epochs.py` (offline; add `--refetch` to re-download from MAST)
+- Community add-on **[Test A9](scripts/adversarial_a9_atlas_asassn_109d_cycle.py)** (ATLAS + ASAS-SN nightly monitoring 2012–2026, 4 control stars per survey, and a re-test of the `~110 d` period that **overturns Test A6's "aperiodic" verdict**): `python scripts/adversarial_a9_atlas_asassn_109d_cycle.py` (offline, ~30 s)
+- **[Test A10](scripts/adversarial_a10_catalina_2005_2016.py)** applies the fixed A9 ephemeris to Catalina observations from 2005 onward. Run `python scripts/adversarial_a10_catalina_2005_2016.py`.
+- Community add-on **[Test A11](scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py)** (Gaia DR4 epoch BP/RP spectra of 27 clean dip transits: the dimming is nearly but not perfectly grey, `A ∝ λ^-0.40`): `python scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py` (offline; `pip install miepython` for the optional grain-size models)
+- Community add-on **[Test A12](scripts/adversarial_a12_dust_infrared_and_grain_model.py)** (infrared dimming paired with same-time optical, Mie grain models, and a check showing the 2016 "200-day blackout" is two separate dips): `python scripts/adversarial_a12_dust_infrared_and_grain_model.py` (offline, run after A11; `pip install miepython` for the grain models)
 
 ---
 
+Dan Manastireanu contributed tests A8 through A12. The archival analysis by astronomy-AI extends the comparison to Harvard plates and GALEX. Its pre-2025 deep episodes give 108.64 d. After April 2025 the original core had deep minima in 0/4 well-covered cycles, and the opposite half-cycle had them in 4/5. The original paper and discovery graphics record the earlier interpretation. [Archival analysis and reproducibility notes](analysis/deep_forensics_2026/README.md)
+
 ## Quick Offline Reproduction (Zero Network Needed)
 
-All raw archival light curves and spectra are bundled in [`data/`](data/). You can reproduce every core measurement in ~1 second offline:
+The core verification script reads the bundled survey tables and runs offline after installation. [Survey data](data/)
 
 ```bash
 pip install numpy pandas scipy astropy matplotlib pillow requests
@@ -77,7 +80,7 @@ python scripts/build_social_visuals_and_animation.py
 ```text
 .
 ├── README.md                                     # This overview
-├── ADVERSARIAL_REFEREE_REPORT.md                 # Full 7-test adversarial falsification report & caveats
+├── ADVERSARIAL_REFEREE_REPORT.md                 # Original tests A1–A7 and community tests A8–A12
 ├── CITATION.cff                                  # Standard software/dataset citation metadata
 ├── .zenodo.json                                  # Zenodo archival metadata
 ├── LICENSE                                       # MIT License
@@ -110,7 +113,7 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── Figure1_GaiaDR4_728670102601913728.png    # Publication multi-panel Figure 1
 │   └── Figure1_GaiaDR4_728670102601913728.pdf    # Vector PDF Figure 1
 ├── referee_bundle/
-│   ├── adversarial_referee_results.json          # Full structured output of Tests A1-A7
+│   ├── adversarial_referee_results.json          # Structured output of tests A1–A12
 │   └── ADVERSARIAL_REFEREE_TESTS.png             # 6-panel adversarial diagnostic plot
 ├── media/
 │   ├── card1_discovery_overview.png              # 1920x1080 overview visual card
@@ -134,7 +137,7 @@ python scripts/build_social_visuals_and_animation.py
 
 ## Physical Interpretation & Call for Follow-Up
 
-The combination of (1) a mature, isolated thick-disk solar-type host far outside star-forming clouds (`z = +657 pc`), (2) 15 years of chaotic, ultra-gray (`~1–4 μm` grain) occultations up to 95% depth including a 200-day mid-IR blackout, and (3) a warm `~385 K` (`1.4%` fractional luminosity) mid-IR excess points toward:
+The combination of (1) a mature, isolated thick-disk solar-type host far outside star-forming clouds (`z = +657 pc`), (2) recurrent, nearly gray occultations up to 95% depth including separate infrared dips in May and November 2016, and (3) a warm `~385 K` (`1.4%` fractional luminosity) mid-IR excess points toward:
 1. **A catastrophic late-stage terrestrial planetary collision cloud** (an older, deeper thick-disk analog of `ASASSN-21qj`),
 2. **A tidally disintegrating planetary or sub-stellar body**, or
 3. **An unseen dusty circumsecondary disk** around a tight or wide companion.

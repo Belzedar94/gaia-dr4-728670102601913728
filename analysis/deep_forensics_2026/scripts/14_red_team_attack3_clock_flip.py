@@ -7,13 +7,15 @@ Attack #3B: Fast completion of:
 4. Exact verification of sigma_v < 13.7 m/s Keplerian-shear calculation from drift_shear_ephemeris_results.json
 """
 import json
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import stats
 
-BASE = "analysis/deep_forensics_2026/data"
-PR2 = f"{BASE}/periodicity/pr_audit/pr2/files/data"
-OUT_DIR = f"{BASE}/round3_red_team"
+BASE = Path(__file__).resolve().parents[1] / "data"
+PR2 = Path(__file__).resolve().parents[3] / "data"
+OUT_DIR = BASE / "round3_red_team"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 P1, T0, T_SPLIT = 108.6435, 57708.82, 60767.21
 
@@ -47,8 +49,7 @@ for cid, g in at_c.groupby('gaia_dr3_source_id'):
     print(f"  ATLAS-o ctrl {cid} (G={gmag:.2f}, F_exp~{f_exp:.0f} uJy): N_pre={len(g_pre)}, N_pos={len(g_pos)} | Δmed={med1-med0:+.1f} uJy ({(med1-med0)/f_exp*100:+.2f}%) | MAD_pre={mad0:.1f}, MAD_pos={mad1:.1f} uJy ({mad1/f_exp*100:.2f}%) | post dips>1m: {n_dip1}")
 
 # 2. Check Cycle 27 antipodal dip (MJD ~ 60670-60725)
-cl = pd.read_csv(f"{BASE}/periodicity/unified_optical_nightly_clean.csv")
-ps = pd.read_csv(f"{BASE}/periodicity/unified_optical_per_survey_nightly.csv")
+cl = pd.read_csv(f"{BASE}/unified_optical_nightly_clean.csv")
 ncyc = (cl['mjd'] - T0) / P1
 cl['cycle_idx'] = np.round(ncyc).astype(int)
 cl['phi'] = ((ncyc + 0.5) % 1.0) - 0.5
@@ -169,15 +170,15 @@ for lbl, df_in, min_n in [("2016-2026 (min_n=5)", cl[cl['mjd'] >= 57400], 5),
 
 # 4. Exact Verification of sigma_v < 13.7 m/s Keplerian-Shear Limit!
 print("\n=== 4. Exact Verification of sigma_v < 13.7 m/s Keplerian-Shear Limit ===")
-with open(f"{BASE}/periodicity/drift_shear_ephemeris_results.json") as f:
+with open(f"{BASE}/drift_shear_ephemeris_results.json") as f:
     ds = json.load(f)
 print(json.dumps(ds['era_evolution_and_shear'], indent=2))
 G_SI = 6.67430e-11; M_SUN = 1.98847e30; AU_M = 1.495978707e11; P_sec = P1 * 86400.0
-slope_ul = ds['era_evolution_and_shear'].get('shear_slope_ul95_d_per_yr', 0.353)
+slope_ul = ds['era_evolution_and_shear']['width_slope_95ul_d_per_yr']
 for m_s in [0.860, 0.876, 0.900]:
     a_m = (G_SI * m_s * M_SUN * (P_sec / (2*np.pi))**2)**(1/3)
     v_k = 2 * np.pi * a_m / P_sec
-    slope_dimless = 0.353 / 365.25
+    slope_dimless = slope_ul / 365.25
     sig_vt = (slope_dimless / 3.0) * v_k
     sig_da_over_a = (2.0 / 3.0) * slope_dimless
     sig_vperp = v_k * np.sqrt(sig_da_over_a)

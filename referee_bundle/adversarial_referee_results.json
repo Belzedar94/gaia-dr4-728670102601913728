@@ -407,7 +407,7 @@
         "days_to_next_normal": null
       }
     ],
-    "verdict": "PASS \u2014 3 pre-Gaia dip nights (MJD 55945, 56618, 57042) are confined to the target: 0/513 clean control detections reach dmag >= +0.30 (max +0.25, robust sigma 0.018 mag) and PSF and aperture photometry agree at every dip. Caveat: each dip is one night in one band (two bands on MJD 55945), so durations and in-dip colours are unconstrained."
+    "verdict": "PASS \u2014 3 PS1 dip nights (MJD 55945, 56618, 57042) are confined to the target: 0/513 clean control detections reach dmag >= +0.30 (max +0.25, robust sigma 0.018 mag) and PSF and aperture photometry agree at every dip. Caveat: each dip is one night in one band (two bands on MJD 55945), so durations and in-dip colours are unconstrained."
   },
   "test_A9_atlas_asassn_controls_and_109d_cycle": {
     "sources": [
@@ -691,7 +691,7 @@
       "2/11"
     ],
     "kepler_semi_major_axis_au": 0.428,
-    "verdict": "QUASI-PERIODIC \u2014 Test A6's 'aperiodic' verdict does not survive denser data. 45 robust ATLAS+ASAS-SN episodes cluster on P = 109.2 d. At the pre-specified 109.94 d the 34 episodes that Test A6 never saw give single-trial p = < 0.0005 (all robust episodes: < 0.0005). A blind scan gives window-null p = 0.0105 over 20-300 d, but only 0.2105 over 20-1500 d, where the null is dominated by the 1-yr observing-season peak (gap-permutation p = 0.0645). The signal appears in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 episodes fall outside the window, and the window drifts (early in 2020-2022, late since 2025), consistent with a period lengthening by ~{pdot_yr:.1f} d/yr but also with a wandering clump. Controls: 0 dip nights in 4 ASAS-SN control stars; ATLAS control dips are confined to shared bad-frame nights."
+    "verdict": "QUASI-PERIODIC \u2014 Test A6's 'aperiodic' verdict does not survive denser data. 45 robust ATLAS+ASAS-SN episodes cluster on P = 109.2 d. At the pre-specified 109.94 d the 34 episodes that Test A6 never saw give single-trial p = < 0.0005 (all robust episodes: < 0.0005). A blind scan gives window-null p = 0.0105 over 20-300 d, but only 0.2105 over 20-1500 d, where the null is dominated by the 1-yr observing-season peak (gap-permutation p = 0.0645). The signal appears in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 episodes fall outside the window, and the window drifts (early in 2020-2022, late since 2025), consistent with a period lengthening by ~0.4 d/yr or phase wander. The four ASAS-SN controls have no dip nights. The ATLAS controls retain 2 star-nights below threshold after the bad-frame cut."
   },
   "test_A10_catalina_2005_2016": {
     "controls": {
@@ -1203,9 +1203,9 @@
     "control_transits_negative_slope_fraction": 0.475,
     "control_transits_slope_below_target_median_fraction": 0.0183,
     "photometry_crosscheck": {
-      "n_transits": 23,
-      "A_BP_over_A_RP_photometry": 1.156,
-      "A_BP_over_A_RP_spectra": 1.168
+      "n_transits": 22,
+      "A_BP_over_A_RP_photometry": 1.162,
+      "A_BP_over_A_RP_spectra": 1.16
     },
     "mie_grain_models": {
       "spherex_ratio_fitted": 0.39,
@@ -1233,7 +1233,7 @@
         }
       }
     },
-    "verdict": "PASS \u2014 the dimming is nearly but not perfectly grey. Over 410-900 nm blue light is dimmed more than red in 27/27 dip transits, with A ~ lambda^-beta, beta = 0.40 +/- 0.02 for the ensemble (interstellar dust: 1.36; equivalent R_V ~ 11). The same colour holds for dips of 0.3 to 2.4 mag, so the occulter is semi-transparent dust, not an opaque screen, and it is dominated by grains much larger than interstellar ones. All 11 clean dip episodes share this colour (per-episode sd 0.10). A_BP/A_RP from the spectra (1.17) matches the bundled photometry (1.16). Instrument note: 2 transits from spring 2015 are excluded because control stars show a false blue loss then (Gaia mirror ice before the 2015-06-03 decontamination; identified by the PR #5 audit). Caveats: control stars show 0.05-0.06 mag of per-transit colour noise, so single shallow dips are not individually significant; the reference is the star's own out-of-dip spectrum, so any permanent circumstellar extinction is not measured; epoch spectra end in early 2020."
+    "verdict": "PASS \u2014 the dimming is nearly but not perfectly grey. Over 410-900 nm blue light is dimmed more than red in 27/27 dip transits, with A ~ lambda^-beta, beta = 0.40 +/- 0.02 for the ensemble (interstellar dust: 1.36; equivalent R_V ~ 11). The same colour holds for dips of 0.3 to 2.4 mag, so the occulter is semi-transparent dust, not an opaque screen, and it is dominated by grains much larger than interstellar ones. All 11 clean dip episodes share this colour (per-episode sd 0.10). A_BP/A_RP from the spectra (1.16) matches the bundled photometry (1.16). Instrument note: 2 transits from spring 2015 are excluded because control stars show a false blue loss then (Gaia mirror ice before the 2015-06-03 decontamination; identified by the PR #5 audit). Caveats: control stars show 0.05-0.06 mag of per-transit colour noise, so single shallow dips are not individually significant; the reference is the star's own out-of-dip spectrum, so any permanent circumstellar extinction is not measured; epoch spectra end in early 2020."
   },
   "test_A12_dust_infrared_and_grain_model": {
     "neowise": {
@@ -1363,30 +1363,30 @@
         },
         {
           "mjd": 60791.656,
-          "lam_um": 3.834,
-          "A": 0.139,
-          "A_err": 0.107,
-          "A_opt": 0.601
-        },
-        {
-          "mjd": 60791.656,
           "lam_um": 1.111,
           "A": 0.534,
           "A_err": 0.036,
           "A_opt": 0.601
         },
         {
-          "mjd": 60791.659,
-          "lam_um": 3.901,
-          "A": 0.164,
-          "A_err": 0.094,
-          "A_opt": 0.6
+          "mjd": 60791.656,
+          "lam_um": 3.834,
+          "A": 0.139,
+          "A_err": 0.107,
+          "A_opt": 0.601
         },
         {
           "mjd": 60791.659,
           "lam_um": 1.165,
           "A": 0.426,
           "A_err": 0.042,
+          "A_opt": 0.6
+        },
+        {
+          "mjd": 60791.659,
+          "lam_um": 3.901,
+          "A": 0.164,
+          "A_err": 0.094,
           "A_opt": 0.6
         }
       ],

@@ -1,5 +1,7 @@
 # Ninety-One Years, a Broken Clock, and Fluffy Dust: A Forensic Investigation of Gaia DR4 728670102601913728
 
+The contributing authors present their models and observing predictions below. The integration review documents the archive checks, calibration assumptions and reproducibility limits. [Review notes](README.md#reproducing-the-analyses)
+
 **Target:** `Gaia DR4 728670102601913728` / `AllWISE J102546.80+270316.3` ($\alpha = 156.44496^\circ$, $\delta = +27.05453^\circ$, Leo)  
 **Investigation Scope:** 9 optical surveys (`1,760` unique nights, `2005–2026`), digitized `1920–1939` Harvard glass plates (DASCH), NASA GALEX visit-level UV photon maps (`2004–2011`), `10/11` brand-new ESA Gaia DR4 CDN77 VOParquet products (`2014–2020`), TESS Sector 48 (`2022`), 10-year NEOWISE/AllWISE (`2010–2024`), 3-epoch NASA SPHEREx (`2025–2026`), VLASS radio, eROSITA X-ray, coupled Mie + Kirchhoff radiative transfer, 3D symplectic N-body simulations, and an independent adversarial Red-Team audit.  
 **Date:** December 10, 2026  

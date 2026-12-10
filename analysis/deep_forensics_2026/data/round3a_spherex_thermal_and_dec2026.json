@@ -2980,7 +2980,7 @@
       "eF_W1_mjy": 0.015650074025757115,
       "F_W2_mjy": 1.3608059844029483,
       "eF_W2_mjy": 0.018692484409072282,
-      "opt_near_dmag": NaN,
+      "opt_near_dmag": null,
       "is_quiescent": true
     },
     {
@@ -3140,7 +3140,7 @@
       "eF_W1_mjy": 0.017549940365772766,
       "F_W2_mjy": 1.255352034638225,
       "eF_W2_mjy": 0.02471802652896874,
-      "opt_near_dmag": NaN,
+      "opt_near_dmag": null,
       "is_quiescent": true
     },
     {

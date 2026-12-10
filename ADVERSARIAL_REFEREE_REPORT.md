@@ -4,9 +4,11 @@
 **Target:** `Gaia DR4 728670102601913728` = `AllWISE J102546.80+270316.3` (`RA = 156.444968 deg`, `Dec = +27.054524 deg`, `l = 204.54 deg`, `b = +57.70 deg`)  
 **Goal:** Aggressively attempt to **falsify** every major claim about this star—age, eclipse reality, TESS blend contamination, SPHEREx live-dip instrumental artifacts, WISE background-galaxy contamination, and hidden binary periodicity—before public release.
 
-![Adversarial Referee Summary](ADVERSARIAL_REFEREE_TESTS.png)
+![Adversarial Referee Summary](referee_bundle/ADVERSARIAL_REFEREE_TESTS.png)
 
 ---
+
+The executive verdict records the original seven tests. A9 and A10 below revisit the recurrence with denser and earlier sampling. A12 resolves the 2016 measurements into two dips separated by optically normal nights.
 
 ## Executive Verdict
 
@@ -138,7 +140,7 @@ Every single instrumental, crowding, zero-point, and sampling-artifact explanati
   - **Stacked curve (`17` transits deeper than `0.6 mag`), `A(λ)/A(650 nm)`:** `1.16` at `410 nm`, `1.09` at `530 nm`, `0.93` at `780 nm`, `0.87` at `900 nm` (interstellar: `1.73`, `1.26`, `0.76`, `0.58`).
   - **Same colour at every depth and in every episode:** the `11` clean dip episodes have per-episode `β` between `0.15` and `0.48` (mean `0.34`, sd `0.10`) across depths of `0.3–2.4 mag`; none stands out.
   - **Control stars (clean epochs):** the same procedure on `24` non-variable stars of similar colour from the same bulk file (`12` as bright, `12` about `1 mag` fainter; `1,696` clean transits) gives a per-transit colour-slope noise of `0.05–0.06 mag`, with `47%` of transits negative and `1.8%` as negative as the target's median dip. Outside the contaminated window the slope no longer correlates with flux loss.
-  - **Cross-check with the bundled photometry:** on `23` dip transits, `A_BP/A_RP = 1.168` from the spectra and `1.156` from `gaia_dr4_epoch_phot.csv` (interstellar: `~1.6–1.7`).
+  - **Cross-check with the bundled photometry:** on `22` clean dip transits, `A_BP/A_RP = 1.160` from the spectra and `1.162` from `gaia_dr4_epoch_phot.csv` (interstellar: `~1.6–1.7`).
   - **Grain-size models:** see Test A12, which fits the optical curve together with the infrared ratios.
 - **Verdict:** **PASS, with a refinement.** The dimming is nearly but not perfectly grey: it has a small, consistent colour that an opaque screen cannot produce, even in a dip that removes `89%` of the light. The occulter is semi-transparent dust dominated by grains much larger than interstellar ones. *Open caveats:* (1) single shallow dips are not individually significant against the `0.05–0.06 mag` control noise — the claim is the ensemble and its scaling with depth; (2) the reference is the star's own out-of-dip spectrum, so any permanent circumstellar extinction is not measured; (3) the epoch spectra end in early 2020; (4) other instrument states could matter — only the spring-2015 contamination shows up in the controls.
 

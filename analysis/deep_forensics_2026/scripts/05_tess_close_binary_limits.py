@@ -13,10 +13,11 @@ import pandas as pd
 from scipy import stats, optimize
 from astropy.timeseries import LombScargle, BoxLeastSquares
 
-BASE = Path("analysis/deep_forensics_2026/scratch")
-TESS_CSV = BASE / "repo/data/tess_s48_clean_lc.csv"
-OPT_CSV = BASE / "breakthrough/periodicity/unified_optical_nightly_clean.csv"
-OUT = BASE / "breakthrough/round2_binary_rvs"
+BASE = Path(__file__).resolve().parents[1]
+REPO_DATA = BASE.parents[1] / "data"
+TESS_CSV = REPO_DATA / "tess_s48_clean_lc.csv"
+OPT_CSV = BASE / "data/unified_optical_nightly_clean.csv"
+OUT = BASE / "scratch/breakthrough/round2_binary_rvs"
 OUT.mkdir(parents=True, exist_ok=True)
 
 G_SI = 6.67430e-11
@@ -345,8 +346,8 @@ opt_mod = opt[(opt["flux_wmean"] > 0.70) & (opt["flux_wmean"] < 1.15) & (opt["fl
 print(f"\n  Running 21-yr quiescent BLS check (P = 0.5 - 15 d, N={len(opt_q)} quiescent nights)...")
 # For 21-yr baseline, exact BLS needs df ~ 0.03 / T_opt ~ 4e-6 d^-1 -> focus on P = 0.5..15 d with 100k grid around TESS-unprobed/all periods or check using ZTF+Gaia+ATLAS high-cadence 2018-2026 subset (T~2900 d, exact per-visit timestamps in ztf_lightcurve.csv + gaia_dr4_epoch_phot.csv!)
 # WAIT! We have ztf_lightcurve.csv and gaia_dr4_epoch_phot.csv with EXACT sub-day timestamps!! Let's check them!
-ztf = pd.read_csv(BASE / "repo/data/ztf_lightcurve.csv")
-g4ep = pd.read_csv(BASE / "repo/data/gaia_dr4_epoch_phot.csv")
+ztf = pd.read_csv(REPO_DATA / "ztf_lightcurve.csv")
+g4ep = pd.read_csv(REPO_DATA / "gaia_dr4_epoch_phot.csv")
 print(f"  Raw ZTF epochs: {len(ztf)} (cols={list(ztf.columns)})")
 print(f"  Raw Gaia DR4 epochs: {len(g4ep)} (cols={list(g4ep.columns)})")
 

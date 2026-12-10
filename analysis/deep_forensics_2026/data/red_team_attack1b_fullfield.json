@@ -19,7 +19,7 @@
     "n17_det": "0/0"
   },
   "dasch_1935-01-05_mc27590.fits": {
-    "plate_center_dist_deg": NaN,
+    "plate_center_dist_deg": null,
     "lim_dasch_apass": 16.428322,
     "wcs_n": 0,
     "wcs_rms_arcsec": null,
@@ -38,7 +38,7 @@
     "n17_det": "0/0"
   },
   "dasch_1935-01-12_mc27606.fits": {
-    "plate_center_dist_deg": NaN,
+    "plate_center_dist_deg": null,
     "lim_dasch_apass": 16.468542,
     "wcs_n": 0,
     "wcs_rms_arcsec": null,
@@ -57,7 +57,7 @@
     "n17_det": "0/0"
   },
   "dasch_1935-01-13_rh06410.fits": {
-    "plate_center_dist_deg": NaN,
+    "plate_center_dist_deg": null,
     "lim_dasch_apass": 15.888254,
     "wcs_n": 0,
     "wcs_rms_arcsec": null,
@@ -95,7 +95,7 @@
     "n17_det": "0/0"
   },
   "dasch_1938-03-08_mc29434.fits": {
-    "plate_center_dist_deg": NaN,
+    "plate_center_dist_deg": null,
     "lim_dasch_apass": 16.502281,
     "wcs_n": 0,
     "wcs_rms_arcsec": null,
@@ -114,7 +114,7 @@
     "n17_det": "0/0"
   },
   "dasch_1938-03-21_a20044.fits": {
-    "plate_center_dist_deg": NaN,
+    "plate_center_dist_deg": null,
     "lim_dasch_apass": 16.229933,
     "wcs_n": 0,
     "wcs_rms_arcsec": null,
@@ -152,7 +152,7 @@
     "n17_det": "0/0"
   },
   "dasch_1939-03-20_mc30045.fits": {
-    "plate_center_dist_deg": NaN,
+    "plate_center_dist_deg": null,
     "lim_dasch_apass": 16.509972,
     "wcs_n": 0,
     "wcs_rms_arcsec": null,

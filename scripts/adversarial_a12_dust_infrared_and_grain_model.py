@@ -135,7 +135,7 @@ def main():
 
     # ---------- 3. SPHEREx, April 2025 visit ----------
     s = pd.read_csv(DATA / "spherex_dr1_raw.csv")
-    base, v0 = s[s["mjd"] > 60900], s[s["mjd"] < 60900].sort_values("mjd")
+    base, v0 = s[s["mjd"] > 60900], s[s["mjd"] < 60900].sort_values(["mjd", "lam_um"])
     sp = []
     for _, x in v0.iterrows():
         nb = base[np.abs(base["lam_um"] - x["lam_um"]) < 0.06]

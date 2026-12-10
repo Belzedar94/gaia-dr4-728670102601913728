@@ -14,37 +14,51 @@ import numpy as np
 from scipy import stats
 from scipy.interpolate import UnivariateSpline
 
-import sys
 WORK = Path(__file__).resolve().parent
-sys.path.insert(0, str(WORK))
-import importlib.util
-spec = importlib.util.spec_from_file_location("rt2c", WORK / "01_grand_unified_rt_fit.py")
-rt2c = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(rt2c)
-
-# Load output of script 01
-with open(WORK / "task1_and_3_spherex_thermal_and_dec2026.json") as f:
+DATA = WORK.parent / "data"
+with (DATA / "round3a_spherex_thermal_and_dec2026.json").open(encoding="utf-8") as f:
     d1 = json.load(f)
-
 sph = d1["spherex_all85_audit"]
 nw_ep = d1["neowise_2014_2024_epochs"]
 
-# Reconstruct champion dust spectrum F_dust0(lam) at r=0.427 AU
-lam_grid = np.unique(np.concatenate([
-    np.geomspace(0.16, 0.34, 24),
-    np.linspace(0.34, 1.05, 48),
-    np.geomspace(1.06, 2.75, 40),
-    np.geomspace(2.76, 7.20, 60),
-    np.linspace(7.25, 26.0, 90),
-    np.geomspace(26.2, 38.0, 15),
-]))
-a_grid = np.geomspace(0.02, 500.0, 74)
-r_grid = np.array([0.30, 0.427, 0.55])
-_, C_inv_fid, _, _, _ = rt2c.build_xp_covariance(rt2c.XP_CLEAN_13, 0.065, 0.085, 0.10)
-engine = rt2c.GrandUnifiedRT(lam_grid, rt2c.OBS_ROUND2, C_inv_fid)
-sc85 = engine.prepare_species("por85_sil_carb20", a_grid, r_grid)
-am_b, q_b, r_b, M_b, det = rt2c.fit_species(engine, sc85, amin_floor=0.03, r_fixed=0.427)
-pop = det["pop"]
+# A copy of the upstream engine alongside this file can regenerate the spectral template.
+model_file = WORK / "01_grand_unified_rt_fit.py"
+if model_file.is_file():
+    import importlib.util
+    import sys
+
+    sys.path.insert(0, str(WORK))
+    spec = importlib.util.spec_from_file_location("rt2c", model_file)
+    rt2c = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rt2c)
+    lam_grid = np.unique(np.concatenate([
+        np.geomspace(0.16, 0.34, 24),
+        np.linspace(0.34, 1.05, 48),
+        np.geomspace(1.06, 2.75, 40),
+        np.geomspace(2.76, 7.20, 60),
+        np.linspace(7.25, 26.0, 90),
+        np.geomspace(26.2, 38.0, 15),
+    ]))
+    a_grid = np.geomspace(0.02, 500.0, 74)
+    r_grid = np.array([0.30, 0.427, 0.55])
+    _, C_inv_fid, _, _, _ = rt2c.build_xp_covariance(rt2c.XP_CLEAN_13, 0.065, 0.085, 0.10)
+    engine = rt2c.GrandUnifiedRT(lam_grid, rt2c.OBS_ROUND2, C_inv_fid)
+    sc85 = engine.prepare_species("por85_sil_carb20", a_grid, r_grid)
+    am_b, q_b, r_b, M_b, det = rt2c.fit_species(engine, sc85, amin_floor=0.03, r_fixed=0.427)
+    pop = det["pop"]
+    star_spectrum = engine.f_star
+    star_w2 = engine.wise_star["W2"]
+    dust_w2 = pop["wise_dust"]["W2"]
+else:
+    # The released first-stage fit stores the photosphere and unit-dust template at each exposure.
+    # Its fixed-star synthetic W2 equals star_w2 + eta * dust_w2, with error eta_err * dust_w2.
+    anchor = d1["eta_dust_3epoch_fits"]["Fixed_Photosphere_AllIR_NoDipOpt"]["S1_May2025"]
+    dust_w2 = anchor["syn_W2_err"] / anchor["eta_err_stat"]
+    star_w2 = anchor["syn_W2_mjy"] - anchor["eta_dust"] * dust_w2
+    M_b = d1["rt_champion_ref"]["M_dust"]
+    samples = sorted((row["lam_um"], row["f_star_mjy"]) for row in sph)
+    lam_grid, star_spectrum = np.array(samples).T
+    print("Using the archived fixed-radius spectral template and W2 response.")
 
 # ==============================================================================
 # 1. EMPIRICAL QUIESCENT PHOTOSPHERE CALIBRATION (0.74 - 2.65 um)
@@ -73,7 +87,7 @@ print("=" * 120)
 # Compare empirical photosphere at 2MASS J, H, Ks and Gaia RP!
 for name, wl, f_cat in [("Gaia_RP", 0.777, 5.45), ("2MASS_J", 1.235, 5.94), ("2MASS_H", 1.662, 5.55), ("2MASS_Ks", 2.159, 3.805)]:
     f_e = float(np.exp(np.polyval(poly_c, math.log(wl))))
-    f_m = float(np.interp(wl, lam_grid, engine.f_star))
+    f_m = float(np.interp(wl, lam_grid, star_spectrum))
     print(f"  {name:<10} ({wl:.3f} um): Empirical SPHEREx = {f_e:.3f} mJy | 5450K model = {f_m:.3f} mJy | Catalog ~ {f_cat:.3f} mJy")
 
 # Check season-to-season stability in the photosphere band (0.74-2.65 um) using empirical photosphere!
@@ -185,8 +199,8 @@ for tag, lam_cut, s_mode, drop_61003 in [
         dof = max(len(sub) - 1, 1)
         mjd_m = float(np.mean([r["mjd"] for r in sub]))
         # Synthetic W2 flux
-        w2_syn = s_use * engine.wise_star["W2"] + eta * pop["wise_dust"]["W2"]
-        w2_err = eta_err * pop["wise_dust"]["W2"]
+        w2_syn = s_use * star_w2 + eta * dust_w2
+        w2_err = eta_err * dust_w2
         print(f"    {s:<14} (N={len(sub):>2}, MJD={mjd_m:.1f}, s={s_use:.4f}): eta_dust = {eta:.3f} +/- {eta_err:.3f} "
               f"(chi2={chi2:.2f}/{dof}, syn W2={w2_syn:.3f}+/-{w2_err:.3f} mJy)")
         ir_surge_summary[tag][s] = {
@@ -266,14 +280,14 @@ w2_nw_all = float(np.mean(f2_nw))
 w2_nw_all_err = float(np.std(f2_nw, ddof=1) / math.sqrt(len(f2_nw)))
 dW2_all = w2_sph_pool - w2_nw_all
 eW2_all_tot = math.sqrt(w2_sph_stat**2 + w2_nw_all_err**2 + w2_cal_sys**2)
-d_eta_all = dW2_all / pop["wise_dust"]["W2"]
-e_eta_all = eW2_all_tot / pop["wise_dust"]["W2"]
+d_eta_all = dW2_all / dust_w2
+e_eta_all = eW2_all_tot / dust_w2
 ul95_deta_all = d_eta_all + 1.64485 * e_eta_all
 
 dW2_rec = w2_sph_pool - f2_rec_mean
 eW2_rec_tot = math.sqrt(w2_sph_stat**2 + f2_rec_sem**2 + w2_cal_sys**2)
-d_eta_rec = dW2_rec / pop["wise_dust"]["W2"]
-e_eta_rec = eW2_rec_tot / pop["wise_dust"]["W2"]
+d_eta_rec = dW2_rec / dust_w2
+e_eta_rec = eW2_rec_tot / dust_w2
 ul95_deta_rec = d_eta_rec + 1.64485 * e_eta_rec
 
 # Contrast with ASASSN-21qj (Kenworthy+ 2023): W2 brightened by ~0.9 mag (+129% total W2 flux, ~+1.7 mJy equiv here!)

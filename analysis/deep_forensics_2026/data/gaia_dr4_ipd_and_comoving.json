@@ -315,7 +315,7 @@
         "phot_g_mean_mag": 18.785189,
         "bp_rp": 2.616333,
         "M_G": 9.117525731166717,
-        "radial_velocity": NaN,
+        "radial_velocity": null,
         "p_chance": 0.007675803505477696
       },
       {
@@ -332,7 +332,7 @@
         "phot_g_mean_mag": 17.797804,
         "bp_rp": 1.8702755,
         "M_G": 8.309959957492964,
-        "radial_velocity": NaN,
+        "radial_velocity": null,
         "p_chance": 0.07950350382838234
       },
       {
@@ -349,7 +349,7 @@
         "phot_g_mean_mag": 20.525436,
         "bp_rp": 2.9005432,
         "M_G": 10.241718359143164,
-        "radial_velocity": NaN,
+        "radial_velocity": null,
         "p_chance": 0.16429264581818515
       },
       {
@@ -366,7 +366,7 @@
         "phot_g_mean_mag": 15.9789915,
         "bp_rp": 1.1444035,
         "M_G": 6.2599612962303635,
-        "radial_velocity": NaN,
+        "radial_velocity": null,
         "p_chance": 0.40964400338048756
       },
       {
@@ -400,7 +400,7 @@
         "phot_g_mean_mag": 17.442846,
         "bp_rp": 1.9573898,
         "M_G": 8.03797400687521,
-        "radial_velocity": NaN,
+        "radial_velocity": null,
         "p_chance": 0.5235834270829514
       },
       {
@@ -417,7 +417,7 @@
         "phot_g_mean_mag": 19.530725,
         "bp_rp": 2.6550655,
         "M_G": 10.361313289345562,
-        "radial_velocity": NaN,
+        "radial_velocity": null,
         "p_chance": 0.6121847581890949
       },
       {
@@ -451,7 +451,7 @@
         "phot_g_mean_mag": 19.009657,
         "bp_rp": 2.232174,
         "M_G": 9.666205325620435,
-        "radial_velocity": NaN,
+        "radial_velocity": null,
         "p_chance": 0.7751227657378186
       },
       {
@@ -468,7 +468,7 @@
         "phot_g_mean_mag": 19.572983,
         "bp_rp": 2.7873974,
         "M_G": 10.4062183653633,
-        "radial_velocity": NaN,
+        "radial_velocity": null,
         "p_chance": 0.8227508753758854
       }
     ],

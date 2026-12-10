@@ -4,8 +4,7 @@ Test A8 (community add-on): Pan-STARRS1 DR2 single-epoch detections + same-expos
   Gaia DR4 728670102601913728 (AllWISE J102546.80+270316.3)
 
 The original bundle used Pan-STARRS1 only through its catalog MEAN magnitudes (VizieR II/349/ps1).
-The PS1 DR2 `Detection` table holds the individual 2009-2015 exposures, which pre-date the Gaia DR4
-and ZTF light curves. This script:
+The PS1 DR2 `Detection` table holds the individual 2009-2015 exposures, which extend the optical record before Gaia and overlap its early observations. This script:
   1. reads the bundled detections of the target and of 12 same-field control stars (offline), or
      re-downloads them from the MAST PS1 DR2 catalog API with --refetch,
   2. measures per-band dimming relative to the out-of-eclipse baseline (20th-percentile magnitude,
@@ -155,7 +154,7 @@ def main():
 
     nights = sorted({int(np.floor(r["mjd"])) for r in episodes})
     verdict = (
-        f"PASS — {len(nights)} pre-Gaia dip nights (MJD {', '.join(str(n) for n in nights)}) are confined to the target: "
+        f"PASS — {len(nights)} PS1 dip nights (MJD {', '.join(str(n) for n in nights)}) are confined to the target: "
         f"0/{len(ctl_clean)} clean control detections reach dmag >= +{DIP_MAG:.2f} (max +{ctl_clean['dmag'].max():.2f}, "
         f"robust sigma {ctl_sigma:.3f} mag) and PSF and aperture photometry agree at every dip. "
         "Caveat: each dip is one night in one band (two bands on MJD 55945), so durations and in-dip colours are unconstrained."

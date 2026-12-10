@@ -263,16 +263,16 @@
   },
   "raw_psf_audit": {
     "n_transits": 80,
-    "mean_sigma_al_mas": NaN,
-    "fwhm_al_mas": NaN,
-    "harmonic2_amp_mas": NaN,
-    "harmonic2_amp_err": NaN,
-    "harmonic2_pa_deg": NaN,
+    "mean_sigma_al_mas": null,
+    "fwhm_al_mas": null,
+    "harmonic2_amp_mas": null,
+    "harmonic2_amp_err": null,
+    "harmonic2_pa_deg": null,
     "psf_in_ecl_mean": 60.786630158270185,
     "psf_out_ecl_mean": 64.55692268209602,
-    "p_in_vs_out": NaN,
-    "r_dg_psf": NaN,
-    "p_dg_psf": NaN
+    "p_in_vs_out": null,
+    "r_dg_psf": null,
+    "p_dg_psf": null
   },
   "ccd_4s_photometry": {
     "n_transits": 80,

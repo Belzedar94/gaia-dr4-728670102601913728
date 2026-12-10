@@ -75,7 +75,7 @@ def analyze_2021_2026_trajectory():
     print("=" * 120)
     print("PART 1: CYCLE-BY-CYCLE DEEP-DIP PHASE TRAJECTORY (2021-2026, MJD 59200-61383)")
     print("=" * 120)
-    with open(WORK / "unified_optical_nightly_clean.csv") as f:
+    with open(WORK.parent / "data/unified_optical_nightly_clean.csv") as f:
         rows = list(csv.DictReader(f))
     mjds = np.array([float(r["mjd"]) for r in rows])
     dmags = np.array([float(r["dmag_max"]) for r in rows])
@@ -636,7 +636,7 @@ def analyze_tess_s48_antipodal():
     print("\n" + "=" * 120)
     print("PART 5: TESS SECTOR 48 (MJD 59627.8, ANTIPODAL ZONE phi = -0.38) CO-ORBITAL VELOCITY CONSTRAINT")
     print("=" * 120)
-    with open(WORK / "tess_s48_clean_lc.csv") as f:
+    with open(WORK.parents[2] / "data/tess_s48_clean_lc.csv") as f:
         rows = list(csv.DictReader(f))
     t = np.array([float(r["mjd"]) for r in rows])
     fl = np.array([float(r["norm_flux"]) for r in rows])

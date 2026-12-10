@@ -190,7 +190,7 @@ def main():
     pairs = []
     for _, x in ep_ph[(ep_ph["g_mag"] - gb) >= DIP_MAG].iterrows():
         j = int(np.abs(t["mjd"].values - x["mjd"]).argmin())
-        if abs(t["mjd"].values[j] - x["mjd"]) < 0.01:
+        if not contaminated[j] and abs(t["mjd"].values[j] - x["mjd"]) < 0.01:
             band_a = lambda v: -2.5 * np.log10(np.mean(10 ** (-0.4 * v)))
             pairs.append((x["bp_mag"] - b0, x["rp_mag"] - r0, band_a(a[j][:nbp]), band_a(a[j][nbp:])))
     pairs = np.array(pairs)
