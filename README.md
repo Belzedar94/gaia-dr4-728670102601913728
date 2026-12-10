@@ -86,7 +86,7 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── gaia_dr4_xp_epoch_resampled.csv           # The same 80 spectra interpolated onto 410-900 nm (20 nm grid)
 │   ├── gaia_dr4_xp_epoch_controls_resampled.csv  # Epoch spectra of 24 non-variable control stars on the same grid
 │   ├── optical_nightly_atlas_asassn.csv          # Nightly normalised ATLAS + ASAS-SN fluxes (2012-2026), for pairing with infrared epochs
-│   ├── neowise_controls.csv                      # NEOWISE single exposures of 3 same-field control stars
+│   ├── neowise_controls.csv                      # NEOWISE single exposures of 4 same-field control stars
 │   ├── spherex_dr1_raw.csv                       # 85 clean NASA SPHEREx DR1 exposures (0.75-5.05 um)
 │   └── spherex_dr1_binned.csv                    # Binned out-of-eclipse SPHEREx DR1 spectrum
 ├── paper/

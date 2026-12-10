@@ -522,11 +522,11 @@
     "neowise": {
       "n_visits": 21,
       "n_visits_with_optical": 15,
-      "baseline_w1": 12.983,
-      "baseline_w2": 12.772,
+      "baseline_w1": 12.984,
+      "baseline_w2": 12.769,
       "quiet_visit_scatter_w1_w2": [
-        0.007,
-        0.07
+        0.009,
+        0.044
       ],
       "paired_dip_visits": [
         {
@@ -537,8 +537,8 @@
             0.46
           ],
           "A_W1": 0.08,
-          "A_W2": 0.05,
-          "A_W1_over_A_opt": 0.18,
+          "A_W2": 0.06,
+          "A_W1_over_A_opt": 0.17,
           "optical_sources": "ASAS-SN"
         },
         {
@@ -548,7 +548,7 @@
             1.67,
             3.41
           ],
-          "A_W1": 0.68,
+          "A_W1": 0.69,
           "A_W2": 0.57,
           "A_W1_over_A_opt": 0.26,
           "optical_sources": "ASAS-SN+ATLAS"
@@ -561,7 +561,7 @@
             0.39
           ],
           "A_W1": 0.05,
-          "A_W2": 0.14,
+          "A_W2": 0.13,
           "A_W1_over_A_opt": 0.12,
           "optical_sources": "ASAS-SN"
         },
@@ -572,9 +572,9 @@
             0.54,
             0.54
           ],
-          "A_W1": 0.17,
-          "A_W2": 0.14,
-          "A_W1_over_A_opt": 0.31,
+          "A_W1": 0.16,
+          "A_W2": 0.16,
+          "A_W1_over_A_opt": 0.3,
           "optical_sources": "ATLAS"
         },
         {
@@ -584,9 +584,9 @@
             -0.03,
             0.67
           ],
-          "A_W1": 0.03,
-          "A_W2": 0.09,
-          "A_W1_over_A_opt": 0.07,
+          "A_W1": 0.02,
+          "A_W2": 0.1,
+          "A_W1_over_A_opt": 0.05,
           "optical_sources": "ASAS-SN+ATLAS+ZTF"
         }
       ],
@@ -595,7 +595,7 @@
         0.07
       ],
       "A4p6_over_A3p4": [
-        0.78,
+        0.82,
         0.1
       ]
     },
@@ -603,11 +603,11 @@
       "neowise_visits": [
         {
           "date": "2016-05-04",
-          "A_W1": 0.68
+          "A_W1": 0.69
         },
         {
           "date": "2016-11-20",
-          "A_W1": 0.73
+          "A_W1": 0.72
         }
       ],
       "optical_nights_between": 11,
@@ -703,7 +703,7 @@
       },
       {
         "label": "NEOWISE 4.6 um / 3.4 um",
-        "ratio": 0.78,
+        "ratio": 0.82,
         "error": 0.1
       }
     ],
@@ -712,9 +712,9 @@
       "optical_error_assumed": 0.02,
       "compositions": {
         "silicate-like (n=1.7, k=0.03)": {
-          "chi2": 20.1,
+          "chi2": 20.3,
           "chi2_optical": 11.9,
-          "chi2_infrared": 8.2,
+          "chi2_infrared": 8.4,
           "q": 3.5,
           "a_min_um": 0.1,
           "a_max_um": 5,
@@ -731,11 +731,11 @@
             10
           ],
           "best_chi2_per_q": {
-            "2.5": 264.7,
-            "3.0": 37.5,
-            "3.5": 20.1,
-            "4.0": 94.4,
-            "4.5": 251.2
+            "2.5": 267.1,
+            "3.0": 40.3,
+            "3.5": 20.3,
+            "4.0": 94.7,
+            "4.5": 252.2
           },
           "model_infrared_ratios": [
             0.72,
@@ -747,9 +747,9 @@
           "predicted_A230nm_over_A550nm": 1.04
         },
         "carbon-like (n=2.0, k=0.7)": {
-          "chi2": 14.6,
+          "chi2": 15.9,
           "chi2_optical": 9.3,
-          "chi2_infrared": 5.3,
+          "chi2_infrared": 6.6,
           "q": 3.0,
           "a_min_um": 0.02,
           "a_max_um": 0.5,
@@ -766,11 +766,11 @@
             2
           ],
           "best_chi2_per_q": {
-            "2.5": 148.4,
-            "3.0": 14.6,
-            "3.5": 15.1,
-            "4.0": 37.5,
-            "4.5": 111.9
+            "2.5": 149.9,
+            "3.0": 15.9,
+            "3.5": 15.9,
+            "4.0": 37.7,
+            "4.5": 112.4
           },
           "model_infrared_ratios": [
             0.71,
@@ -782,9 +782,9 @@
           "predicted_A230nm_over_A550nm": 1.3
         },
         "icy/porous-like (n=1.33, k=0.01)": {
-          "chi2": 16.6,
+          "chi2": 17.2,
           "chi2_optical": 12.7,
-          "chi2_infrared": 3.9,
+          "chi2_infrared": 4.6,
           "q": 3.5,
           "a_min_um": 0.17,
           "a_max_um": 5,
@@ -801,11 +801,11 @@
             10
           ],
           "best_chi2_per_q": {
-            "2.5": 260.4,
-            "3.0": 30.3,
-            "3.5": 16.6,
-            "4.0": 46.1,
-            "4.5": 115.0
+            "2.5": 262.8,
+            "3.0": 32.3,
+            "3.5": 17.2,
+            "4.0": 46.5,
+            "4.5": 116.0
           },
           "model_infrared_ratios": [
             0.7,
@@ -902,6 +902,6 @@
         0.31
       ]
     },
-    "verdict": "PASS, with one correction to the bundle. Infrared dimming is a fraction of the optical: A(1.14 um)/A_opt = 0.74, A(2.45)/A(0.78) = 0.40, A(3.4 um)/A_opt = 0.28 +/- 0.07, A(4.6)/A(3.4) = 0.78, joining smoothly onto the Test A11 optical curve. Grain models: a power-law size distribution with slope 3-3.5 fits for silicate-like, icy and carbon-like grains alike (2.5 and >= 4 rejected); the size range depends on composition (dielectric: ~0.1 to a few um; absorbing: up to ~0.5-1 um), and the data cannot yet tell compositions apart. CORRECTION: the '~200-day mid-IR blackout' of 2016 is two separate dips caught by consecutive NEOWISE visits; the star was back at normal brightness on 7 nights in between. Caveats: infrared ratios come from individual dips and scatter from dip to dip (optical changes within a NEOWISE visit); their errors are estimates; no forward-scattering brightening is seen, but shallow dimming wings would hide a signal below a few percent."
+    "verdict": "PASS, with one correction to the bundle. Infrared dimming is a fraction of the optical: A(1.14 um)/A_opt = 0.74, A(2.45)/A(0.78) = 0.40, A(3.4 um)/A_opt = 0.28 +/- 0.07, A(4.6)/A(3.4) = 0.82, joining smoothly onto the Test A11 optical curve. Grain models: a power-law size distribution with slope 3-3.5 fits for silicate-like, icy and carbon-like grains alike (2.5 and >= 4 rejected); the size range depends on composition (dielectric: ~0.1 to a few um; absorbing: up to ~0.5-1 um), and the data cannot yet tell compositions apart. CORRECTION: the '~200-day mid-IR blackout' of 2016 is two separate dips caught by consecutive NEOWISE visits; the star was back at normal brightness on 7 nights in between. Caveats: infrared ratios come from individual dips and scatter from dip to dip (optical changes within a NEOWISE visit); their errors are estimates; no forward-scattering brightening is seen, but shallow dimming wings would hide a signal below a few percent."
   }
 }
