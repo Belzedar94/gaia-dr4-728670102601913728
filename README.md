@@ -47,6 +47,7 @@ Before sharing this object publicly, I ran a **7-test Independent Adversarial Re
 - Machine-readable JSON results: **[`referee_bundle/adversarial_referee_results.json`](referee_bundle/adversarial_referee_results.json)**
 - 6-panel visual verification figure: **[`referee_bundle/ADVERSARIAL_REFEREE_TESTS.png`](referee_bundle/ADVERSARIAL_REFEREE_TESTS.png)**
 - Community add-on **Test A11** (Gaia DR4 epoch BP/RP spectra of 28 dip transits: the dimming is nearly but not perfectly grey, `A ∝ λ^-0.44`): `python scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py` (offline; `pip install miepython` for the optional grain-size models)
+- Community add-on **Test A12** (infrared dimming paired with same-time optical, Mie grain models, and a check showing the 2016 "200-day blackout" is two separate dips): `python scripts/adversarial_a12_dust_infrared_and_grain_model.py` (offline, run after A11; `pip install miepython` for the grain models)
 
 ---
 
@@ -84,6 +85,8 @@ python scripts/build_social_visuals_and_animation.py
 │   ├── gaia_dr4_xp_epoch_spectra.csv             # 80 Gaia DR4 epoch BP/RP spectra, raw samples (pseudo-wavelength, flux, error)
 │   ├── gaia_dr4_xp_epoch_resampled.csv           # The same 80 spectra interpolated onto 410-900 nm (20 nm grid)
 │   ├── gaia_dr4_xp_epoch_controls_resampled.csv  # Epoch spectra of 24 non-variable control stars on the same grid
+│   ├── optical_nightly_atlas_asassn.csv          # Nightly normalised ATLAS + ASAS-SN fluxes (2012-2026), for pairing with infrared epochs
+│   ├── neowise_controls.csv                      # NEOWISE single exposures of 3 same-field control stars
 │   ├── spherex_dr1_raw.csv                       # 85 clean NASA SPHEREx DR1 exposures (0.75-5.05 um)
 │   └── spherex_dr1_binned.csv                    # Binned out-of-eclipse SPHEREx DR1 spectrum
 ├── paper/
@@ -104,7 +107,8 @@ python scripts/build_social_visuals_and_animation.py
     ├── adversarial_referee_728670102601913728.py # Tests A1-A4 (age bias, ZTF/NEOWISE ctrls, TESS diff image)
     ├── adversarial_spherex_sameframe_addon.py    # SPHEREx live-dip same-frame controls & sequential NEOWISE
     ├── adversarial_part2_a5_a6_a7.py             # Tests A5-A7 (AllWISE W3 chance align, Lomb-Scargle, bounds)
-    └── adversarial_a11_gaia_xp_epoch_dust_colour.py # Test A11 add-on (Gaia DR4 epoch BP/RP spectra: dimming vs wavelength)
+    ├── adversarial_a11_gaia_xp_epoch_dust_colour.py # Test A11 add-on (Gaia DR4 epoch BP/RP spectra: dimming vs wavelength)
+    └── adversarial_a12_dust_infrared_and_grain_model.py # Test A12 add-on (NEOWISE + SPHEREx vs same-time optical, grain models, 2016 check)
 ```
 
 ---
