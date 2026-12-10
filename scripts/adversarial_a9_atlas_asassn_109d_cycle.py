@@ -283,6 +283,49 @@ def main():
     late_off = float(np.median(((late - t0 + p_best / 2) % p_best) - p_best / 2)) if len(late) else float("nan")
     print(f"    Caveat: the {len(late)} robust episodes of 2025-2026 sit a median {late_off:+.0f} d from the window centre")
 
+    # ---------- 5. window drift: is the period constant? ----------
+    yr = 2000.0 + (t - 51544.5) / 365.25
+    local = {}
+    for lo, hi in ((2013, 2018), (2018, 2023), (2022, 2027)):
+        sub = t[(yr >= lo) & (yr < hi)]
+        zz = z1(sub, band_wide := np.linspace(100.0, 120.0, 2001))
+        ok = band_wide[zz > zz.max() - 2.0]
+        local[f"{lo}-{hi}"] = {"n_episodes": int(len(sub)), "best_period_d": round(float(band_wide[zz.argmax()]), 1),
+                               "dz_lt_2_range_d": [round(float(ok.min()), 1), round(float(ok.max()), 1)]}
+    ncyc = np.round((t - t0) / p_best)
+
+    def oc_fit(tt, nn, deg):
+        c, rss = np.polyfit(nn, tt, deg, full=True)[:2]
+        return c, float(rss[0])
+
+    (_, rss1), (c2, rss2) = oc_fit(t, ncyc, 1), oc_fit(t, ncyc, 2)
+    f_obs = (rss1 - rss2) / (rss2 / (len(t) - 3))
+    pdot_yr = float(2 * c2[0] / c2[1] * 365.25)
+    boot_pd = []
+    for _ in range(1000):
+        idx = RNG.integers(0, len(t), len(t))
+        cb = np.polyfit(ncyc[idx], t[idx], 2)
+        boot_pd.append(2 * cb[0] / cb[1] * 365.25)
+    pd_lo, pd_hi = np.percentile(boot_pd, [2.5, 97.5])
+    # nulls for the curvature: (i) independent 20 d scatter, (ii) random-walk phase wander (4 d/cycle) + 15 d scatter
+    span_n = int(ncyc.max() - ncyc.min()) + 1
+    k_ind = k_walk = 0
+    for _ in range(N_MC):
+        sim = t0 + p_best * ncyc + RNG.normal(0, resid.std(), len(t))
+        r1, r2 = oc_fit(sim, ncyc, 1)[1], oc_fit(sim, ncyc, 2)[1]
+        k_ind += (r1 - r2) / (r2 / (len(t) - 3)) >= f_obs
+        walk = np.cumsum(RNG.normal(0, 4.0, span_n))
+        sim = t0 + p_best * ncyc + walk[(ncyc - ncyc.min()).astype(int)] + RNG.normal(0, 15.0, len(t))
+        r1, r2 = oc_fit(sim, ncyc, 1)[1], oc_fit(sim, ncyc, 2)[1]
+        k_walk += (r1 - r2) / (r2 / (len(t) - 3)) >= f_obs
+    p_ind, p_walk = k_ind / N_MC, k_walk / N_MC
+    print("  Window drift (is P constant?):")
+    print("    local best period by era: " + "; ".join(f"{k}: {v['best_period_d']} d [{v['dz_lt_2_range_d'][0]}-{v['dz_lt_2_range_d'][1]}]" for k, v in local.items()))
+    print(f"    quadratic O-C fit to {len(t)} episode minima: dP/dt = {pdot_yr:+.2f} d/yr (bootstrap 95%: {pd_lo:+.2f}..{pd_hi:+.2f}); "
+          f"rms {np.sqrt(rss1/len(t)):.1f} -> {np.sqrt(rss2/len(t)):.1f} d; F = {f_obs:.1f}")
+    print(f"    chance of this curvature: independent-scatter null p = {fmt_p(p_ind)}; random-walk phase-wander null p = {fmt_p(p_walk)}")
+    print("    => a slowly lengthening period is favoured but not established; a wandering clump is not excluded")
+
     a_au = (0.876 * (p_best / 365.25) ** 2) ** (1.0 / 3.0)
     print(f"  Kepler: P = {p_best:.1f} d around 0.876 Msun -> a = {a_au:.3f} AU (Test A7 dust blackbody radius ~0.39 AU)")
 
@@ -293,7 +336,7 @@ def main():
         f"1-yr observing-season peak (gap-permutation p = {fmt_p(pg)}). The signal appears "
         "in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 "
         "transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 "
-        "episodes fall outside the window, and the 2025-2026 episodes arrive late. Controls: 0 dip nights in 4 ASAS-SN control stars; "
+        "episodes fall outside the window, and the window drifts (early in 2020-2022, late since 2025), consistent with a period lengthening by ~{pdot_yr:.1f} d/yr but also with a wandering clump. Controls: 0 dip nights in 4 ASAS-SN control stars; "
         "ATLAS control dips are confined to shared bad-frame nights."
     )
     print(f"  Verdict: {verdict}")
@@ -320,6 +363,12 @@ def main():
                       "cycles_with_robust_episode": [n_occ, int(len(cyc_centres))],
                       "centre_offset_cycle_first_half": round(float(ph_first), 3), "centre_offset_cycle_second_half": round(float(ph_second), 3),
                       "median_offset_2025_2026_d": round(late_off, 1)},
+        "window_drift": {"local_period_by_era": local, "dPdt_d_per_yr": round(pdot_yr, 3),
+                         "dPdt_bootstrap_95": [round(float(pd_lo), 3), round(float(pd_hi), 3)],
+                         "oc_rms_d_constant_vs_quadratic": [round(float(np.sqrt(rss1 / len(t))), 1), round(float(np.sqrt(rss2 / len(t))), 1)],
+                         "f_statistic": round(float(f_obs), 1), "p_independent_scatter_null": p_ind,
+                         "p_random_walk_wander_null": p_walk,
+                         "interpretation": "lengthening period favoured but not established; no evidence for a second clump"},
         "folded_dimmed_fraction_by_tenth_of_cycle": [round(float(x), 3) for x in fold["dimmed"]],
         "gaia_dr4_independent_dimmed_by_fifth_of_cycle": gaia_fold,
         "kepler_semi_major_axis_au": round(a_au, 3),

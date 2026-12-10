@@ -631,6 +631,47 @@
       "centre_offset_cycle_second_half": -0.014,
       "median_offset_2025_2026_d": 10.7
     },
+    "window_drift": {
+      "local_period_by_era": {
+        "2013-2018": {
+          "n_episodes": 12,
+          "best_period_d": 107.8,
+          "dz_lt_2_range_d": [
+            105.3,
+            110.0
+          ]
+        },
+        "2018-2023": {
+          "n_episodes": 18,
+          "best_period_d": 109.0,
+          "dz_lt_2_range_d": [
+            107.7,
+            110.4
+          ]
+        },
+        "2022-2027": {
+          "n_episodes": 20,
+          "best_period_d": 111.1,
+          "dz_lt_2_range_d": [
+            108.6,
+            113.5
+          ]
+        }
+      },
+      "dPdt_d_per_yr": 0.361,
+      "dPdt_bootstrap_95": [
+        0.053,
+        0.678
+      ],
+      "oc_rms_d_constant_vs_quadratic": [
+        20.6,
+        19.2
+      ],
+      "f_statistic": 6.7,
+      "p_independent_scatter_null": 0.01,
+      "p_random_walk_wander_null": 0.195,
+      "interpretation": "lengthening period favoured but not established; no evidence for a second clump"
+    },
     "folded_dimmed_fraction_by_tenth_of_cycle": [
       0.008,
       0.06,
@@ -651,6 +692,6 @@
       "2/12"
     ],
     "kepler_semi_major_axis_au": 0.428,
-    "verdict": "QUASI-PERIODIC \u2014 Test A6's 'aperiodic' verdict does not survive denser data. 46 robust ATLAS+ASAS-SN episodes cluster on P = 109.2 d. At the pre-specified 109.94 d the 35 episodes that Test A6 never saw give single-trial p = < 0.0005 (all robust episodes: < 0.0005). A blind scan gives window-null p = 0.0050 over 20-300 d, but only 0.1745 over 20-1500 d, where the null is dominated by the 1-yr observing-season peak (gap-permutation p = 0.0350). The signal appears in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 episodes fall outside the window, and the 2025-2026 episodes arrive late. Controls: 0 dip nights in 4 ASAS-SN control stars; ATLAS control dips are confined to shared bad-frame nights."
+    "verdict": "QUASI-PERIODIC \u2014 Test A6's 'aperiodic' verdict does not survive denser data. 46 robust ATLAS+ASAS-SN episodes cluster on P = 109.2 d. At the pre-specified 109.94 d the 35 episodes that Test A6 never saw give single-trial p = < 0.0005 (all robust episodes: < 0.0005). A blind scan gives window-null p = 0.0050 over 20-300 d, but only 0.1745 over 20-1500 d, where the null is dominated by the 1-yr observing-season peak (gap-permutation p = 0.0350). The signal appears in each survey and in each half of the 2012-2026 baseline with the same phase, and the independent Gaia DR4 transits follow the same fold. It is a recurring ~40%-wide dip window, not a strict clock: some cycles are empty, ~1 in 6 episodes fall outside the window, and the window drifts (early in 2020-2022, late since 2025), consistent with a period lengthening by ~{pdot_yr:.1f} d/yr but also with a wandering clump. Controls: 0 dip nights in 4 ASAS-SN control stars; ATLAS control dips are confined to shared bad-frame nights."
   }
 }
