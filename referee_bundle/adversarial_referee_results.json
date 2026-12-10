@@ -1018,5 +1018,607 @@
       }
     },
     "verdict": "PASS \u2014 Catalina shows dips back to MJD 53490 (Apr 2005). The fixed Test A9 ephemeris, extrapolated 15-20 years before the data it was fitted on, still finds the dips: 24/43 nights dimmed inside the window vs 14/50 outside in 2005-2011 (mean offset +9 d, p = < 0.00025). The Test A9 lengthening model (dP/dt = +0.37 d/yr) does not (p = 0.4268), so that rate is too fast. Over the joint 2005-2026 list (73 episodes) one period of 108.79 d fits, with a slower drift of +0.11 d/yr. A second instrument confirms one pre-2012 dip: WISE (4 control stars) shows the star 0.56 mag fainter at 3.4 um on 2010 Nov 19-20, with Catalina +1.1 mag four nights earlier. Four same-field control stars on the same nights show 0 dip nights in 656 control-nights (largest dimming +0.04 mag). Caveats: ~15 nights per year, so many episodes are single nights; depths beyond ~3 mag are near the survey limit; the random-walk alternative to a secular drift is not re-tested here."
+  },
+  "test_A11_gaia_xp_epoch_dust_colour": {
+    "source": "Gaia DR4 XpEpochSpectrum Golden Sample (region 110, file 004), resampled to 410-900 nm with the DR4 tabulated dispersion",
+    "n_transits": 80,
+    "n_out_of_dip_reference": 34,
+    "n_dip_transits": 27,
+    "mirror_contamination": {
+      "window_mjd": [
+        57100.0,
+        57176.0
+      ],
+      "decontamination_mjd": 57176,
+      "n_target_transits_excluded": 2,
+      "excluded_mjd": [
+        57172.3,
+        57172.48
+      ],
+      "control_median_slope_in_window_mag": -0.544,
+      "control_median_slope_clean_mag": 0.003,
+      "credit": "identified by the independent audit in pull request #5"
+    },
+    "dip_depth_range_mag": [
+      0.31,
+      2.38
+    ],
+    "beta_interstellar_ccm89": 1.36,
+    "beta_per_transit_median": 0.37,
+    "beta_per_transit_16_84": [
+      0.28,
+      0.48
+    ],
+    "n_dip_transits_blue_dimmed_more": 27,
+    "equivalent_Rv_median": 10.6,
+    "beta_ensemble": 0.395,
+    "beta_ensemble_err": 0.016,
+    "beta_leave_one_episode_out_range": [
+      0.383,
+      0.405
+    ],
+    "episodes": [
+      {
+        "mjd": 56979.4,
+        "beta": 0.15
+      },
+      {
+        "mjd": 57329.1,
+        "beta": 0.21
+      },
+      {
+        "mjd": 57379.3,
+        "beta": 0.34
+      },
+      {
+        "mjd": 57704.6,
+        "beta": 0.39
+      },
+      {
+        "mjd": 57939.2,
+        "beta": 0.48
+      },
+      {
+        "mjd": 58036.0,
+        "beta": 0.39
+      },
+      {
+        "mjd": 58120.2,
+        "beta": 0.22
+      },
+      {
+        "mjd": 58238.2,
+        "beta": 0.36
+      },
+      {
+        "mjd": 58455.7,
+        "beta": 0.47
+      },
+      {
+        "mjd": 58594.3,
+        "beta": 0.31
+      },
+      {
+        "mjd": 58781.3,
+        "beta": 0.42
+      }
+    ],
+    "stacked_curve": {
+      "wavelength_nm": [
+        410,
+        430,
+        450,
+        470,
+        490,
+        510,
+        530,
+        550,
+        570,
+        590,
+        610,
+        630,
+        660,
+        680,
+        700,
+        720,
+        740,
+        760,
+        780,
+        800,
+        820,
+        840,
+        860,
+        880,
+        900
+      ],
+      "A_over_A650": [
+        1.159,
+        1.159,
+        1.109,
+        1.142,
+        1.13,
+        1.089,
+        1.091,
+        1.077,
+        1.036,
+        1.07,
+        1.032,
+        1.021,
+        0.99,
+        0.985,
+        0.961,
+        0.955,
+        0.945,
+        0.936,
+        0.926,
+        0.912,
+        0.919,
+        0.918,
+        0.887,
+        0.863,
+        0.874
+      ],
+      "interstellar_A_over_A650": [
+        1.731,
+        1.645,
+        1.556,
+        1.471,
+        1.392,
+        1.322,
+        1.261,
+        1.207,
+        1.159,
+        1.116,
+        1.076,
+        1.038,
+        0.981,
+        0.944,
+        0.907,
+        0.869,
+        0.831,
+        0.794,
+        0.757,
+        0.722,
+        0.688,
+        0.657,
+        0.627,
+        0.601,
+        0.579
+      ]
+    },
+    "controls": {
+      "same": {
+        "n_stars": 12,
+        "n_transits": 814,
+        "slope_robust_sigma_mag": 0.049,
+        "corr_fluxloss_slope": 0.21
+      },
+      "faint": {
+        "n_stars": 12,
+        "n_transits": 882,
+        "slope_robust_sigma_mag": 0.062,
+        "corr_fluxloss_slope": -0.08
+      }
+    },
+    "control_transits_negative_slope_fraction": 0.475,
+    "control_transits_slope_below_target_median_fraction": 0.0183,
+    "photometry_crosscheck": {
+      "n_transits": 23,
+      "A_BP_over_A_RP_photometry": 1.156,
+      "A_BP_over_A_RP_spectra": 1.168
+    },
+    "mie_grain_models": {
+      "spherex_ratio_fitted": 0.39,
+      "size_distribution": "n(a) ~ a^-3.5, a_min..10 um",
+      "models": {
+        "silicate-like (n=1.7, k=0.03)": {
+          "best_a_min_um": 0.11,
+          "optical_chi2": 38.7,
+          "n_points": 25,
+          "model_A2p65_over_A0p81": 0.52,
+          "predicted_A3p4_over_A0p55": 0.37,
+          "predicted_A4p6_over_A3p4": 0.83,
+          "ism_like_0p005_0p25um_optical_chi2": 19897.0,
+          "ism_like_A2p65_over_A0p81": 0.05
+        },
+        "carbon-like (n=2.0, k=0.7)": {
+          "best_a_min_um": 0.05,
+          "optical_chi2": 30.8,
+          "n_points": 25,
+          "model_A2p65_over_A0p81": 0.56,
+          "predicted_A3p4_over_A0p55": 0.42,
+          "predicted_A4p6_over_A3p4": 0.85,
+          "ism_like_0p005_0p25um_optical_chi2": 2095.0,
+          "ism_like_A2p65_over_A0p81": 0.2
+        }
+      }
+    },
+    "verdict": "PASS \u2014 the dimming is nearly but not perfectly grey. Over 410-900 nm blue light is dimmed more than red in 27/27 dip transits, with A ~ lambda^-beta, beta = 0.40 +/- 0.02 for the ensemble (interstellar dust: 1.36; equivalent R_V ~ 11). The same colour holds for dips of 0.3 to 2.4 mag, so the occulter is semi-transparent dust, not an opaque screen, and it is dominated by grains much larger than interstellar ones. All 11 clean dip episodes share this colour (per-episode sd 0.10). A_BP/A_RP from the spectra (1.17) matches the bundled photometry (1.16). Instrument note: 2 transits from spring 2015 are excluded because control stars show a false blue loss then (Gaia mirror ice before the 2015-06-03 decontamination; identified by the PR #5 audit). Caveats: control stars show 0.05-0.06 mag of per-transit colour noise, so single shallow dips are not individually significant; the reference is the star's own out-of-dip spectrum, so any permanent circumstellar extinction is not measured; epoch spectra end in early 2020."
+  },
+  "test_A12_dust_infrared_and_grain_model": {
+    "neowise": {
+      "n_visits": 21,
+      "n_visits_with_optical": 15,
+      "baseline_w1": 12.984,
+      "baseline_w2": 12.769,
+      "quiet_visit_scatter_w1_w2": [
+        0.009,
+        0.044
+      ],
+      "paired_dip_visits": [
+        {
+          "date": "2014-11-23",
+          "A_opt": 0.46,
+          "A_opt_range": [
+            0.46,
+            0.46
+          ],
+          "A_W1": 0.08,
+          "A_W2": 0.06,
+          "A_W1_over_A_opt": 0.17,
+          "optical_sources": "ASAS-SN"
+        },
+        {
+          "date": "2016-05-04",
+          "A_opt": 2.15,
+          "A_opt_range": [
+            1.67,
+            2.54
+          ],
+          "A_W1": 0.69,
+          "A_W2": 0.57,
+          "A_W1_over_A_opt": 0.32,
+          "optical_sources": "ASAS-SN+ATLAS"
+        },
+        {
+          "date": "2018-04-27",
+          "A_opt": 0.39,
+          "A_opt_range": [
+            0.39,
+            0.39
+          ],
+          "A_W1": 0.05,
+          "A_W2": 0.13,
+          "A_W1_over_A_opt": 0.12,
+          "optical_sources": "ASAS-SN"
+        },
+        {
+          "date": "2021-04-27",
+          "A_opt": 0.49,
+          "A_opt_range": [
+            0.49,
+            0.49
+          ],
+          "A_W1": 0.16,
+          "A_W2": 0.16,
+          "A_W1_over_A_opt": 0.33,
+          "optical_sources": "ATLAS"
+        },
+        {
+          "date": "2021-11-20",
+          "A_opt": 0.43,
+          "A_opt_range": [
+            -0.03,
+            0.61
+          ],
+          "A_W1": 0.02,
+          "A_W2": 0.1,
+          "A_W1_over_A_opt": 0.05,
+          "optical_sources": "ASAS-SN+ATLAS+ZTF"
+        }
+      ],
+      "A3p4_over_Aopt": [
+        0.33,
+        0.07
+      ],
+      "A4p6_over_A3p4": [
+        0.82,
+        0.1
+      ]
+    },
+    "year_2016_two_dips": {
+      "neowise_visits": [
+        {
+          "date": "2016-05-04",
+          "A_W1": 0.69
+        },
+        {
+          "date": "2016-11-20",
+          "A_W1": 0.72
+        }
+      ],
+      "optical_nights_between": 11,
+      "optical_nights_between_at_normal_brightness": 7,
+      "dip_1_mjd": [
+        57498.0,
+        57514.0
+      ],
+      "dip_2_mjd": [
+        57697.0,
+        57735.0
+      ]
+    },
+    "spherex_april_2025": {
+      "exposures_in_dip": [
+        {
+          "mjd": 60790.432,
+          "lam_um": 0.754,
+          "A": 1.909,
+          "A_err": 0.094,
+          "A_opt": 1.017
+        },
+        {
+          "mjd": 60790.432,
+          "lam_um": 2.45,
+          "A": 0.741,
+          "A_err": 0.062,
+          "A_opt": 1.017
+        },
+        {
+          "mjd": 60790.437,
+          "lam_um": 0.809,
+          "A": 1.769,
+          "A_err": 0.084,
+          "A_opt": 1.015
+        },
+        {
+          "mjd": 60791.656,
+          "lam_um": 3.834,
+          "A": 0.139,
+          "A_err": 0.107,
+          "A_opt": 0.601
+        },
+        {
+          "mjd": 60791.656,
+          "lam_um": 1.111,
+          "A": 0.534,
+          "A_err": 0.036,
+          "A_opt": 0.601
+        },
+        {
+          "mjd": 60791.659,
+          "lam_um": 3.901,
+          "A": 0.164,
+          "A_err": 0.094,
+          "A_opt": 0.6
+        },
+        {
+          "mjd": 60791.659,
+          "lam_um": 1.165,
+          "A": 0.426,
+          "A_err": 0.042,
+          "A_opt": 0.6
+        }
+      ],
+      "A1p14_over_Aopt": 0.8,
+      "A2p45_over_A0p78": 0.4,
+      "A3p87_over_Aopt": [
+        0.25,
+        0.12
+      ]
+    },
+    "infrared_constraints_used": [
+      {
+        "label": "SPHEREx 1.14 um / optical",
+        "ratio": 0.8,
+        "error": 0.08
+      },
+      {
+        "label": "SPHEREx 2.45 um / 0.78 um",
+        "ratio": 0.4,
+        "error": 0.04
+      },
+      {
+        "label": "SPHEREx 3.87 um / optical",
+        "ratio": 0.25,
+        "error": 0.12
+      },
+      {
+        "label": "NEOWISE 3.4 um / optical",
+        "ratio": 0.33,
+        "error": 0.07
+      },
+      {
+        "label": "NEOWISE 4.6 um / 3.4 um",
+        "ratio": 0.82,
+        "error": 0.1
+      }
+    ],
+    "mie_grain_models": {
+      "n_points": 30,
+      "optical_error_assumed": 0.02,
+      "compositions": {
+        "silicate-like (n=1.7, k=0.03)": {
+          "chi2": 28.3,
+          "chi2_optical": 16.2,
+          "chi2_infrared": 12.1,
+          "q": 3.5,
+          "a_min_um": 0.1,
+          "a_max_um": 10,
+          "acceptable_q": [
+            3.5,
+            3.5
+          ],
+          "acceptable_a_min_um": [
+            0.1,
+            0.12
+          ],
+          "acceptable_a_max_um": [
+            2,
+            50
+          ],
+          "best_chi2_per_q": {
+            "2.5": 227.5,
+            "3.0": 39.2,
+            "3.5": 28.3,
+            "4.0": 104.5,
+            "4.5": 266.9
+          },
+          "model_infrared_ratios": [
+            0.73,
+            0.53,
+            0.35,
+            0.38,
+            0.82
+          ],
+          "predicted_A230nm_over_A550nm": 1.04
+        },
+        "carbon-like (n=2.0, k=0.7)": {
+          "chi2": 21.1,
+          "chi2_optical": 16.0,
+          "chi2_infrared": 5.1,
+          "q": 3.5,
+          "a_min_um": 0.06,
+          "a_max_um": 1,
+          "acceptable_q": [
+            3.0,
+            3.5
+          ],
+          "acceptable_a_min_um": [
+            0.02,
+            0.06
+          ],
+          "acceptable_a_max_um": [
+            0.5,
+            2
+          ],
+          "best_chi2_per_q": {
+            "2.5": 101.3,
+            "3.0": 21.8,
+            "3.5": 21.1,
+            "4.0": 42.2,
+            "4.5": 105.1
+          },
+          "model_infrared_ratios": [
+            0.71,
+            0.46,
+            0.26,
+            0.3,
+            0.7
+          ],
+          "predicted_A230nm_over_A550nm": 1.1
+        },
+        "icy/porous-like (n=1.33, k=0.01)": {
+          "chi2": 22.1,
+          "chi2_optical": 16.6,
+          "chi2_infrared": 5.5,
+          "q": 3.5,
+          "a_min_um": 0.2,
+          "a_max_um": 5,
+          "acceptable_q": [
+            3.5,
+            3.5
+          ],
+          "acceptable_a_min_um": [
+            0.17,
+            0.2
+          ],
+          "acceptable_a_max_um": [
+            5,
+            10
+          ],
+          "best_chi2_per_q": {
+            "2.5": 211.6,
+            "3.0": 29.8,
+            "3.5": 22.1,
+            "4.0": 44.6,
+            "4.5": 128.0
+          },
+          "model_infrared_ratios": [
+            0.72,
+            0.48,
+            0.29,
+            0.33,
+            0.72
+          ],
+          "predicted_A230nm_over_A550nm": 1.06
+        }
+      }
+    },
+    "forward_scattering": {
+      "ASAS-SN": {
+        "n_quiet_nights": 80,
+        "excess_pct_err_n_by_distance_from_nearest_dip_night": {
+          "1-3 d": [
+            -9.86,
+            0.96,
+            107
+          ],
+          "4-8 d": [
+            -4.07,
+            0.8,
+            135
+          ],
+          "9-15 d": [
+            -1.23,
+            0.62,
+            140
+          ],
+          "16-29 d": [
+            -0.18,
+            0.47,
+            183
+          ]
+        }
+      },
+      "ATLAS": {
+        "n_quiet_nights": 36,
+        "excess_pct_err_n_by_distance_from_nearest_dip_night": {
+          "1-3 d": [
+            -17.63,
+            0.95,
+            124
+          ],
+          "4-8 d": [
+            -9.57,
+            1.46,
+            140
+          ],
+          "9-15 d": [
+            -2.69,
+            0.55,
+            151
+          ],
+          "16-29 d": [
+            -2.02,
+            0.32,
+            192
+          ]
+        }
+      }
+    },
+    "sdss_2004": {
+      "dimming_mag": {
+        "g": 0.221,
+        "r": 0.166,
+        "i": 0.238,
+        "z": 0.14
+      },
+      "offset_from_window_centre_d": 11.0
+    },
+    "galex_nuv": {
+      "epochs": {
+        "MIS_2011-02-23": {
+          "mjd": 55615.74,
+          "nuv_mag": 21.198,
+          "nuv_err": 0.073,
+          "exptime_s": 1674
+        },
+        "AIS_2004-2005": {
+          "mjd_range": [
+            53119.4,
+            53417.3
+          ],
+          "nuv_mag": 22.078,
+          "nuv_err": 0.301,
+          "exptime_s": 211
+        }
+      },
+      "ais_minus_mis_mag": [
+        0.88,
+        0.31
+      ]
+    },
+    "verdict": "PASS, with one correction to the bundle. Infrared dimming is a fraction of the optical: A(1.14 um)/A_opt = 0.80, A(2.45)/A(0.78) = 0.40, A(3.4 um)/A_opt = 0.33 +/- 0.07, A(4.6)/A(3.4) = 0.82, joining smoothly onto the Test A11 optical curve. Grain models: a power-law size distribution with slope 3-3.5 fits for silicate-like, icy and carbon-like grains alike (2.5 and >= 4 rejected); the size range depends on composition (dielectric: ~0.1 to a few um; absorbing: up to ~0.5-1 um), and the data cannot yet tell compositions apart. CORRECTION: the '~200-day mid-IR blackout' of 2016 is two separate dips caught by consecutive NEOWISE visits; the star was back at normal brightness on 7 nights in between. Caveats: infrared ratios come from individual dips and scatter from dip to dip (optical changes within a NEOWISE visit); their errors are estimates; no forward-scattering brightening is seen, but shallow dimming wings would hide a signal below a few percent."
   }
 }
