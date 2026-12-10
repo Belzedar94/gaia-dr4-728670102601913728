@@ -308,5 +308,105 @@
       "neowise_200d_arc_au_at_0p39au": 5.16,
       "note": "A 200-day continuous mid-IR dimming (2016) exceeds a single solid-body transit across a 0.39-0.66 AU orbit (P_orb ~ 95-210 d), requiring an azimuthally extended dusty stream/ring segment or inclined precessing clump complex."
     }
+  },
+  "test_A8_panstarrs_dr2_epoch_controls": {
+    "source": "Pan-STARRS1 DR2 Detection table (MAST catalogs API)",
+    "ps1_objid": 140461564450355992,
+    "n_target_detections": 56,
+    "n_target_clean": 42,
+    "mjd_range": [
+      55194.43,
+      57042.68
+    ],
+    "dip_threshold_mag": 0.3,
+    "n_target_clean_dip_detections": 8,
+    "n_controls": 12,
+    "controls_sep_arcmin_range": [
+      1.33,
+      8.79
+    ],
+    "n_control_clean_detections": 513,
+    "n_control_clean_dip_detections": 0,
+    "controls_robust_sigma_mag": 0.0177,
+    "controls_max_dmag": 0.248,
+    "dip_episodes": [
+      {
+        "mjd": 55945.4434,
+        "band": "g",
+        "n_exposures": 2,
+        "dmag_psf": [
+          0.435,
+          0.425
+        ],
+        "psf_minus_ap_mag": [
+          0.01,
+          -0.006
+        ],
+        "flux_blocked_pct": 32.7,
+        "n_same_exposure_control_dets": 14,
+        "controls_dmag_min": -0.018,
+        "controls_dmag_max": 0.055,
+        "days_since_last_normal": 3.8,
+        "days_to_next_normal": 17.0
+      },
+      {
+        "mjd": 55945.5863,
+        "band": "r",
+        "n_exposures": 2,
+        "dmag_psf": [
+          0.457,
+          0.46
+        ],
+        "psf_minus_ap_mag": [
+          0.025,
+          0.02
+        ],
+        "flux_blocked_pct": 34.4,
+        "n_same_exposure_control_dets": 9,
+        "controls_dmag_min": -0.02,
+        "controls_dmag_max": 0.052,
+        "days_since_last_normal": 4.0,
+        "days_to_next_normal": 16.8
+      },
+      {
+        "mjd": 56618.5766,
+        "band": "z",
+        "n_exposures": 2,
+        "dmag_psf": [
+          2.225,
+          2.196
+        ],
+        "psf_minus_ap_mag": [
+          0.031,
+          -0.013
+        ],
+        "flux_blocked_pct": 86.9,
+        "n_same_exposure_control_dets": 8,
+        "controls_dmag_min": 0.002,
+        "controls_dmag_max": 0.115,
+        "days_since_last_normal": 157.3,
+        "days_to_next_normal": 25.0
+      },
+      {
+        "mjd": 57042.6749,
+        "band": "y",
+        "n_exposures": 2,
+        "dmag_psf": [
+          1.649,
+          1.666
+        ],
+        "psf_minus_ap_mag": [
+          -0.01,
+          -0.002
+        ],
+        "flux_blocked_pct": 78.3,
+        "n_same_exposure_control_dets": 18,
+        "controls_dmag_min": -0.004,
+        "controls_dmag_max": 0.137,
+        "days_since_last_normal": 5.1,
+        "days_to_next_normal": null
+      }
+    ],
+    "verdict": "PASS \u2014 3 pre-Gaia dip nights (MJD 55945, 56618, 57042) are confined to the target: 0/513 clean control detections reach dmag >= +0.30 (max +0.25, robust sigma 0.018 mag) and PSF and aperture photometry agree at every dip. Caveat: each dip is one night in one band (two bands on MJD 55945), so durations and in-dip colours are unconstrained."
   }
 }
