@@ -45,9 +45,16 @@ DATA = ROOT / "data"
 BUNDLE = ROOT / "referee_bundle"
 
 TARGET_G = 14.752
-# ATLAS difference photometry has no absolute level: approximate quiescent fluxes (uJy) of the
-# target from its Gaia/PS1 colours. Control stars are scaled by their Gaia G magnitude.
-ATLAS_F0 = {"o": 4800.0, "c": 3600.0}
+# ATLAS difference photometry has no absolute level. The star's out-of-dip flux (uJy) in each filter
+# is measured from ATLAS forced photometry on the reduced (undifferenced) images: 70th percentile of
+# data/atlas_forced_phot_reduced.csv (o: 5127, c: 3812). Control stars are scaled by their Gaia G magnitude.
+def _measure_atlas_f0():
+    red = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "atlas_forced_phot_reduced.csv")
+    red = red[(red["err"] == 0) & (red["duJy"] < 200) & (red["chiN"] < 30) & red["F"].isin(["o", "c"])]
+    return {f: float(np.percentile(g["uJy"], 70)) for f, g in red.groupby("F")}
+
+
+ATLAS_F0 = _measure_atlas_f0()
 DIP_FLUX = 0.75            # a night is "dimmed" below 75% of normal ...
 DIP_NSIG = 4.0             # ... and at least 4 sigma below 0.90
 EPISODE_GAP_D = 15.0       # same episode-merging gap as Test A6
@@ -346,7 +353,7 @@ def main():
         "sources": ["ATLAS forced photometry (difference fluxes, MJD >= 57300)", "ASAS-SN Sky Patrol V3 (release 85548276addd484b)"],
         "dip_definition": f"nightly flux < {DIP_FLUX} and > {DIP_NSIG} sigma below 0.90",
         "atlas": {"n_nights": int(len(at)), "n_dip_nights": int(at["dip"].sum()), "dimmed_fraction": round(float(at["dip"].mean()), 3),
-                  "n_bad_frame_nights_removed": len(bad_nights), "assumed_quiescent_flux_uJy": ATLAS_F0, "controls": a_rows},
+                  "n_bad_frame_nights_removed": len(bad_nights), "measured_quiescent_flux_uJy": {k: round(v, 0) for k, v in ATLAS_F0.items()}, "controls": a_rows},
         "asassn": {"n_nights": int(len(sn)), "n_dip_nights": int(sn["dip"].sum()), "dimmed_fraction": round(float(sn["dip"].mean()), 3),
                    "controls": s_rows},
         "cross_survey": {"n_common_nights": int(len(common)), "flux_correlation": round(corr, 3)},
