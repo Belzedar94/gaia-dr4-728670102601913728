@@ -53,6 +53,7 @@ Before sharing this object publicly, I ran a **7-test Independent Adversarial Re
 - **[Test A10](scripts/adversarial_a10_catalina_2005_2016.py)** applies the fixed A9 ephemeris to Catalina observations from 2005 onward. Run `python scripts/adversarial_a10_catalina_2005_2016.py`.
 - Community add-on **[Test A11](scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py)** (Gaia DR4 epoch BP/RP spectra of 27 clean dip transits: the dimming is nearly but not perfectly grey, `A ∝ λ^-0.40`): `python scripts/adversarial_a11_gaia_xp_epoch_dust_colour.py` (offline; `pip install miepython` for the optional grain-size models)
 - Community add-on **[Test A12](scripts/adversarial_a12_dust_infrared_and_grain_model.py)** (infrared dimming paired with same-time optical, Mie grain models, and a check showing the 2016 "200-day blackout" is two separate dips): `python scripts/adversarial_a12_dust_infrared_and_grain_model.py` (offline, run after A11; `pip install miepython` for the grain models)
+- Community add-on **[POSS plates](poss/README.md)** (POSS-I, Quick-V and POSS-II plates, 1955–2000: no deep dip on 5 nights, a possible 0.23 mag dimming on 1984 Jan 11, and plate positions that agree with the Gaia DR4 proper motion): `python poss/poss_plates.py` (downloads the DSS cutouts, which are not committed because of their CC BY-NC-SA licence)
 
 ---
 
