@@ -6,7 +6,7 @@ Fetches 20 arcmin cutouts of every Digitized Sky Survey plate that covers the st
 server (POSS-I O and E, POSS-II J, F and N, and the Quick-V survey) into poss/dss/ (not committed: the
 DSS images are licensed CC BY-NC-SA 4.0), and reads each plate's date from its header.
 
-Photometry. The star (G = 15.0) is near saturation on every plate: its peak is 85-97 per cent of the
+Photometry. The star (G = 15.0) is near saturation on every plate: its peak is 78-99 per cent of the
 plate maximum. A small aperture then measures only the flat-topped core and returns magnitudes that
 depend on the aperture (the 3 arcsec cubic calibration of the reference script put the star 0.4-1.1 mag
 too faint on the 1955 plates). So the adopted photometry uses an 8 arcsec radius aperture that holds
